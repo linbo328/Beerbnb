@@ -62,7 +62,7 @@ builder.Services.AddUsersModule(builder.Configuration);
 builder.Services.AddNotificationModule(builder.Configuration);
 builder.Services.AddReservationModule(builder.Configuration);
 builder.Services.AddAvailabilityModule(builder.Configuration);
-builder.Services.AddBreweryModule();
+builder.Services.AddBreweryModule(builder.Configuration);
 builder.Services.AddPaymentModule();
 
 WebApplication app = builder.Build();
