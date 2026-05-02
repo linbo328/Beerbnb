@@ -8,4 +8,5 @@ public sealed record RequestReservationCommand(
     DateOnly CheckIn,
     DateOnly CheckOut,
     int GuestCount,
-    decimal Amount) : ICommand<Guid>;
+    decimal Amount,
+    bool BrewSelectionRequired) : ICommand<Guid>;

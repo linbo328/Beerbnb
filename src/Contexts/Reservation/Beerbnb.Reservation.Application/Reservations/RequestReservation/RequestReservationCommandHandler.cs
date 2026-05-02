@@ -18,7 +18,8 @@ internal sealed class RequestReservationCommandHandler(
             request.CheckIn,
             request.CheckOut,
             request.GuestCount,
-            request.Amount);
+            request.Amount,
+            request.BrewSelectionRequired);
 
         if (createResult.IsFailure)
         {

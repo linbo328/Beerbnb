@@ -18,6 +18,9 @@ internal sealed class ReservationConfiguration : IEntityTypeConfiguration<Domain
         builder.Property(r => r.CheckOut).IsRequired();
         builder.Property(r => r.GuestCount).IsRequired();
         builder.Property(r => r.Amount).HasPrecision(18, 2).IsRequired();
+        builder.Property(r => r.InventoryHoldId);
+        builder.Property(r => r.BrewHoldId);
+        builder.Property(r => r.BrewSelectionRequired).IsRequired();
         builder.Property(r => r.Status)
             .HasConversion<string>()
             .HasMaxLength(32)

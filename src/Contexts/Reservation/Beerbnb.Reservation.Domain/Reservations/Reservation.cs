@@ -22,13 +22,20 @@ public sealed class Reservation : AggregateRoot<Guid>
 
     public ReservationStatus Status { get; private set; }
 
+    public Guid? InventoryHoldId { get; private set; }
+
+    public Guid? BrewHoldId { get; private set; }
+
+    public bool BrewSelectionRequired { get; private set; }
+
     public static Result<Reservation> Create(
         Guid listingId,
         Guid guestId,
         DateOnly checkIn,
         DateOnly checkOut,
         int guestCount,
-        decimal amount)
+        decimal amount,
+        bool brewSelectionRequired)
     {
         if (checkOut <= checkIn)
         {
@@ -54,6 +61,7 @@ public sealed class Reservation : AggregateRoot<Guid>
             CheckOut = checkOut,
             GuestCount = guestCount,
             Amount = amount,
+            BrewSelectionRequired = brewSelectionRequired,
             Status = ReservationStatus.Requested
         };
 
@@ -68,4 +76,76 @@ public sealed class Reservation : AggregateRoot<Guid>
 
         return reservation;
     }
+
+    public void MarkInventoryHeld(Guid holdId)
+    {
+        if (IsTerminal())
+        {
+            return;
+        }
+
+        InventoryHoldId = holdId;
+
+        TryMoveToPendingPayment();
+    }
+
+    public void MarkBrewHeld(Guid holdId)
+    {
+        if (IsTerminal())
+        {
+            return;
+        }
+
+        BrewHoldId = holdId;
+
+        TryMoveToPendingPayment();
+    }
+
+    public void Cancel(string reason)
+    {
+        if (IsTerminal())
+        {
+            return;
+        }
+
+        Status = ReservationStatus.Cancelled;
+        Raise(new ReservationCancelledDomainEvent(Id, ListingId, GuestId, reason));
+    }
+
+    public void Confirm(Guid paymentId, decimal capturedAmount)
+    {
+        if (IsTerminal() || Status != ReservationStatus.PendingPayment)
+        {
+            return;
+        }
+
+        Status = ReservationStatus.Confirmed;
+        Raise(new ReservationConfirmedDomainEvent(Id, ListingId, GuestId, paymentId, capturedAmount));
+    }
+
+    private void TryMoveToPendingPayment()
+    {
+        if (Status is ReservationStatus.PendingPayment or ReservationStatus.Confirmed)
+        {
+            return;
+        }
+
+        if (InventoryHoldId is null)
+        {
+            Status = ReservationStatus.Holding;
+            return;
+        }
+
+        if (BrewSelectionRequired && BrewHoldId is null)
+        {
+            Status = ReservationStatus.Holding;
+            return;
+        }
+
+        Status = ReservationStatus.PendingPayment;
+        Raise(new ReservationPendingPaymentDomainEvent(Id, ListingId, GuestId, Amount));
+    }
+
+    private bool IsTerminal() =>
+        Status is ReservationStatus.Cancelled or ReservationStatus.Completed or ReservationStatus.Expired;
 }

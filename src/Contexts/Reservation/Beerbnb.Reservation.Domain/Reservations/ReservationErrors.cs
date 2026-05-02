@@ -4,6 +4,10 @@ namespace Beerbnb.Reservation.Domain.Reservations;
 
 public static class ReservationErrors
 {
+    public static readonly Error NotFound = Error.NotFound(
+        "Reservation.NotFound",
+        "Reservation was not found.");
+
     public static readonly Error InvalidStayDates = Error.Failure(
         "Reservation.InvalidStayDates",
         "Check-out must be after check-in.");

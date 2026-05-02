@@ -21,7 +21,8 @@ internal sealed class RequestReservation : IEndpoint
                 request.CheckIn,
                 request.CheckOut,
                 request.GuestCount,
-                request.Amount));
+                request.Amount,
+                request.BrewSelectionRequired));
 
             return result.Match(Results.Ok, ApiResults.Problem);
         })
@@ -42,5 +43,7 @@ internal sealed class RequestReservation : IEndpoint
         public int GuestCount { get; init; }
 
         public decimal Amount { get; init; }
+
+        public bool BrewSelectionRequired { get; init; }
     }
 }

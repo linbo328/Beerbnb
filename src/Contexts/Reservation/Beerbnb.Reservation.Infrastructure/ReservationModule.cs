@@ -5,8 +5,11 @@ using Beerbnb.Common.Presentation.Endpoints;
 using Beerbnb.Reservation.Application.Abstractions.Data;
 using Beerbnb.Reservation.Domain.Reservations;
 using Beerbnb.Reservation.Infrastructure.Database;
+using Beerbnb.Reservation.Infrastructure.Inbox;
 using Beerbnb.Reservation.Infrastructure.Outbox;
 using Beerbnb.Reservation.Infrastructure.Reservations;
+using Beerbnb.Reservation.Integration;
+using MassTransit;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Migrations;
 using Microsoft.Extensions.Configuration;
@@ -18,9 +21,20 @@ namespace Beerbnb.Reservation.Infrastructure;
 
 public static class ReservationModule
 {
+    public static void AddIntegrationEventConsumers(IRegistrationConfigurator configure)
+    {
+        configure.AddConsumer<IntegrationEventConsumer<InventoryHeldIntegrationEvent>>();
+        configure.AddConsumer<IntegrationEventConsumer<InventoryRejectedIntegrationEvent>>();
+        configure.AddConsumer<IntegrationEventConsumer<BrewCapacityHeldIntegrationEvent>>();
+        configure.AddConsumer<IntegrationEventConsumer<BrewCapacityRejectedIntegrationEvent>>();
+        configure.AddConsumer<IntegrationEventConsumer<PaymentCapturedIntegrationEvent>>();
+        configure.AddConsumer<IntegrationEventConsumer<PaymentFailedIntegrationEvent>>();
+    }
+
     public static IServiceCollection AddReservationModule(this IServiceCollection services, IConfiguration configuration)
     {
         services.AddDomainEventHandlers();
+        services.AddIntegrationEventHandlers();
         services.AddInfrastructure(configuration);
         services.AddEndpoints(Presentation.AssemblyReference.Assembly);
 
@@ -43,6 +57,8 @@ public static class ReservationModule
 
         services.Configure<OutboxOptions>(configuration.GetSection("Reservation:Outbox"));
         services.ConfigureOptions<ConfigureProcessOutboxJob>();
+        services.Configure<InboxOptions>(configuration.GetSection("Reservation:Inbox"));
+        services.ConfigureOptions<ConfigureProcessInboxJob>();
     }
 
     private static void AddDomainEventHandlers(this IServiceCollection services)
@@ -64,6 +80,30 @@ public static class ReservationModule
 
             Type closedIdempotentHandler = typeof(IdempotentDomainEventHandler<>).MakeGenericType(domainEvent);
             services.Decorate(domainEventHandler, closedIdempotentHandler);
+        }
+    }
+
+    private static void AddIntegrationEventHandlers(this IServiceCollection services)
+    {
+        Type[] integrationEventHandlers = Presentation.AssemblyReference.Assembly
+            .GetTypes()
+            .Where(t => t.IsAssignableTo(typeof(IIntegrationEventHandler)))
+            .ToArray();
+
+        foreach (Type integrationEventHandler in integrationEventHandlers)
+        {
+            services.TryAddScoped(integrationEventHandler);
+
+            Type integrationEvent = integrationEventHandler
+                .GetInterfaces()
+                .Single(i => i.IsGenericType)
+                .GetGenericArguments()
+                .Single();
+
+            Type closedIdempotentHandler =
+                typeof(IdempotentIntegrationEventHandler<>).MakeGenericType(integrationEvent);
+
+            services.Decorate(integrationEventHandler, closedIdempotentHandler);
         }
     }
 }

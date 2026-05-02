@@ -37,7 +37,8 @@ string redisConnectionString = builder.Configuration.GetConnectionStringOrThrow(
 builder.Services.AddInfrastructure(
     DiagnosticsConfig.ServiceName,
     [
-        NotificationModule.AddIntegrationEventConsumers
+        NotificationModule.AddIntegrationEventConsumers,
+        ReservationModule.AddIntegrationEventConsumers
     ],
     databaseConnectionString,
     redisConnectionString);
