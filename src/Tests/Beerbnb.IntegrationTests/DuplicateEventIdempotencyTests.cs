@@ -160,6 +160,28 @@ public sealed class DuplicateEventIdempotencyTests
             "SELECT COUNT(1) FROM notification.notifications WHERE reservation_id = @ReservationId AND notification_type = 'RefundIssued'",
             1,
             new { ReservationId = reservationId });
+
+        Guid reservationConversationId = await WaitForGuidValueAsync(
+            """
+            SELECT TOP 1 conversation_id
+            FROM reservations.inbox_messages
+            WHERE type = 'RefundIssuedIntegrationEvent'
+              AND JSON_VALUE(content, '$.ReservationId') = @ReservationId
+            ORDER BY occurred_on_utc DESC
+            """,
+            new { ReservationId = reservationId.ToString() });
+
+        Guid notificationConversationId = await WaitForGuidValueAsync(
+            """
+            SELECT TOP 1 conversation_id
+            FROM notification.inbox_messages
+            WHERE type = 'RefundIssuedIntegrationEvent'
+              AND JSON_VALUE(content, '$.ReservationId') = @ReservationId
+            ORDER BY occurred_on_utc DESC
+            """,
+            new { ReservationId = reservationId.ToString() });
+
+        Assert.Equal(reservationConversationId, notificationConversationId);
     }
 
     [Fact]
@@ -212,6 +234,74 @@ public sealed class DuplicateEventIdempotencyTests
             "SELECT COUNT(1) FROM notification.notifications WHERE reservation_id = @ReservationId AND notification_type = 'ReservationExpired'",
             1,
             new { ReservationId = reservationId });
+
+        await WaitForValueAsync(
+            """
+            SELECT COUNT(1)
+            FROM notification.inbox_messages
+            WHERE type = 'ReservationExpiredIntegrationEvent'
+              AND JSON_VALUE(content, '$.ReservationId') = @ReservationId
+            """,
+            1,
+            new { ReservationId = reservationId.ToString() });
+    }
+
+    [Fact]
+    public async Task Consumer_Should_Search_And_Book_A_Listing()
+    {
+        using var http = new HttpClient { BaseAddress = new Uri(_baseUrl) };
+        await WaitForApiAsync(http);
+
+        using HttpResponseMessage searchResponse = await http.GetAsync("/listings/search?city=Portland&guestCount=2&limit=5");
+        searchResponse.EnsureSuccessStatusCode();
+
+        string searchJson = await searchResponse.Content.ReadAsStringAsync();
+        using JsonDocument searchDoc = JsonDocument.Parse(searchJson);
+
+        JsonElement.ArrayEnumerator listings = searchDoc.RootElement.EnumerateArray();
+        Assert.True(listings.MoveNext(), "Expected at least one listing in Portland.");
+
+        JsonElement listing = listings.Current;
+        Guid listingId = listing.GetProperty("id").GetGuid();
+        decimal nightlyRate = listing.GetProperty("nightlyRate").GetDecimal();
+
+        Guid guestId = Guid.NewGuid();
+        string checkIn = "2026-08-05";
+        string checkOut = "2026-08-08";
+
+        var bookPayload = new
+        {
+            guestId,
+            checkIn,
+            checkOut,
+            guestCount = 2,
+            brewSelectionRequired = true
+        };
+
+        using HttpResponseMessage bookResponse = await http.PostAsJsonAsync($"/listings/{listingId}/book", bookPayload);
+        bookResponse.EnsureSuccessStatusCode();
+
+        string bookJson = await bookResponse.Content.ReadAsStringAsync();
+        using JsonDocument bookDoc = JsonDocument.Parse(bookJson);
+
+        Guid reservationId = bookDoc.RootElement.GetProperty("reservationId").GetGuid();
+        decimal bookedAmount = bookDoc.RootElement.GetProperty("amount").GetDecimal();
+        int nights = bookDoc.RootElement.GetProperty("nights").GetInt32();
+
+        Assert.Equal(3, nights);
+        Assert.Equal(nightlyRate * nights, bookedAmount);
+
+        await WaitForReservationStatusAsync(http, reservationId, "Confirmed");
+
+        using HttpResponseMessage reservationResponse = await http.GetAsync($"/reservations/{reservationId}");
+        reservationResponse.EnsureSuccessStatusCode();
+
+        string reservationJson = await reservationResponse.Content.ReadAsStringAsync();
+        using JsonDocument reservationDoc = JsonDocument.Parse(reservationJson);
+
+        Assert.Equal(listingId, reservationDoc.RootElement.GetProperty("listingId").GetGuid());
+        Assert.Equal(guestId, reservationDoc.RootElement.GetProperty("guestId").GetGuid());
+        Assert.Equal(bookedAmount, reservationDoc.RootElement.GetProperty("amount").GetDecimal());
     }
 
     private static async Task PostAcceptedAsync(HttpClient httpClient, string path, object payload)
@@ -346,5 +436,28 @@ public sealed class DuplicateEventIdempotencyTests
         }
 
         throw new TimeoutException($"Expected SQL result '{expected}', got '{latest}'. Query: {sql}");
+    }
+
+    private async Task<Guid> WaitForGuidValueAsync(string sql, object args)
+    {
+        DateTime expiresAt = DateTime.UtcNow.Add(DefaultTimeout);
+        Guid? latest = null;
+
+        while (DateTime.UtcNow < expiresAt)
+        {
+            await using var connection = new SqlConnection(_sqlConnectionString);
+            await connection.OpenAsync();
+
+            latest = await connection.ExecuteScalarAsync<Guid?>(new CommandDefinition(sql, args));
+
+            if (latest.HasValue && latest.Value != Guid.Empty)
+            {
+                return latest.Value;
+            }
+
+            await Task.Delay(PollInterval);
+        }
+
+        throw new TimeoutException($"Expected non-empty GUID for query: {sql}. Latest: {latest}");
     }
 }

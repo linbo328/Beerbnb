@@ -29,6 +29,7 @@ COPY ["src/Contexts/Reservation/Beerbnb.Reservation.Presentation/Beerbnb.Reserva
 COPY ["src/Contexts/Availability/Beerbnb.Availability.Infrastructure/Beerbnb.Availability.Infrastructure.csproj", "src/Contexts/Availability/Beerbnb.Availability.Infrastructure/"]
 COPY ["src/Contexts/Brewery/Beerbnb.Brewery.Infrastructure/Beerbnb.Brewery.Infrastructure.csproj", "src/Contexts/Brewery/Beerbnb.Brewery.Infrastructure/"]
 COPY ["src/Contexts/Payment/Beerbnb.Payment.Infrastructure/Beerbnb.Payment.Infrastructure.csproj", "src/Contexts/Payment/Beerbnb.Payment.Infrastructure/"]
+COPY ["src/Contexts/Catalog/Beerbnb.Catalog.Infrastructure/Beerbnb.Catalog.Infrastructure.csproj", "src/Contexts/Catalog/Beerbnb.Catalog.Infrastructure/"]
 RUN dotnet restore "src/Api/Beerbnb.Api/Beerbnb.Api.csproj"
 COPY . .
 WORKDIR "/src/src/Api/Beerbnb.Api"

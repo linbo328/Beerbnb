@@ -23,14 +23,16 @@ internal sealed class IntegrationEventConsumer<TIntegrationEvent>(IDbConnectionF
         {
             Id = integrationEvent.Id,
             Type = integrationEvent.GetType().Name,
+            CorrelationId = context.CorrelationId,
+            ConversationId = context.ConversationId,
             Content = JsonConvert.SerializeObject(integrationEvent, SerializerSettings.Instance),
             OccurredOnUtc = integrationEvent.OccurredOnUtc
         };
 
         const string sql =
             """
-            INSERT INTO users.inbox_messages(id, type, content, occurred_on_utc)
-            VALUES (@Id, @Type, @Content, @OccurredOnUtc)
+            INSERT INTO users.inbox_messages(id, type, correlation_id, conversation_id, content, occurred_on_utc)
+            VALUES (@Id, @Type, @CorrelationId, @ConversationId, @Content, @OccurredOnUtc)
             """;
 
         await connection.ExecuteAsync(sql, inboxMessage);

@@ -1,5 +1,6 @@
 ﻿using Beerbnb.Availability.Infrastructure.Database;
 using Beerbnb.Brewery.Infrastructure.Database;
+using Beerbnb.Catalog.Infrastructure.Database;
 using Beerbnb.Identity.Infrastructure.Database;
 using Beerbnb.Notification.Infrastructure.Database;
 using Beerbnb.Payment.Infrastructure.Database;
@@ -20,6 +21,7 @@ public static class MigrationExtensions
         ApplyMigration<AvailabilityDbContext>(scope);
         ApplyMigration<BreweryDbContext>(scope);
         ApplyMigration<PaymentDbContext>(scope);
+        ApplyMigration<CatalogDbContext>(scope);
     }
 
     private static void ApplyMigration<TDbContext>(IServiceScope scope)

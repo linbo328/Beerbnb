@@ -6,6 +6,10 @@ public sealed class InboxMessage
 
     public string Type { get; init; }
 
+    public Guid? CorrelationId { get; init; }
+
+    public Guid? ConversationId { get; init; }
+
     public string Content { get; init; }
 
     public DateTime OccurredOnUtc { get; init; }

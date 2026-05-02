@@ -1,0 +1,6 @@
+namespace Beerbnb.Catalog.Infrastructure.Database;
+
+internal static class Schemas
+{
+    internal const string Catalog = "catalog";
+}

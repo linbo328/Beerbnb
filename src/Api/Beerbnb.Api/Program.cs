@@ -4,6 +4,7 @@ using Beerbnb.Api.Middleware;
 using Beerbnb.Api.OpenTelemetry;
 using Beerbnb.Availability.Infrastructure;
 using Beerbnb.Brewery.Infrastructure;
+using Beerbnb.Catalog.Infrastructure;
 using Beerbnb.Notification.Infrastructure;
 using Beerbnb.Common.Application;
 using Beerbnb.Common.Infrastructure;
@@ -64,6 +65,7 @@ builder.Services.AddReservationModule(builder.Configuration);
 builder.Services.AddAvailabilityModule(builder.Configuration);
 builder.Services.AddBreweryModule(builder.Configuration);
 builder.Services.AddPaymentModule(builder.Configuration);
+builder.Services.AddCatalogModule(builder.Configuration);
 
 WebApplication app = builder.Build();
 
