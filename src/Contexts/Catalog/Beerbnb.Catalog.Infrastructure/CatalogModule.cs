@@ -1,5 +1,7 @@
 using Beerbnb.Catalog.Infrastructure.Database;
 using Beerbnb.Common.Presentation.Endpoints;
+using Beerbnb.Identity.Integration;
+using MassTransit;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Migrations;
 using Microsoft.Extensions.Configuration;
@@ -22,5 +24,10 @@ public static class CatalogModule
         services.AddEndpoints(AssemblyReference.Assembly);
 
         return services;
+    }
+
+    public static void AddIntegrationEventConsumers(IRegistrationConfigurator configure)
+    {
+        configure.AddConsumer<UserRegisteredIntegrationEventConsumer>();
     }
 }

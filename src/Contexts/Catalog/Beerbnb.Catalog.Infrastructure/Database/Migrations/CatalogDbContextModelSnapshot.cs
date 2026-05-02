@@ -82,6 +82,9 @@ namespace Beerbnb.Catalog.Infrastructure.Database.Migrations
                     b.HasKey("Id")
                         .HasName("pk_listings");
 
+                    b.HasIndex("HostId")
+                        .HasDatabaseName("ix_listings_host_id");
+
                     b.HasIndex("City", "IsActive")
                         .HasDatabaseName("ix_listings_city_is_active");
 
@@ -130,6 +133,97 @@ namespace Beerbnb.Catalog.Infrastructure.Database.Migrations
                             NightlyRate = 155.00m,
                             UpdatedOnUtc = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
                         });
+                });
+
+            modelBuilder.Entity("Beerbnb.Catalog.Infrastructure.Owners.Owner", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("id");
+
+                    b.Property<DateTime>("CreatedOnUtc")
+                        .HasColumnType("datetime2")
+                        .HasColumnName("created_on_utc");
+
+                    b.Property<string>("DisplayName")
+                        .IsRequired()
+                        .HasMaxLength(120)
+                        .HasColumnType("nvarchar(120)")
+                        .HasColumnName("display_name");
+
+                    b.Property<string>("Email")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)")
+                        .HasColumnName("email");
+
+                    b.Property<Guid>("IdentityUserId")
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("identity_user_id");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("bit")
+                        .HasColumnName("is_active");
+
+                    b.Property<DateTime>("UpdatedOnUtc")
+                        .HasColumnType("datetime2")
+                        .HasColumnName("updated_on_utc");
+
+                    b.HasKey("Id")
+                        .HasName("pk_owners");
+
+                    b.HasIndex("Email")
+                        .IsUnique()
+                        .HasDatabaseName("ix_owners_email");
+
+                    b.HasIndex("IdentityUserId")
+                        .IsUnique()
+                        .HasDatabaseName("ix_owners_identity_user_id");
+
+                    b.ToTable("owners", "catalog");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = new Guid("aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa"),
+                            CreatedOnUtc = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            DisplayName = "Hearthline Host Team",
+                            Email = "hosts+hearthline@beerbnb.local",
+                            IdentityUserId = new Guid("aaaaaaaa-0000-0000-0000-000000000001"),
+                            IsActive = true,
+                            UpdatedOnUtc = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = new Guid("bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb"),
+                            CreatedOnUtc = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            DisplayName = "Blue Ridge Barrelhouse Hosts",
+                            Email = "hosts+blueridge@beerbnb.local",
+                            IdentityUserId = new Guid("bbbbbbbb-0000-0000-0000-000000000001"),
+                            IsActive = true,
+                            UpdatedOnUtc = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = new Guid("cccccccc-cccc-cccc-cccc-cccccccccccc"),
+                            CreatedOnUtc = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            DisplayName = "Cascade Maltworks Hosts",
+                            Email = "hosts+cascade@beerbnb.local",
+                            IdentityUserId = new Guid("cccccccc-0000-0000-0000-000000000001"),
+                            IsActive = true,
+                            UpdatedOnUtc = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
+                        });
+                });
+
+            modelBuilder.Entity("Beerbnb.Catalog.Infrastructure.Listings.Listing", b =>
+                {
+                    b.HasOne("Beerbnb.Catalog.Infrastructure.Owners.Owner", null)
+                        .WithMany()
+                        .HasForeignKey("HostId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_listings_owners_host_id");
                 });
 #pragma warning restore 612, 618
         }

@@ -15,6 +15,8 @@ internal sealed class UserConfiguration : IEntityTypeConfiguration<User>
         builder.Property(u => u.LastName).HasMaxLength(200);
 
         builder.Property(u => u.Email).HasMaxLength(300);
+        
+        builder.Property(u => u.IsBnbOwner).IsRequired();
 
         builder.HasIndex(u => u.Email).IsUnique();
 

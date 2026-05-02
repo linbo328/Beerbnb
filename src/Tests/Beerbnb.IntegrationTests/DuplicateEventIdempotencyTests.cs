@@ -304,6 +304,57 @@ public sealed class DuplicateEventIdempotencyTests
         Assert.Equal(bookedAmount, reservationDoc.RootElement.GetProperty("amount").GetDecimal());
     }
 
+    [Fact]
+    public async Task UserRegistered_Event_Should_AutoCreate_Owner_And_Allow_Listing_Creation()
+    {
+        using var http = new HttpClient { BaseAddress = new Uri(_baseUrl) };
+        await WaitForApiAsync(http);
+
+        Guid identityUserId = Guid.NewGuid();
+        string email = $"owner-{Guid.NewGuid():N}@beerbnb.local";
+
+        var userRegisteredPayload = new
+        {
+            userId = identityUserId,
+            email,
+            firstName = "New",
+            lastName = "Owner",
+            isBnbOwner = true
+        };
+
+        await PostAcceptedAsync(http, "/test/events/user-registered", userRegisteredPayload);
+
+        await WaitForValueAsync(
+            "SELECT COUNT(1) FROM catalog.owners WHERE identity_user_id = @IdentityUserId",
+            1,
+            new { IdentityUserId = identityUserId });
+
+        var createListingPayload = new
+        {
+            name = "Owner Event Lodge",
+            city = "Seattle",
+            country = "USA",
+            breweryName = "Rain Barrel Brew Co",
+            maxGuests = 5,
+            nightlyRate = 210
+        };
+
+        using HttpResponseMessage listingResponse =
+            await http.PostAsJsonAsync($"/hosts/{identityUserId}/listings", createListingPayload);
+        listingResponse.EnsureSuccessStatusCode();
+
+        string listingJson = await listingResponse.Content.ReadAsStringAsync();
+        using JsonDocument listingDoc = JsonDocument.Parse(listingJson);
+        Guid listingId = listingDoc.RootElement.GetProperty("listingId").GetGuid();
+
+        Assert.NotEqual(Guid.Empty, listingId);
+
+        await WaitForValueAsync(
+            "SELECT COUNT(1) FROM catalog.listings WHERE id = @ListingId AND host_id = @HostId",
+            1,
+            new { ListingId = listingId, HostId = identityUserId });
+    }
+
     private static async Task PostAcceptedAsync(HttpClient httpClient, string path, object payload)
     {
         using HttpResponseMessage response = await httpClient.PostAsJsonAsync(path, payload);

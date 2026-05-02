@@ -215,6 +215,10 @@ namespace Beerbnb.Identity.Infrastructure.Database.Migrations
                         .HasColumnType("nvarchar(450)")
                         .HasColumnName("identity_id");
 
+                    b.Property<bool>("IsBnbOwner")
+                        .HasColumnType("bit")
+                        .HasColumnName("is_bnb_owner");
+
                     b.Property<string>("LastName")
                         .IsRequired()
                         .HasMaxLength(200)

@@ -19,7 +19,8 @@ internal sealed class RegisterUser : IEndpoint
                 request.Email,
                 request.Password,
                 request.FirstName,
-                request.LastName));
+                request.LastName,
+                request.IsBnbOwner));
 
             return result.Match(Results.Ok, ApiResults.Problem);
         })
@@ -36,5 +37,7 @@ internal sealed class RegisterUser : IEndpoint
         public string FirstName { get; init; }
 
         public string LastName { get; init; }
+
+        public bool IsBnbOwner { get; init; }
     }
 }

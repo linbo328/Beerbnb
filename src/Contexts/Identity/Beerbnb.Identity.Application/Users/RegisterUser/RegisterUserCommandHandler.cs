@@ -23,7 +23,12 @@ internal sealed class RegisterUserCommandHandler(
             return Result.Failure<Guid>(result.Error);
         }
 
-        var user = User.Create(request.Email, request.FirstName, request.LastName, result.Value);
+        var user = User.Create(
+            request.Email,
+            request.FirstName,
+            request.LastName,
+            result.Value,
+            request.IsBnbOwner);
 
         userRepository.Insert(user);
 

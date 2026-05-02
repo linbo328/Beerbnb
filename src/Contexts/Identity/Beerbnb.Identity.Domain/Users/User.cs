@@ -18,9 +18,11 @@ public sealed class User : AggregateRoot<Guid>
 
     public string IdentityId { get; private set; }
 
+    public bool IsBnbOwner { get; private set; }
+
     public IReadOnlyCollection<Role> Roles => _roles.ToList();
 
-    public static User Create(string email, string firstName, string lastName, string identityId)
+    public static User Create(string email, string firstName, string lastName, string identityId, bool isBnbOwner)
     {
         var user = new User
         {
@@ -29,11 +31,12 @@ public sealed class User : AggregateRoot<Guid>
             FirstName = firstName,
             LastName = lastName,
             IdentityId = identityId,
+            IsBnbOwner = isBnbOwner
         };
 
         user._roles.Add(Role.Member);
 
-        user.Raise(new UserRegisteredDomainEvent(user.Id));
+        user.Raise(new UserRegisteredDomainEvent(user.Id, user.IsBnbOwner));
 
         return user;
     }

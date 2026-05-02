@@ -20,6 +20,10 @@ internal sealed class ListingConfiguration : IEntityTypeConfiguration<Listing>
         builder.Property(x => x.UpdatedOnUtc).IsRequired();
 
         builder.HasIndex(x => new { x.City, x.IsActive });
+        builder.HasOne<Owners.Owner>()
+            .WithMany()
+            .HasForeignKey(x => x.HostId)
+            .OnDelete(DeleteBehavior.Restrict);
 
         DateTime seedTime = new(2026, 1, 1, 0, 0, 0, DateTimeKind.Utc);
 

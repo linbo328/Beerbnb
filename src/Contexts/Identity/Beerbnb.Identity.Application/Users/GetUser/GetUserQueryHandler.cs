@@ -20,7 +20,8 @@ internal sealed class GetUserQueryHandler(IDbConnectionFactory dbConnectionFacto
                  id AS {nameof(UserResponse.Id)},
                  email AS {nameof(UserResponse.Email)},
                  first_name AS {nameof(UserResponse.FirstName)},
-                 last_name AS {nameof(UserResponse.LastName)}
+                 last_name AS {nameof(UserResponse.LastName)},
+                 is_bnb_owner AS {nameof(UserResponse.IsBnbOwner)}
              FROM users.users
              WHERE id = @UserId
              """;

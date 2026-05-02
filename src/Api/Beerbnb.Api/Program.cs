@@ -45,7 +45,8 @@ builder.Services.AddInfrastructure(
         AvailabilityModule.AddIntegrationEventConsumers,
         BreweryModule.AddIntegrationEventConsumers,
         PaymentModule.AddIntegrationEventConsumers,
-        ReservationModule.AddIntegrationEventConsumers
+        ReservationModule.AddIntegrationEventConsumers,
+        CatalogModule.AddIntegrationEventConsumers
     ],
     databaseConnectionString,
     redisConnectionString);
