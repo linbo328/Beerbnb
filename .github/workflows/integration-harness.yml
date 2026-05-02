@@ -116,6 +116,13 @@ jobs:
           done
           exit 1
 
+      - name: Run typed integration tests
+        timeout-minutes: 8
+        env:
+          BEERBNB_BASE_URL: http://localhost:8080
+          BEERBNB_DB_CONNECTION_STRING: Server=localhost,1433;Database=beerbnb;User Id=sa;Password=Q2Ley4cD9R8TXjp9I2ChylvDJ03B2QFHmBcZFvbUNFEJyUnNUG0ThgIpAWV4J8eN;TrustServerCertificate=true;Encrypt=false;
+        run: dotnet test src/Tests/Beerbnb.IntegrationTests/Beerbnb.IntegrationTests.csproj
+
       - name: Dump logs on failure
         if: failure()
         run: docker compose -f compose.yaml logs --no-color

@@ -41,7 +41,7 @@
       - MSSQL_PID=Developer
       - MSSQL_SA_PASSWORD=Q2Ley4cD9R8TXjp9I2ChylvDJ03B2QFHmBcZFvbUNFEJyUnNUG0ThgIpAWV4J8eN
     volumes:
-      - ./.containers/db:/var/opt/mssql
+      - sql_data:/var/opt/mssql
     ports:
       - "1433:1433"
     healthcheck:
@@ -122,3 +122,6 @@
       - ./.containers/mongo:/data/db
     ports:
       - "27017:27017"
+    
+volumes:
+  sql_data: 

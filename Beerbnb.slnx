@@ -45,5 +45,6 @@
   </Folder>
   <Folder Name="/src/Tests/">
     <Project Path="src/Tests/Beerbnb.Reservation.Domain.Tests/Beerbnb.Reservation.Domain.Tests.csproj" />
+    <Project Path="src/Tests/Beerbnb.IntegrationTests/Beerbnb.IntegrationTests.csproj" />
   </Folder>
 </Solution>
