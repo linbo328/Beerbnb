@@ -22,7 +22,8 @@ internal sealed class ReservationRequestedDomainEventHandler(IEventBus eventBus)
                 domainEvent.CheckIn,
                 domainEvent.CheckOut,
                 domainEvent.GuestCount,
-                domainEvent.Amount),
+                domainEvent.Amount,
+                domainEvent.BrewSelectionRequired),
             cancellationToken);
     }
 }

@@ -72,7 +72,8 @@ public sealed class Reservation : AggregateRoot<Guid>
             reservation.CheckIn,
             reservation.CheckOut,
             reservation.GuestCount,
-            reservation.Amount));
+            reservation.Amount,
+            reservation.BrewSelectionRequired));
 
         return reservation;
     }

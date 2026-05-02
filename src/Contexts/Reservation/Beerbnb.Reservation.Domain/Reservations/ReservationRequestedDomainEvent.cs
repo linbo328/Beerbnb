@@ -11,7 +11,8 @@ public sealed class ReservationRequestedDomainEvent : DomainEvent
         DateOnly checkIn,
         DateOnly checkOut,
         int guestCount,
-        decimal amount)
+        decimal amount,
+        bool brewSelectionRequired)
     {
         ReservationId = reservationId;
         ListingId = listingId;
@@ -20,6 +21,7 @@ public sealed class ReservationRequestedDomainEvent : DomainEvent
         CheckOut = checkOut;
         GuestCount = guestCount;
         Amount = amount;
+        BrewSelectionRequired = brewSelectionRequired;
     }
 
     public Guid ReservationId { get; }
@@ -35,4 +37,6 @@ public sealed class ReservationRequestedDomainEvent : DomainEvent
     public int GuestCount { get; }
 
     public decimal Amount { get; }
+
+    public bool BrewSelectionRequired { get; }
 }

@@ -2,12 +2,15 @@ using System.Reflection;
 using Beerbnb.Api.Extensions;
 using Beerbnb.Api.Middleware;
 using Beerbnb.Api.OpenTelemetry;
+using Beerbnb.Availability.Infrastructure;
+using Beerbnb.Brewery.Infrastructure;
 using Beerbnb.Notification.Infrastructure;
 using Beerbnb.Common.Application;
 using Beerbnb.Common.Infrastructure;
 using Beerbnb.Common.Infrastructure.Configuration;
 using Beerbnb.Common.Presentation.Endpoints;
 using Beerbnb.Identity.Infrastructure;
+using Beerbnb.Payment.Infrastructure;
 using Beerbnb.Reservation.Infrastructure;
 using HealthChecks.UI.Client;
 using Microsoft.AspNetCore.Diagnostics.HealthChecks;
@@ -38,6 +41,9 @@ builder.Services.AddInfrastructure(
     DiagnosticsConfig.ServiceName,
     [
         NotificationModule.AddIntegrationEventConsumers,
+        AvailabilityModule.AddIntegrationEventConsumers,
+        BreweryModule.AddIntegrationEventConsumers,
+        PaymentModule.AddIntegrationEventConsumers,
         ReservationModule.AddIntegrationEventConsumers
     ],
     databaseConnectionString,
@@ -55,6 +61,9 @@ builder.Configuration.AddContexts(["identity", "notification", "reservation"]);
 builder.Services.AddUsersModule(builder.Configuration);
 builder.Services.AddNotificationModule(builder.Configuration);
 builder.Services.AddReservationModule(builder.Configuration);
+builder.Services.AddAvailabilityModule();
+builder.Services.AddBreweryModule();
+builder.Services.AddPaymentModule();
 
 WebApplication app = builder.Build();
 

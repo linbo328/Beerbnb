@@ -13,7 +13,8 @@ public sealed class ReservationRequestedIntegrationEvent : IntegrationEvent
         DateOnly checkIn,
         DateOnly checkOut,
         int guestCount,
-        decimal amount)
+        decimal amount,
+        bool brewSelectionRequired)
         : base(id, occurredOnUtc)
     {
         ReservationId = reservationId;
@@ -23,6 +24,7 @@ public sealed class ReservationRequestedIntegrationEvent : IntegrationEvent
         CheckOut = checkOut;
         GuestCount = guestCount;
         Amount = amount;
+        BrewSelectionRequired = brewSelectionRequired;
     }
 
     public Guid ReservationId { get; init; }
@@ -32,4 +34,5 @@ public sealed class ReservationRequestedIntegrationEvent : IntegrationEvent
     public DateOnly CheckOut { get; init; }
     public int GuestCount { get; init; }
     public decimal Amount { get; init; }
+    public bool BrewSelectionRequired { get; init; }
 }
