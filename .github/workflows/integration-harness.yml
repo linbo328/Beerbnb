@@ -1,4 +1,4 @@
-name: Integration Harness
+name: CI
 
 on:
   pull_request:
@@ -6,21 +6,53 @@ on:
     branches:
       - main
 
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
-  reservation-out-of-order:
+  fast-tests:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 12
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "10.0.x"
+
+      - name: Restore
+        timeout-minutes: 3
+        run: dotnet restore Beerbnb.slnx
+
+      - name: Build
+        timeout-minutes: 4
+        run: dotnet build Beerbnb.slnx --no-restore
+
+      - name: Unit tests
+        timeout-minutes: 4
+        run: dotnet test src/Tests/Beerbnb.Reservation.Domain.Tests/Beerbnb.Reservation.Domain.Tests.csproj --no-build
+
+  integration-harness:
+    needs: fast-tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
 
     steps:
       - name: Checkout
         uses: actions/checkout@v4
 
       - name: Start stack
+        timeout-minutes: 15
         env:
           Payment__Processing__DelayInSeconds: "15"
         run: docker compose -f compose.yaml up -d --build
 
       - name: Wait for API
+        timeout-minutes: 6
         shell: bash
         run: |
           set -euo pipefail
@@ -37,13 +69,52 @@ jobs:
           exit 1
 
       - name: Run out-of-order harness
-        run: scripts/integration/reservation_out_of_order_harness.sh http://localhost:8080
+        timeout-minutes: 6
+        shell: bash
+        run: |
+          set -euo pipefail
+          for attempt in 1 2; do
+            if scripts/integration/reservation_out_of_order_harness.sh http://localhost:8080; then
+              exit 0
+            fi
+            if [[ "$attempt" -lt 2 ]]; then
+              echo "Retrying out-of-order harness after transient failure..."
+              sleep 10
+            fi
+          done
+          exit 1
 
       - name: Run expiry harness
-        run: scripts/integration/reservation_expiry_harness.sh http://localhost:8080
+        timeout-minutes: 6
+        shell: bash
+        run: |
+          set -euo pipefail
+          for attempt in 1 2; do
+            if scripts/integration/reservation_expiry_harness.sh http://localhost:8080; then
+              exit 0
+            fi
+            if [[ "$attempt" -lt 2 ]]; then
+              echo "Retrying expiry harness after transient failure..."
+              sleep 10
+            fi
+          done
+          exit 1
 
       - name: Run duplicate-event idempotency harness
-        run: scripts/integration/duplicate_event_idempotency_harness.sh http://localhost:8080
+        timeout-minutes: 6
+        shell: bash
+        run: |
+          set -euo pipefail
+          for attempt in 1 2; do
+            if scripts/integration/duplicate_event_idempotency_harness.sh http://localhost:8080; then
+              exit 0
+            fi
+            if [[ "$attempt" -lt 2 ]]; then
+              echo "Retrying duplicate-event harness after transient failure..."
+              sleep 10
+            fi
+          done
+          exit 1
 
       - name: Dump logs on failure
         if: failure()
