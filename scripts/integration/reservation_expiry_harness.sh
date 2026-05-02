@@ -74,6 +74,35 @@ wait_for_holds_created() {
   wait_for_hold_status "brewery" "brew_capacity_holds" "$reservation_id" "Held" 45 2
 }
 
+notification_count() {
+  local reservation_id="$1"
+  local notification_type="$2"
+
+  docker compose -f compose.yaml exec -T beerbnb-db \
+    /opt/mssql-tools18/bin/sqlcmd \
+    -S localhost -U sa -P "$DB_PASSWORD" -C -d beerbnb -h -1 -W \
+    -Q "SET NOCOUNT ON; SELECT COUNT(1) FROM notification.notifications WHERE reservation_id = '${reservation_id}' AND notification_type = '${notification_type}';" \
+    | tr -d '\r' | sed '/^\s*$/d' | tail -n 1
+}
+
+wait_for_notification() {
+  local reservation_id="$1"
+  local notification_type="$2"
+  local max_attempts="${3:-40}"
+  local sleep_seconds="${4:-2}"
+
+  local count
+  for _ in $(seq 1 "$max_attempts"); do
+    count="$(notification_count "$reservation_id" "$notification_type")"
+    if [[ -n "$count" && "$count" -ge 1 ]]; then
+      return 0
+    fi
+    sleep "$sleep_seconds"
+  done
+
+  fail "Expected notification type ${notification_type} for reservation ${reservation_id}"
+}
+
 echo "Running reservation expiry harness against $BASE_URL"
 
 LISTING_ID="$(uuidgen)"
@@ -106,6 +135,7 @@ echo "Reached Expired"
 
 wait_for_hold_status "availability" "inventory_holds" "$RES_ID" "Released" 45 2
 wait_for_hold_status "brewery" "brew_capacity_holds" "$RES_ID" "Released" 45 2
+wait_for_notification "$RES_ID" "ReservationExpired" 45 2
 
 echo "PASS: reservation expired and compensation releases completed"
 echo "$FINAL_BODY"

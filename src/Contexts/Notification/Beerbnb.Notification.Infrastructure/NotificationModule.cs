@@ -4,9 +4,11 @@ using Beerbnb.Common.Presentation.Endpoints;
 using Beerbnb.Identity.Integration;
 using Beerbnb.Reservation.Integration;
 using Beerbnb.Notification.Application.Abstractions.Email;
+using Beerbnb.Notification.Application.Abstractions.Notifications;
 using Beerbnb.Notification.Infrastructure.Database;
 using Beerbnb.Notification.Infrastructure.Email;
 using Beerbnb.Notification.Infrastructure.Inbox;
+using Beerbnb.Notification.Infrastructure.Notifications;
 using MassTransit;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Migrations;
@@ -62,6 +64,7 @@ public static class NotificationModule
             });
 
         services.AddScoped<IWelcomeEmailService, WelcomeEmailService>();
+        services.AddScoped<INotificationAuditStore, NotificationAuditStore>();
 
         services.Configure<InboxOptions>(configuration.GetSection("Notification:Inbox"));
         services.ConfigureOptions<ConfigureProcessInboxJob>();

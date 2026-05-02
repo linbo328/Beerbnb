@@ -2,6 +2,7 @@
 set -euo pipefail
 
 BASE_URL="${1:-http://localhost:8080}"
+DB_PASSWORD="${2:-Q2Ley4cD9R8TXjp9I2ChylvDJ03B2QFHmBcZFvbUNFEJyUnNUG0ThgIpAWV4J8eN}"
 
 fail() {
   echo "FAIL: $1" >&2
@@ -61,6 +62,35 @@ wait_for_refunded_amount() {
   fail "Reservation $reservation_id did not report refundedAmount > 0"
 }
 
+notification_count() {
+  local reservation_id="$1"
+  local notification_type="$2"
+
+  docker compose -f compose.yaml exec -T beerbnb-db \
+    /opt/mssql-tools18/bin/sqlcmd \
+    -S localhost -U sa -P "$DB_PASSWORD" -C -d beerbnb -h -1 -W \
+    -Q "SET NOCOUNT ON; SELECT COUNT(1) FROM notification.notifications WHERE reservation_id = '${reservation_id}' AND notification_type = '${notification_type}';" \
+    | tr -d '\r' | sed '/^\s*$/d' | tail -n 1
+}
+
+wait_for_notification() {
+  local reservation_id="$1"
+  local notification_type="$2"
+  local max_attempts="${3:-40}"
+  local sleep_seconds="${4:-2}"
+
+  local count
+  for _ in $(seq 1 "$max_attempts"); do
+    count="$(notification_count "$reservation_id" "$notification_type")"
+    if [[ -n "$count" && "$count" -ge 1 ]]; then
+      return 0
+    fi
+    sleep "$sleep_seconds"
+  done
+
+  fail "Expected notification type ${notification_type} for reservation ${reservation_id}"
+}
+
 echo "Running out-of-order reservation harness against $BASE_URL"
 
 LISTING_ID="$(uuidgen)"
@@ -94,6 +124,8 @@ curl -sS -X POST "$BASE_URL/test/events/inventory-held" \
 FINAL_BODY="$(wait_for_refunded_amount "$RES_ID" 40 3)"
 FINAL_STATUS="$(extract_field "$FINAL_BODY" "status")"
 [[ "$FINAL_STATUS" == "Cancelled" ]] || fail "Expected status Cancelled after late events, got $FINAL_STATUS"
+
+wait_for_notification "$RES_ID" "RefundIssued" 45 2
 
 echo "PASS: out-of-order events were ignored safely"
 echo "$FINAL_BODY"

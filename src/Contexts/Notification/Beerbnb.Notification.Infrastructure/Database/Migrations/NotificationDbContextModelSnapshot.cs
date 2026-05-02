@@ -75,6 +75,50 @@ namespace Beerbnb.Notification.Infrastructure.Database.Migrations
 
                     b.ToTable("inbox_message_consumers", "notification");
                 });
+
+            modelBuilder.Entity("Beerbnb.Notification.Infrastructure.Notifications.NotificationAuditRecord", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("id");
+
+                    b.Property<DateTime>("CreatedOnUtc")
+                        .HasColumnType("datetime2")
+                        .HasColumnName("created_on_utc");
+
+                    b.Property<string>("Details")
+                        .IsRequired()
+                        .HasMaxLength(256)
+                        .HasColumnType("nvarchar(256)")
+                        .HasColumnName("details");
+
+                    b.Property<Guid>("IntegrationEventId")
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("integration_event_id");
+
+                    b.Property<string>("NotificationType")
+                        .IsRequired()
+                        .HasMaxLength(64)
+                        .HasColumnType("nvarchar(64)")
+                        .HasColumnName("notification_type");
+
+                    b.Property<Guid>("ReservationId")
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("reservation_id");
+
+                    b.HasKey("Id")
+                        .HasName("pk_notifications");
+
+                    b.HasIndex("IntegrationEventId")
+                        .IsUnique()
+                        .HasDatabaseName("ix_notifications_integration_event_id");
+
+                    b.HasIndex("ReservationId", "NotificationType")
+                        .HasDatabaseName("ix_notifications_reservation_id_notification_type");
+
+                    b.ToTable("notifications", "notification");
+                });
 #pragma warning restore 612, 618
         }
     }
