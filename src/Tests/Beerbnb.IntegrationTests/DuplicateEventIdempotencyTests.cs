@@ -355,6 +355,86 @@ public sealed class DuplicateEventIdempotencyTests
             new { ListingId = listingId, HostId = identityUserId });
     }
 
+    [Fact]
+    public async Task Owner_Should_Manage_Listing_Lifecycle()
+    {
+        using var http = new HttpClient { BaseAddress = new Uri(_baseUrl) };
+        await WaitForApiAsync(http);
+
+        Guid ownerUserId = Guid.NewGuid();
+        string ownerEmail = $"lifecycle-{Guid.NewGuid():N}@beerbnb.local";
+
+        await PostAcceptedAsync(http, "/test/events/user-registered", new
+        {
+            userId = ownerUserId,
+            email = ownerEmail,
+            firstName = "Lifecycle",
+            lastName = "Owner",
+            isBnbOwner = true
+        });
+
+        await WaitForValueAsync(
+            "SELECT COUNT(1) FROM catalog.owners WHERE identity_user_id = @IdentityUserId",
+            1,
+            new { IdentityUserId = ownerUserId });
+
+        var createPayload = new
+        {
+            name = "Lifecycle Test Lodge",
+            city = "Denver",
+            country = "USA",
+            breweryName = "Mile High Brew",
+            maxGuests = 4,
+            nightlyRate = 180
+        };
+
+        using HttpResponseMessage createResponse =
+            await http.PostAsJsonAsync($"/hosts/{ownerUserId}/listings", createPayload);
+        createResponse.EnsureSuccessStatusCode();
+
+        string createJson = await createResponse.Content.ReadAsStringAsync();
+        using JsonDocument createDoc = JsonDocument.Parse(createJson);
+        Guid listingId = createDoc.RootElement.GetProperty("listingId").GetGuid();
+
+        using HttpResponseMessage listResponse = await http.GetAsync($"/hosts/{ownerUserId}/listings");
+        listResponse.EnsureSuccessStatusCode();
+        string listJson = await listResponse.Content.ReadAsStringAsync();
+        using JsonDocument listDoc = JsonDocument.Parse(listJson);
+        Assert.True(listDoc.RootElement.GetArrayLength() >= 1);
+
+        var updatePayload = new
+        {
+            nightlyRate = 205,
+            maxGuests = 5
+        };
+
+        using HttpResponseMessage updateResponse =
+            await http.PatchAsJsonAsync($"/hosts/{ownerUserId}/listings/{listingId}", updatePayload);
+        updateResponse.EnsureSuccessStatusCode();
+        string updateJson = await updateResponse.Content.ReadAsStringAsync();
+        using JsonDocument updateDoc = JsonDocument.Parse(updateJson);
+        Assert.Equal(205m, updateDoc.RootElement.GetProperty("nightlyRate").GetDecimal());
+        Assert.Equal(5, updateDoc.RootElement.GetProperty("maxGuests").GetInt32());
+
+        using HttpResponseMessage deactivateResponse =
+            await http.PostAsJsonAsync($"/hosts/{ownerUserId}/listings/{listingId}/deactivate", new { });
+        Assert.Equal(System.Net.HttpStatusCode.NoContent, deactivateResponse.StatusCode);
+
+        await WaitForValueAsync(
+            "SELECT is_active FROM catalog.listings WHERE id = @ListingId",
+            false,
+            new { ListingId = listingId });
+
+        using HttpResponseMessage activateResponse =
+            await http.PostAsJsonAsync($"/hosts/{ownerUserId}/listings/{listingId}/activate", new { });
+        Assert.Equal(System.Net.HttpStatusCode.NoContent, activateResponse.StatusCode);
+
+        await WaitForValueAsync(
+            "SELECT is_active FROM catalog.listings WHERE id = @ListingId",
+            true,
+            new { ListingId = listingId });
+    }
+
     private static async Task PostAcceptedAsync(HttpClient httpClient, string path, object payload)
     {
         using HttpResponseMessage response = await httpClient.PostAsJsonAsync(path, payload);
