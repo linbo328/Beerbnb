@@ -61,7 +61,7 @@ builder.Configuration.AddContexts(["identity", "notification", "reservation"]);
 builder.Services.AddUsersModule(builder.Configuration);
 builder.Services.AddNotificationModule(builder.Configuration);
 builder.Services.AddReservationModule(builder.Configuration);
-builder.Services.AddAvailabilityModule();
+builder.Services.AddAvailabilityModule(builder.Configuration);
 builder.Services.AddBreweryModule();
 builder.Services.AddPaymentModule();
 
