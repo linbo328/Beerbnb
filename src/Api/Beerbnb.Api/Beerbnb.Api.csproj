@@ -22,6 +22,7 @@
     <ItemGroup>
       <ProjectReference Include="..\..\Contexts\Notification\Beerbnb.Notification.Infrastructure\Beerbnb.Notification.Infrastructure.csproj" />
       <ProjectReference Include="..\..\Contexts\Identity\Beerbnb.Identity.Infrastructure\Beerbnb.Identity.Infrastructure.csproj" />
+      <ProjectReference Include="..\..\Contexts\Reservation\Beerbnb.Reservation.Infrastructure\Beerbnb.Reservation.Infrastructure.csproj" />
     </ItemGroup>
 
     <ItemGroup>

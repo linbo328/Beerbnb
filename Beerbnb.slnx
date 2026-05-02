@@ -27,4 +27,11 @@
     <Project Path="src/Contexts/Identity/Beerbnb.Identity.Integration/Beerbnb.Identity.Integration.csproj" />
     <Project Path="src/Contexts/Identity/Beerbnb.Identity.Presentation/Beerbnb.Identity.Presentation.csproj" />
   </Folder>
+  <Folder Name="/src/Contexts/Reservation/">
+    <Project Path="src/Contexts/Reservation/Beerbnb.Reservation.Application/Beerbnb.Reservation.Application.csproj" />
+    <Project Path="src/Contexts/Reservation/Beerbnb.Reservation.Domain/Beerbnb.Reservation.Domain.csproj" />
+    <Project Path="src/Contexts/Reservation/Beerbnb.Reservation.Infrastructure/Beerbnb.Reservation.Infrastructure.csproj" />
+    <Project Path="src/Contexts/Reservation/Beerbnb.Reservation.Integration/Beerbnb.Reservation.Integration.csproj" />
+    <Project Path="src/Contexts/Reservation/Beerbnb.Reservation.Presentation/Beerbnb.Reservation.Presentation.csproj" />
+  </Folder>
 </Solution>
