@@ -5,6 +5,7 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Migrations;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Options;
 
 namespace Beerbnb.Payment.Infrastructure;
 
@@ -19,6 +20,9 @@ public static class PaymentModule
                     sqlServerOptions => sqlServerOptions
                         .MigrationsHistoryTable(HistoryRepository.DefaultTableName, Schemas.Payment))
                 .UseSnakeCaseNamingConvention());
+
+        services.Configure<PaymentProcessingOptions>(configuration.GetSection("Payment:Processing"));
+        services.AddSingleton<IValidateOptions<PaymentProcessingOptions>, PaymentProcessingOptionsValidator>();
 
         return services;
     }

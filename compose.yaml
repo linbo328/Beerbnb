@@ -8,6 +8,7 @@
       - ASPNETCORE_ENVIRONMENT=Development
       - ASPNETCORE_HTTP_PORTS=8080
       - Notification__Email__Smtp__Host=beerbnb-papercut
+      - Payment__Processing__DelayInSeconds=${Payment__Processing__DelayInSeconds:-0}
     ports:
       - "8080:8080"
     depends_on:

@@ -4,12 +4,14 @@ using Beerbnb.Payment.Infrastructure.Payments;
 using Beerbnb.Reservation.Integration;
 using MassTransit;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Options;
 
 namespace Beerbnb.Payment.Infrastructure.Consumers;
 
 internal sealed class ReservationPendingPaymentIntegrationEventConsumer(
     PaymentDbContext dbContext,
-    IEventBus eventBus)
+    IEventBus eventBus,
+    IOptions<PaymentProcessingOptions> processingOptions)
     : IConsumer<ReservationPendingPaymentIntegrationEvent>
 {
     public async Task Consume(ConsumeContext<ReservationPendingPaymentIntegrationEvent> context)
@@ -22,6 +24,11 @@ internal sealed class ReservationPendingPaymentIntegrationEventConsumer(
         if (alreadyHandled)
         {
             return;
+        }
+
+        if (processingOptions.Value.DelayInSeconds > 0)
+        {
+            await Task.Delay(TimeSpan.FromSeconds(processingOptions.Value.DelayInSeconds), context.CancellationToken);
         }
 
         if (message.Amount <= 0)

@@ -1,6 +1,8 @@
 using Beerbnb.Common.Application.EventBus;
 using Beerbnb.Common.Presentation.Endpoints;
+using Beerbnb.Reservation.Application.Reservations.ExpireReservation;
 using Beerbnb.Reservation.Integration;
+using MediatR;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Routing;
@@ -54,6 +56,24 @@ internal sealed class PublishTestEvents : IEndpoint
             })
             .AllowAnonymous()
             .WithTags("TestEvents");
+
+        app.MapPost("test/reservations/{id:guid}/expire", async (
+                Guid id,
+                ExpireReservationRequest request,
+                IHostEnvironment environment,
+                ISender sender) =>
+            {
+                if (!environment.IsDevelopment())
+                {
+                    return Results.NotFound();
+                }
+
+                await sender.Send(new ExpireReservationCommand(id, request.Reason ?? "test_expire"));
+
+                return Results.Accepted();
+            })
+            .AllowAnonymous()
+            .WithTags("TestEvents");
     }
 
     internal sealed class InventoryHeldRequest
@@ -67,5 +87,10 @@ internal sealed class PublishTestEvents : IEndpoint
         public Guid ReservationId { get; init; }
         public Guid? PaymentId { get; init; }
         public decimal CapturedAmount { get; init; }
+    }
+
+    internal sealed class ExpireReservationRequest
+    {
+        public string? Reason { get; init; }
     }
 }

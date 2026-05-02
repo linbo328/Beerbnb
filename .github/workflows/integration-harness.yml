@@ -16,6 +16,8 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Start stack
+        env:
+          Payment__Processing__DelayInSeconds: "15"
         run: docker compose -f compose.yaml up -d --build
 
       - name: Wait for API
@@ -36,6 +38,9 @@ jobs:
 
       - name: Run out-of-order harness
         run: scripts/integration/reservation_out_of_order_harness.sh http://localhost:8080
+
+      - name: Run expiry harness
+        run: scripts/integration/reservation_expiry_harness.sh http://localhost:8080
 
       - name: Dump logs on failure
         if: failure()
