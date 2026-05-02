@@ -15,4 +15,6 @@ public sealed class ReservationResponse
     public bool BrewSelectionRequired { get; init; }
     public decimal RefundedAmount { get; init; }
     public DateTime? RefundedOnUtc { get; init; }
+    public DateTime CreatedOnUtc { get; init; }
+    public DateTime UpdatedOnUtc { get; init; }
 }

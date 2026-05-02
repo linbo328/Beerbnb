@@ -28,5 +28,6 @@ public static class BreweryModule
         configure.AddConsumer<ReservationRequestedIntegrationEventConsumer>();
         configure.AddConsumer<ReservationConfirmedIntegrationEventConsumer>();
         configure.AddConsumer<ReservationCancelledIntegrationEventConsumer>();
+        configure.AddConsumer<ReservationExpiredIntegrationEventConsumer>();
     }
 }

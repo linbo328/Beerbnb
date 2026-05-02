@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://beerbnb/contracts/events/reservation-confirmed.v1.payload.schema.json",
+  "title": "ReservationConfirmedPayloadV1",
+  "type": "object",
+  "required": [
+    "reservationId",
+    "listingId",
+    "guestId",
+    "paymentId",
+    "capturedAmount"
+  ],
+  "properties": {
+    "reservationId": { "type": "string", "format": "uuid" },
+    "listingId": { "type": "string", "format": "uuid" },
+    "guestId": { "type": "string", "format": "uuid" },
+    "paymentId": { "type": "string", "format": "uuid" },
+    "capturedAmount": { "type": "number", "minimum": 0 }
+  },
+  "additionalProperties": false
+}

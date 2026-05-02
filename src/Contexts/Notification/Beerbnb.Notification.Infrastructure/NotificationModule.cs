@@ -32,6 +32,7 @@ public static class NotificationModule
         configure.AddConsumer<IntegrationEventConsumer<UserRegisteredIntegrationEvent>>();
         configure.AddConsumer<IntegrationEventConsumer<ReservationConfirmedIntegrationEvent>>();
         configure.AddConsumer<IntegrationEventConsumer<ReservationCancelledIntegrationEvent>>();
+        configure.AddConsumer<IntegrationEventConsumer<ReservationExpiredIntegrationEvent>>();
         configure.AddConsumer<IntegrationEventConsumer<PaymentFailedIntegrationEvent>>();
         configure.AddConsumer<IntegrationEventConsumer<RefundIssuedIntegrationEvent>>();
     }

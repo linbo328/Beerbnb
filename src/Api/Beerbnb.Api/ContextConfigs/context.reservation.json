@@ -7,6 +7,11 @@
     "Inbox": {
       "IntervalInSeconds": 15,
       "BatchSize": 20
+    },
+    "Expiry": {
+      "IntervalInSeconds": 15,
+      "PendingTimeoutInSeconds": 90,
+      "BatchSize": 20
     }
   }
 }

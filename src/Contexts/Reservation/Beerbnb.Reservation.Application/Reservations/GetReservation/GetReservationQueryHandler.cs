@@ -31,7 +31,9 @@ internal sealed class GetReservationQueryHandler(IReservationRepository reservat
             BrewHoldId = reservation.BrewHoldId,
             BrewSelectionRequired = reservation.BrewSelectionRequired,
             RefundedAmount = reservation.RefundedAmount,
-            RefundedOnUtc = reservation.RefundedOnUtc
+            RefundedOnUtc = reservation.RefundedOnUtc,
+            CreatedOnUtc = reservation.CreatedOnUtc,
+            UpdatedOnUtc = reservation.UpdatedOnUtc
         };
     }
 }

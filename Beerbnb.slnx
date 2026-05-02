@@ -43,4 +43,7 @@
   <Folder Name="/src/Contexts/Payment/">
     <Project Path="src/Contexts/Payment/Beerbnb.Payment.Infrastructure/Beerbnb.Payment.Infrastructure.csproj" />
   </Folder>
+  <Folder Name="/src/Tests/">
+    <Project Path="src/Tests/Beerbnb.Reservation.Domain.Tests/Beerbnb.Reservation.Domain.Tests.csproj" />
+  </Folder>
 </Solution>

@@ -5,6 +5,7 @@ using Beerbnb.Common.Presentation.Endpoints;
 using Beerbnb.Reservation.Application.Abstractions.Data;
 using Beerbnb.Reservation.Domain.Reservations;
 using Beerbnb.Reservation.Infrastructure.Database;
+using Beerbnb.Reservation.Infrastructure.Expiry;
 using Beerbnb.Reservation.Infrastructure.Inbox;
 using Beerbnb.Reservation.Infrastructure.Outbox;
 using Beerbnb.Reservation.Infrastructure.Reservations;
@@ -60,6 +61,8 @@ public static class ReservationModule
         services.ConfigureOptions<ConfigureProcessOutboxJob>();
         services.Configure<InboxOptions>(configuration.GetSection("Reservation:Inbox"));
         services.ConfigureOptions<ConfigureProcessInboxJob>();
+        services.Configure<ExpiryOptions>(configuration.GetSection("Reservation:Expiry"));
+        services.ConfigureOptions<ConfigureProcessExpiryJob>();
     }
 
     private static void AddDomainEventHandlers(this IServiceCollection services)

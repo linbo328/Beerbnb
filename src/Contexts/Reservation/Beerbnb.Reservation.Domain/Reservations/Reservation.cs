@@ -32,6 +32,10 @@ public sealed class Reservation : AggregateRoot<Guid>
 
     public DateTime? RefundedOnUtc { get; private set; }
 
+    public DateTime CreatedOnUtc { get; private set; }
+
+    public DateTime UpdatedOnUtc { get; private set; }
+
     public static Result<Reservation> Create(
         Guid listingId,
         Guid guestId,
@@ -66,6 +70,8 @@ public sealed class Reservation : AggregateRoot<Guid>
             GuestCount = guestCount,
             Amount = amount,
             BrewSelectionRequired = brewSelectionRequired,
+            CreatedOnUtc = DateTime.UtcNow,
+            UpdatedOnUtc = DateTime.UtcNow,
             Status = ReservationStatus.Requested
         };
 
@@ -90,6 +96,7 @@ public sealed class Reservation : AggregateRoot<Guid>
         }
 
         InventoryHoldId = holdId;
+        UpdatedOnUtc = DateTime.UtcNow;
 
         TryMoveToPendingPayment();
     }
@@ -102,6 +109,7 @@ public sealed class Reservation : AggregateRoot<Guid>
         }
 
         BrewHoldId = holdId;
+        UpdatedOnUtc = DateTime.UtcNow;
 
         TryMoveToPendingPayment();
     }
@@ -114,6 +122,7 @@ public sealed class Reservation : AggregateRoot<Guid>
         }
 
         Status = ReservationStatus.Cancelled;
+        UpdatedOnUtc = DateTime.UtcNow;
         Raise(new ReservationCancelledDomainEvent(Id, ListingId, GuestId, reason));
     }
 
@@ -125,6 +134,7 @@ public sealed class Reservation : AggregateRoot<Guid>
         }
 
         Status = ReservationStatus.Confirmed;
+        UpdatedOnUtc = DateTime.UtcNow;
         Raise(new ReservationConfirmedDomainEvent(Id, ListingId, GuestId, paymentId, capturedAmount));
     }
 
@@ -137,6 +147,19 @@ public sealed class Reservation : AggregateRoot<Guid>
 
         RefundedAmount = amount;
         RefundedOnUtc = DateTime.UtcNow;
+        UpdatedOnUtc = DateTime.UtcNow;
+    }
+
+    public void Expire(string reason)
+    {
+        if (IsTerminal() || Status == ReservationStatus.Confirmed)
+        {
+            return;
+        }
+
+        Status = ReservationStatus.Expired;
+        UpdatedOnUtc = DateTime.UtcNow;
+        Raise(new ReservationExpiredDomainEvent(Id, ListingId, GuestId, reason));
     }
 
     private void TryMoveToPendingPayment()

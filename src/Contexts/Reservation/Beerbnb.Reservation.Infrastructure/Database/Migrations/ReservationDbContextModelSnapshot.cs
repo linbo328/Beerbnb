@@ -157,6 +157,10 @@ namespace Beerbnb.Reservation.Infrastructure.Database.Migrations
                         .HasColumnType("date")
                         .HasColumnName("check_out");
 
+                    b.Property<DateTime>("CreatedOnUtc")
+                        .HasColumnType("datetime2")
+                        .HasColumnName("created_on_utc");
+
                     b.Property<int>("GuestCount")
                         .HasColumnType("int")
                         .HasColumnName("guest_count");
@@ -187,6 +191,10 @@ namespace Beerbnb.Reservation.Infrastructure.Database.Migrations
                         .HasMaxLength(32)
                         .HasColumnType("nvarchar(32)")
                         .HasColumnName("status");
+
+                    b.Property<DateTime>("UpdatedOnUtc")
+                        .HasColumnType("datetime2")
+                        .HasColumnName("updated_on_utc");
 
                     b.HasKey("Id")
                         .HasName("pk_reservations");

@@ -23,6 +23,8 @@ internal sealed class ReservationConfiguration : IEntityTypeConfiguration<Domain
         builder.Property(r => r.BrewSelectionRequired).IsRequired();
         builder.Property(r => r.RefundedAmount).HasPrecision(18, 2).IsRequired();
         builder.Property(r => r.RefundedOnUtc);
+        builder.Property(r => r.CreatedOnUtc).IsRequired();
+        builder.Property(r => r.UpdatedOnUtc).IsRequired();
         builder.Property(r => r.Status)
             .HasConversion<string>()
             .HasMaxLength(32)
