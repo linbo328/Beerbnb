@@ -29,6 +29,7 @@ public static class ReservationModule
         configure.AddConsumer<IntegrationEventConsumer<BrewCapacityRejectedIntegrationEvent>>();
         configure.AddConsumer<IntegrationEventConsumer<PaymentCapturedIntegrationEvent>>();
         configure.AddConsumer<IntegrationEventConsumer<PaymentFailedIntegrationEvent>>();
+        configure.AddConsumer<IntegrationEventConsumer<RefundIssuedIntegrationEvent>>();
     }
 
     public static IServiceCollection AddReservationModule(this IServiceCollection services, IConfiguration configuration)

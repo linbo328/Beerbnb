@@ -2,6 +2,7 @@ using System.Net.Mail;
 using Beerbnb.Common.Application.EventBus;
 using Beerbnb.Common.Presentation.Endpoints;
 using Beerbnb.Identity.Integration;
+using Beerbnb.Reservation.Integration;
 using Beerbnb.Notification.Application.Abstractions.Email;
 using Beerbnb.Notification.Infrastructure.Database;
 using Beerbnb.Notification.Infrastructure.Email;
@@ -29,6 +30,10 @@ public static class NotificationModule
     public static void AddIntegrationEventConsumers(IRegistrationConfigurator configure)
     {
         configure.AddConsumer<IntegrationEventConsumer<UserRegisteredIntegrationEvent>>();
+        configure.AddConsumer<IntegrationEventConsumer<ReservationConfirmedIntegrationEvent>>();
+        configure.AddConsumer<IntegrationEventConsumer<ReservationCancelledIntegrationEvent>>();
+        configure.AddConsumer<IntegrationEventConsumer<PaymentFailedIntegrationEvent>>();
+        configure.AddConsumer<IntegrationEventConsumer<RefundIssuedIntegrationEvent>>();
     }
 
     private static void AddInfrastructure(this IServiceCollection services, IConfiguration configuration)

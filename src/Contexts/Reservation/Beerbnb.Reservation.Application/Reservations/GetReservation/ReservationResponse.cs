@@ -13,4 +13,6 @@ public sealed class ReservationResponse
     public Guid? InventoryHoldId { get; init; }
     public Guid? BrewHoldId { get; init; }
     public bool BrewSelectionRequired { get; init; }
+    public decimal RefundedAmount { get; init; }
+    public DateTime? RefundedOnUtc { get; init; }
 }

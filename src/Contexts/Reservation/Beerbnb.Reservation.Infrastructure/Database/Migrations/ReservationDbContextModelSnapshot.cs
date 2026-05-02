@@ -173,6 +173,15 @@ namespace Beerbnb.Reservation.Infrastructure.Database.Migrations
                         .HasColumnType("uniqueidentifier")
                         .HasColumnName("listing_id");
 
+                    b.Property<decimal>("RefundedAmount")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("decimal(18,2)")
+                        .HasColumnName("refunded_amount");
+
+                    b.Property<DateTime?>("RefundedOnUtc")
+                        .HasColumnType("datetime2")
+                        .HasColumnName("refunded_on_utc");
+
                     b.Property<string>("Status")
                         .IsRequired()
                         .HasMaxLength(32)

@@ -28,6 +28,10 @@ public sealed class Reservation : AggregateRoot<Guid>
 
     public bool BrewSelectionRequired { get; private set; }
 
+    public decimal RefundedAmount { get; private set; }
+
+    public DateTime? RefundedOnUtc { get; private set; }
+
     public static Result<Reservation> Create(
         Guid listingId,
         Guid guestId,
@@ -122,6 +126,17 @@ public sealed class Reservation : AggregateRoot<Guid>
 
         Status = ReservationStatus.Confirmed;
         Raise(new ReservationConfirmedDomainEvent(Id, ListingId, GuestId, paymentId, capturedAmount));
+    }
+
+    public void MarkRefundIssued(decimal amount)
+    {
+        if (amount <= 0 || Status != ReservationStatus.Cancelled)
+        {
+            return;
+        }
+
+        RefundedAmount = amount;
+        RefundedOnUtc = DateTime.UtcNow;
     }
 
     private void TryMoveToPendingPayment()
