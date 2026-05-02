@@ -136,7 +136,11 @@ public sealed class DuplicateEventIdempotencyTests
 
         await WaitForReservationStatusAsync(http, reservationId, "Confirmed");
 
-        await PostAcceptedAsync(http, $"/reservations/{reservationId}/cancel", new { reason = "guest_requested" });
+        await PostAcceptedAsync(http, $"/reservations/{reservationId}/cancel", new
+        {
+            guestId,
+            reason = "guest_requested"
+        });
 
         await WaitForReservationStatusAsync(http, reservationId, "Cancelled");
 
@@ -433,6 +437,35 @@ public sealed class DuplicateEventIdempotencyTests
             "SELECT is_active FROM catalog.listings WHERE id = @ListingId",
             true,
             new { ListingId = listingId });
+    }
+
+    [Fact]
+    public async Task UserRegistered_Event_Should_Project_Guest_In_Reservation_For_Non_Owner_Users()
+    {
+        using var http = new HttpClient { BaseAddress = new Uri(_baseUrl) };
+        await WaitForApiAsync(http);
+
+        Guid guestUserId = Guid.NewGuid();
+        string guestEmail = $"guest-{Guid.NewGuid():N}@beerbnb.local";
+
+        await PostAcceptedAsync(http, "/test/events/user-registered", new
+        {
+            userId = guestUserId,
+            email = guestEmail,
+            firstName = "Casey",
+            lastName = "Guest",
+            isBnbOwner = false
+        });
+
+        await WaitForValueAsync(
+            "SELECT COUNT(1) FROM reservations.guests WHERE id = @GuestId",
+            1,
+            new { GuestId = guestUserId });
+
+        await WaitForValueAsync(
+            "SELECT COUNT(1) FROM reservations.guests WHERE id = @GuestId AND email = @Email AND is_active = 1",
+            1,
+            new { GuestId = guestUserId, Email = guestEmail });
     }
 
     private static async Task PostAcceptedAsync(HttpClient httpClient, string path, object payload)

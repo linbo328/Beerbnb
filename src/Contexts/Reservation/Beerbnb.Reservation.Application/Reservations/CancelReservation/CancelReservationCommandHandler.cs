@@ -22,6 +22,11 @@ internal sealed class CancelReservationCommandHandler(
             return Result.Failure(ReservationErrors.NotFound);
         }
 
+        if (request.GuestId.HasValue && reservation.GuestId != request.GuestId.Value)
+        {
+            return Result.Failure(ReservationErrors.GuestAccessDenied);
+        }
+
         ReservationStatus previousStatus = reservation.Status;
 
         reservation.Cancel(request.Reason);

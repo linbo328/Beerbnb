@@ -7,6 +7,7 @@
     </PropertyGroup>
 
     <ItemGroup>
+      <ProjectReference Include="..\..\Identity\Beerbnb.Identity.Integration\Beerbnb.Identity.Integration.csproj" />
       <ProjectReference Include="..\..\..\Common\Beerbnb.Common.Presentation\Beerbnb.Common.Presentation.csproj" />
       <ProjectReference Include="..\Beerbnb.Reservation.Application\Beerbnb.Reservation.Application.csproj" />
     </ItemGroup>

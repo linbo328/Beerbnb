@@ -13,7 +13,7 @@ internal sealed class CancelReservationOnPaymentFailedIntegrationEventHandler(IS
         CancellationToken cancellationToken = default)
     {
         await sender.Send(
-            new CancelReservationCommand(integrationEvent.ReservationId, integrationEvent.Reason),
+            new CancelReservationCommand(integrationEvent.ReservationId, null, integrationEvent.Reason),
             cancellationToken);
     }
 }

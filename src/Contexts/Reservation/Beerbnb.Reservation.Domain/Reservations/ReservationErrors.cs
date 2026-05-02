@@ -19,4 +19,8 @@ public static class ReservationErrors
     public static readonly Error InvalidAmount = Error.Failure(
         "Reservation.InvalidAmount",
         "Amount must be greater than zero.");
+
+    public static readonly Error GuestAccessDenied = Error.Conflict(
+        "Reservation.GuestAccessDenied",
+        "Guest is not allowed to mutate this reservation.");
 }

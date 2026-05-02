@@ -1,6 +1,7 @@
 using Beerbnb.Common.Application.EventBus;
 using Beerbnb.Common.Application.Messaging;
 using Beerbnb.Common.Infrastructure.Outbox;
+using Beerbnb.Identity.Integration;
 using Beerbnb.Common.Presentation.Endpoints;
 using Beerbnb.Reservation.Application.Abstractions.Data;
 using Beerbnb.Reservation.Domain.Reservations;
@@ -31,6 +32,8 @@ public static class ReservationModule
         configure.AddConsumer<IntegrationEventConsumer<PaymentCapturedIntegrationEvent>>();
         configure.AddConsumer<IntegrationEventConsumer<PaymentFailedIntegrationEvent>>();
         configure.AddConsumer<IntegrationEventConsumer<RefundIssuedIntegrationEvent>>();
+        configure.AddConsumer<IntegrationEventConsumer<UserRegisteredIntegrationEvent>>();
+        configure.AddConsumer<IntegrationEventConsumer<UserProfileUpdatedIntegrationEvent>>();
     }
 
     public static IServiceCollection AddReservationModule(this IServiceCollection services, IConfiguration configuration)
