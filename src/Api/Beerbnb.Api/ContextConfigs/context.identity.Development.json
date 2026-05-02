@@ -1,0 +1,19 @@
+﻿{
+  "Users": {
+    "KeyCloak": {
+      "AdminUrl": "http://beerbnb-identity:8080/admin/realms/beerbnb/",
+      "TokenUrl": "http://beerbnb-identity:8080/realms/beerbnb/protocol/openid-connect/token",
+      "ConfidentialClientId": "beerbnb-confidential-client",
+      "ConfidentialClientSecret": "VN7kndTdQdc4b3LSoixH4eB0qzXplPHR",
+      "PublicClientId": "beerbnb-public-client"
+    },
+    "Outbox": {
+      "IntervalInSeconds": 15,
+      "BatchSize": 20
+    },
+    "Inbox": {
+      "IntervalInSeconds": 15,
+      "BatchSize": 20
+    }
+  }
+}

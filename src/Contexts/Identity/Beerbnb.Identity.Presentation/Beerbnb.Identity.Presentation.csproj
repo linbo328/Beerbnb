@@ -1,0 +1,14 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <TargetFramework>net10.0</TargetFramework>
+        <ImplicitUsings>enable</ImplicitUsings>
+        <Nullable>enable</Nullable>
+    </PropertyGroup>
+
+    <ItemGroup>
+      <ProjectReference Include="..\..\..\Common\Beerbnb.Common.Presentation\Beerbnb.Common.Presentation.csproj" />
+      <ProjectReference Include="..\Beerbnb.Identity.Application\Beerbnb.Identity.Application.csproj" />
+    </ItemGroup>
+
+</Project>

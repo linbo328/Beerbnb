@@ -1,0 +1,30 @@
+<Solution>
+  <Folder Name="/Solution Items/">
+    <File Path="compose.yaml" />
+  </Folder>
+  <Folder Name="/src/" />
+  <Folder Name="/src/Api/">
+    <Project Path="src/Api/Beerbnb.Api/Beerbnb.Api.csproj" />
+  </Folder>
+  <Folder Name="/src/Common/">
+    <Project Path="src/Common/Beerbnb.Common.Application/Beerbnb.Common.Application.csproj" />
+    <Project Path="src/Common/Beerbnb.Common.Domain/Beerbnb.Common.Domain.csproj" />
+    <Project Path="src/Common/Beerbnb.Common.Infrastructure/Beerbnb.Common.Infrastructure.csproj" />
+    <Project Path="src/Common/Beerbnb.Common.Presentation/Beerbnb.Common.Presentation.csproj" />
+  </Folder>
+  <Folder Name="/src/Contexts/" />
+  <Folder Name="/src/Contexts/Notification/">
+    <Project Path="src/Contexts/Notification/Beerbnb.Notification.Application/Beerbnb.Notification.Application.csproj" />
+    <Project Path="src/Contexts/Notification/Beerbnb.Notification.Domain/Beerbnb.Notification.Domain.csproj" />
+    <Project Path="src/Contexts/Notification/Beerbnb.Notification.Infrastructure/Beerbnb.Notification.Infrastructure.csproj" />
+    <Project Path="src/Contexts/Notification/Beerbnb.Notification.Integration/Beerbnb.Notification.Integration.csproj" />
+    <Project Path="src/Contexts/Notification/Beerbnb.Notification.Presentation/Beerbnb.Notification.Presentation.csproj" />
+  </Folder>
+  <Folder Name="/src/Contexts/Identity/">
+    <Project Path="src/Contexts/Identity/Beerbnb.Identity.Application/Beerbnb.Identity.Application.csproj" />
+    <Project Path="src/Contexts/Identity/Beerbnb.Identity.Domain/Beerbnb.Identity.Domain.csproj" />
+    <Project Path="src/Contexts/Identity/Beerbnb.Identity.Infrastructure/Beerbnb.Identity.Infrastructure.csproj" />
+    <Project Path="src/Contexts/Identity/Beerbnb.Identity.Integration/Beerbnb.Identity.Integration.csproj" />
+    <Project Path="src/Contexts/Identity/Beerbnb.Identity.Presentation/Beerbnb.Identity.Presentation.csproj" />
+  </Folder>
+</Solution>

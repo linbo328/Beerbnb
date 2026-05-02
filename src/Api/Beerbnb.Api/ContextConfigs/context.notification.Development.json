@@ -1,0 +1,17 @@
+{
+  "Notification": {
+    "Inbox": {
+      "IntervalInSeconds": 10,
+      "BatchSize": 100
+    },
+    "Email": {
+      "FromEmail": "no-reply@beerbnb.local",
+      "FromName": "Beerbnb",
+      "Smtp": {
+        "Host": "beerbnb-papercut",
+        "Port": 2525,
+        "UseSsl": false
+      }
+    }
+  }
+}
