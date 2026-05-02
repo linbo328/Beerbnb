@@ -57,6 +57,79 @@ internal sealed class PublishTestEvents : IEndpoint
             .AllowAnonymous()
             .WithTags("TestEvents");
 
+        app.MapPost("test/events/reservation-requested", async (
+                ReservationRequestedRequest request,
+                IHostEnvironment environment,
+                IEventBus eventBus) =>
+            {
+                if (!environment.IsDevelopment())
+                {
+                    return Results.NotFound();
+                }
+
+                await eventBus.PublishAsync(new ReservationRequestedIntegrationEvent(
+                    request.EventId ?? Guid.NewGuid(),
+                    DateTime.UtcNow,
+                    request.ReservationId,
+                    request.ListingId,
+                    request.GuestId,
+                    request.CheckIn,
+                    request.CheckOut,
+                    request.GuestCount,
+                    request.Amount,
+                    request.BrewSelectionRequired));
+
+                return Results.Accepted();
+            })
+            .AllowAnonymous()
+            .WithTags("TestEvents");
+
+        app.MapPost("test/events/reservation-pending-payment", async (
+                ReservationPendingPaymentRequest request,
+                IHostEnvironment environment,
+                IEventBus eventBus) =>
+            {
+                if (!environment.IsDevelopment())
+                {
+                    return Results.NotFound();
+                }
+
+                await eventBus.PublishAsync(new ReservationPendingPaymentIntegrationEvent(
+                    request.EventId ?? Guid.NewGuid(),
+                    DateTime.UtcNow,
+                    request.ReservationId,
+                    request.ListingId,
+                    request.GuestId,
+                    request.Amount));
+
+                return Results.Accepted();
+            })
+            .AllowAnonymous()
+            .WithTags("TestEvents");
+
+        app.MapPost("test/events/reservation-cancelled", async (
+                ReservationCancelledRequest request,
+                IHostEnvironment environment,
+                IEventBus eventBus) =>
+            {
+                if (!environment.IsDevelopment())
+                {
+                    return Results.NotFound();
+                }
+
+                await eventBus.PublishAsync(new ReservationCancelledIntegrationEvent(
+                    request.EventId ?? Guid.NewGuid(),
+                    DateTime.UtcNow,
+                    request.ReservationId,
+                    request.ListingId,
+                    request.GuestId,
+                    request.Reason ?? "test_cancelled"));
+
+                return Results.Accepted();
+            })
+            .AllowAnonymous()
+            .WithTags("TestEvents");
+
         app.MapPost("test/reservations/{id:guid}/expire", async (
                 Guid id,
                 ExpireReservationRequest request,
@@ -91,6 +164,37 @@ internal sealed class PublishTestEvents : IEndpoint
 
     internal sealed class ExpireReservationRequest
     {
+        public string? Reason { get; init; }
+    }
+
+    internal sealed class ReservationRequestedRequest
+    {
+        public Guid? EventId { get; init; }
+        public Guid ReservationId { get; init; }
+        public Guid ListingId { get; init; }
+        public Guid GuestId { get; init; }
+        public DateOnly CheckIn { get; init; }
+        public DateOnly CheckOut { get; init; }
+        public int GuestCount { get; init; }
+        public decimal Amount { get; init; }
+        public bool BrewSelectionRequired { get; init; }
+    }
+
+    internal sealed class ReservationPendingPaymentRequest
+    {
+        public Guid? EventId { get; init; }
+        public Guid ReservationId { get; init; }
+        public Guid ListingId { get; init; }
+        public Guid GuestId { get; init; }
+        public decimal Amount { get; init; }
+    }
+
+    internal sealed class ReservationCancelledRequest
+    {
+        public Guid? EventId { get; init; }
+        public Guid ReservationId { get; init; }
+        public Guid ListingId { get; init; }
+        public Guid GuestId { get; init; }
         public string? Reason { get; init; }
     }
 }
