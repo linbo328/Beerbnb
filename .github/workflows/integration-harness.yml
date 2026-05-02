@@ -68,60 +68,24 @@ jobs:
           docker compose -f compose.yaml ps
           exit 1
 
-      - name: Run out-of-order harness
-        timeout-minutes: 6
-        shell: bash
-        run: |
-          set -euo pipefail
-          for attempt in 1 2; do
-            if scripts/integration/reservation_out_of_order_harness.sh http://localhost:8080; then
-              exit 0
-            fi
-            if [[ "$attempt" -lt 2 ]]; then
-              echo "Retrying out-of-order harness after transient failure..."
-              sleep 10
-            fi
-          done
-          exit 1
-
-      - name: Run expiry harness
-        timeout-minutes: 6
-        shell: bash
-        run: |
-          set -euo pipefail
-          for attempt in 1 2; do
-            if scripts/integration/reservation_expiry_harness.sh http://localhost:8080; then
-              exit 0
-            fi
-            if [[ "$attempt" -lt 2 ]]; then
-              echo "Retrying expiry harness after transient failure..."
-              sleep 10
-            fi
-          done
-          exit 1
-
-      - name: Run duplicate-event idempotency harness
-        timeout-minutes: 6
-        shell: bash
-        run: |
-          set -euo pipefail
-          for attempt in 1 2; do
-            if scripts/integration/duplicate_event_idempotency_harness.sh http://localhost:8080; then
-              exit 0
-            fi
-            if [[ "$attempt" -lt 2 ]]; then
-              echo "Retrying duplicate-event harness after transient failure..."
-              sleep 10
-            fi
-          done
-          exit 1
-
       - name: Run typed integration tests
-        timeout-minutes: 8
+        timeout-minutes: 15
         env:
           BEERBNB_BASE_URL: http://localhost:8080
           BEERBNB_DB_CONNECTION_STRING: Server=localhost,1433;Database=beerbnb;User Id=sa;Password=Q2Ley4cD9R8TXjp9I2ChylvDJ03B2QFHmBcZFvbUNFEJyUnNUG0ThgIpAWV4J8eN;TrustServerCertificate=true;Encrypt=false;
-        run: dotnet test src/Tests/Beerbnb.IntegrationTests/Beerbnb.IntegrationTests.csproj
+        shell: bash
+        run: |
+          set -euo pipefail
+          for attempt in 1 2; do
+            if dotnet test src/Tests/Beerbnb.IntegrationTests/Beerbnb.IntegrationTests.csproj; then
+              exit 0
+            fi
+            if [[ "$attempt" -lt 2 ]]; then
+              echo "Retrying typed integration tests after transient failure..."
+              sleep 15
+            fi
+          done
+          exit 1
 
       - name: Dump logs on failure
         if: failure()

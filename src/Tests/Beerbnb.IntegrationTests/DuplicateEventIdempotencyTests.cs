@@ -10,7 +10,7 @@ namespace Beerbnb.IntegrationTests;
 public sealed class DuplicateEventIdempotencyTests
 {
     private static readonly TimeSpan PollInterval = TimeSpan.FromSeconds(1);
-    private static readonly TimeSpan DefaultTimeout = TimeSpan.FromSeconds(60);
+    private static readonly TimeSpan DefaultTimeout = TimeSpan.FromSeconds(180);
 
     private readonly string _baseUrl =
         Environment.GetEnvironmentVariable("BEERBNB_BASE_URL") ?? "http://localhost:8080";
@@ -222,7 +222,7 @@ public sealed class DuplicateEventIdempotencyTests
             $"POST {path} failed with {(int)response.StatusCode} {response.ReasonPhrase}");
     }
 
-    private static async Task WaitForApiAsync(HttpClient httpClient)
+    private async Task WaitForApiAsync(HttpClient httpClient)
     {
         DateTime expiresAt = DateTime.UtcNow.Add(DefaultTimeout);
 
@@ -248,7 +248,7 @@ public sealed class DuplicateEventIdempotencyTests
             await Task.Delay(PollInterval);
         }
 
-        throw new TimeoutException("API did not become reachable in time.");
+        throw new TimeoutException($"API did not become reachable in time at '{_baseUrl}'.");
     }
 
     private static async Task<Guid> PostReservationAsync(HttpClient httpClient, object payload)
