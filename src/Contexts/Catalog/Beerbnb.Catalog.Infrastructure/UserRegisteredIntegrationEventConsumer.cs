@@ -1,25 +1,25 @@
 using Beerbnb.Catalog.Infrastructure.Database;
 using Beerbnb.Catalog.Infrastructure.Owners;
+using Beerbnb.Common.Application.EventBus;
 using Beerbnb.Identity.Integration;
-using MassTransit;
 using Microsoft.EntityFrameworkCore;
 
 namespace Beerbnb.Catalog.Infrastructure;
 
 internal sealed class UserRegisteredIntegrationEventConsumer(CatalogDbContext dbContext)
-    : IConsumer<UserRegisteredIntegrationEvent>
+    : IntegrationEventHandler<UserRegisteredIntegrationEvent>
 {
-    public async Task Consume(ConsumeContext<UserRegisteredIntegrationEvent> context)
+    public override async Task Handle(
+        UserRegisteredIntegrationEvent message,
+        CancellationToken cancellationToken = default)
     {
-        UserRegisteredIntegrationEvent message = context.Message;
-
         if (!message.IsBnbOwner)
         {
             return;
         }
 
         bool alreadyExists = await dbContext.Owners
-            .AnyAsync(x => x.IdentityUserId == message.UserId, context.CancellationToken);
+            .AnyAsync(x => x.IdentityUserId == message.UserId, cancellationToken);
 
         if (alreadyExists)
         {
@@ -37,6 +37,6 @@ internal sealed class UserRegisteredIntegrationEventConsumer(CatalogDbContext db
             UpdatedOnUtc = DateTime.UtcNow
         });
 
-        await dbContext.SaveChangesAsync(context.CancellationToken);
+        await dbContext.SaveChangesAsync(cancellationToken);
     }
 }

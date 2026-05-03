@@ -1,23 +1,23 @@
 using Beerbnb.Common.Application.EventBus;
 using Beerbnb.Availability.Infrastructure.Database;
 using Beerbnb.Availability.Infrastructure.InventoryHolds;
+using Beerbnb.Availability.Infrastructure.Outbox;
 using Beerbnb.Reservation.Integration;
-using MassTransit;
 using Microsoft.EntityFrameworkCore;
 
 namespace Beerbnb.Availability.Infrastructure.Consumers;
 
 internal sealed class ReservationRequestedIntegrationEventConsumer(
     AvailabilityDbContext dbContext,
-    IEventBus eventBus)
-    : IConsumer<ReservationRequestedIntegrationEvent>
+    IIntegrationEventOutbox outbox)
+    : IntegrationEventHandler<ReservationRequestedIntegrationEvent>
 {
-    public async Task Consume(ConsumeContext<ReservationRequestedIntegrationEvent> context)
+    public override async Task Handle(
+        ReservationRequestedIntegrationEvent message,
+        CancellationToken cancellationToken = default)
     {
-        ReservationRequestedIntegrationEvent message = context.Message;
-
         bool alreadyHandled = await dbContext.InventoryHolds
-            .AnyAsync(x => x.ReservationId == message.ReservationId, context.CancellationToken);
+            .AnyAsync(x => x.ReservationId == message.ReservationId, cancellationToken);
 
         if (alreadyHandled)
         {
@@ -40,15 +40,14 @@ internal sealed class ReservationRequestedIntegrationEventConsumer(
                 UpdatedOnUtc = DateTime.UtcNow
             });
 
-            await dbContext.SaveChangesAsync(context.CancellationToken);
-
-            await eventBus.PublishAsync(
+            outbox.Add(
                 new InventoryRejectedIntegrationEvent(
                     Guid.NewGuid(),
                     DateTime.UtcNow,
                     message.ReservationId,
-                    "inventory_unavailable"),
-                context.CancellationToken);
+                    "inventory_unavailable"));
+
+            await dbContext.SaveChangesAsync(cancellationToken);
 
             return;
         }
@@ -67,14 +66,13 @@ internal sealed class ReservationRequestedIntegrationEventConsumer(
         };
 
         dbContext.InventoryHolds.Add(hold);
-        await dbContext.SaveChangesAsync(context.CancellationToken);
-
-        await eventBus.PublishAsync(
+        outbox.Add(
             new InventoryHeldIntegrationEvent(
                 Guid.NewGuid(),
                 DateTime.UtcNow,
                 message.ReservationId,
-                hold.Id),
-            context.CancellationToken);
+                hold.Id));
+
+        await dbContext.SaveChangesAsync(cancellationToken);
     }
 }

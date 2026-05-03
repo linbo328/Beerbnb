@@ -1,5 +1,13 @@
 {
   "Payment": {
+    "Outbox": {
+      "IntervalInSeconds": 5,
+      "BatchSize": 50
+    },
+    "Inbox": {
+      "IntervalInSeconds": 15,
+      "BatchSize": 20
+    },
     "Processing": {
       "DelayInSeconds": 0
     }

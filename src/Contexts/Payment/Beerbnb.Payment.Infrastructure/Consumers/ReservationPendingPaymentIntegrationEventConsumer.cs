@@ -1,8 +1,8 @@
 using Beerbnb.Common.Application.EventBus;
 using Beerbnb.Payment.Infrastructure.Database;
+using Beerbnb.Payment.Infrastructure.Outbox;
 using Beerbnb.Payment.Infrastructure.Payments;
 using Beerbnb.Reservation.Integration;
-using MassTransit;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Options;
 
@@ -10,16 +10,16 @@ namespace Beerbnb.Payment.Infrastructure.Consumers;
 
 internal sealed class ReservationPendingPaymentIntegrationEventConsumer(
     PaymentDbContext dbContext,
-    IEventBus eventBus,
+    IIntegrationEventOutbox outbox,
     IOptions<PaymentProcessingOptions> processingOptions)
-    : IConsumer<ReservationPendingPaymentIntegrationEvent>
+    : IntegrationEventHandler<ReservationPendingPaymentIntegrationEvent>
 {
-    public async Task Consume(ConsumeContext<ReservationPendingPaymentIntegrationEvent> context)
+    public override async Task Handle(
+        ReservationPendingPaymentIntegrationEvent message,
+        CancellationToken cancellationToken = default)
     {
-        ReservationPendingPaymentIntegrationEvent message = context.Message;
-
         bool alreadyHandled = await dbContext.PaymentTransactions
-            .AnyAsync(x => x.ReservationId == message.ReservationId, context.CancellationToken);
+            .AnyAsync(x => x.ReservationId == message.ReservationId, cancellationToken);
 
         if (alreadyHandled)
         {
@@ -28,7 +28,7 @@ internal sealed class ReservationPendingPaymentIntegrationEventConsumer(
 
         if (processingOptions.Value.DelayInSeconds > 0)
         {
-            await Task.Delay(TimeSpan.FromSeconds(processingOptions.Value.DelayInSeconds), context.CancellationToken);
+            await Task.Delay(TimeSpan.FromSeconds(processingOptions.Value.DelayInSeconds), cancellationToken);
         }
 
         if (message.Amount <= 0)
@@ -46,15 +46,14 @@ internal sealed class ReservationPendingPaymentIntegrationEventConsumer(
                 UpdatedOnUtc = DateTime.UtcNow
             });
 
-            await dbContext.SaveChangesAsync(context.CancellationToken);
-
-            await eventBus.PublishAsync(
+            outbox.Add(
                 new PaymentFailedIntegrationEvent(
                     Guid.NewGuid(),
                     DateTime.UtcNow,
                     message.ReservationId,
-                    "payment_failed"),
-                context.CancellationToken);
+                    "payment_failed"));
+
+            await dbContext.SaveChangesAsync(cancellationToken);
 
             return;
         }
@@ -72,15 +71,14 @@ internal sealed class ReservationPendingPaymentIntegrationEventConsumer(
         };
 
         dbContext.PaymentTransactions.Add(transaction);
-        await dbContext.SaveChangesAsync(context.CancellationToken);
-
-        await eventBus.PublishAsync(
+        outbox.Add(
             new PaymentCapturedIntegrationEvent(
                 Guid.NewGuid(),
                 DateTime.UtcNow,
                 message.ReservationId,
                 transaction.Id,
-                message.Amount),
-            context.CancellationToken);
+                message.Amount));
+
+        await dbContext.SaveChangesAsync(cancellationToken);
     }
 }

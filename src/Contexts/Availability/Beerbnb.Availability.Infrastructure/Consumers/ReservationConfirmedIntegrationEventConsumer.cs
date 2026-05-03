@@ -1,23 +1,23 @@
 using Beerbnb.Availability.Infrastructure.Database;
 using Beerbnb.Availability.Infrastructure.InventoryHolds;
 using Beerbnb.Common.Application.EventBus;
+using Beerbnb.Availability.Infrastructure.Outbox;
 using Beerbnb.Reservation.Integration;
-using MassTransit;
 using Microsoft.EntityFrameworkCore;
 
 namespace Beerbnb.Availability.Infrastructure.Consumers;
 
 internal sealed class ReservationConfirmedIntegrationEventConsumer(
     AvailabilityDbContext dbContext,
-    IEventBus eventBus)
-    : IConsumer<ReservationConfirmedIntegrationEvent>
+    IIntegrationEventOutbox outbox)
+    : IntegrationEventHandler<ReservationConfirmedIntegrationEvent>
 {
-    public async Task Consume(ConsumeContext<ReservationConfirmedIntegrationEvent> context)
+    public override async Task Handle(
+        ReservationConfirmedIntegrationEvent message,
+        CancellationToken cancellationToken = default)
     {
-        ReservationConfirmedIntegrationEvent message = context.Message;
-
         InventoryHold? hold = await dbContext.InventoryHolds
-            .SingleOrDefaultAsync(x => x.ReservationId == message.ReservationId, context.CancellationToken);
+            .SingleOrDefaultAsync(x => x.ReservationId == message.ReservationId, cancellationToken);
 
         if (hold is null || hold.Status == InventoryHoldStatus.Committed)
         {
@@ -27,14 +27,13 @@ internal sealed class ReservationConfirmedIntegrationEventConsumer(
         hold.Status = InventoryHoldStatus.Committed;
         hold.UpdatedOnUtc = DateTime.UtcNow;
 
-        await dbContext.SaveChangesAsync(context.CancellationToken);
-
-        await eventBus.PublishAsync(
+        outbox.Add(
             new InventoryCommittedIntegrationEvent(
                 Guid.NewGuid(),
                 DateTime.UtcNow,
                 message.ReservationId,
-                hold.Id),
-            context.CancellationToken);
+                hold.Id));
+
+        await dbContext.SaveChangesAsync(cancellationToken);
     }
 }

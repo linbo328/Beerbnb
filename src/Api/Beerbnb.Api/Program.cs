@@ -58,7 +58,7 @@ builder.Services.AddHealthChecks()
     .AddRedis(redisConnectionString)
     .AddKeyCloak(keyCloakHealthUrl);
 
-builder.Configuration.AddContexts(["identity", "notification", "reservation", "payment"]);
+builder.Configuration.AddContexts(["identity", "notification", "reservation", "payment", "availability", "brewery", "catalog"]);
 
 builder.Services.AddUsersModule(builder.Configuration);
 builder.Services.AddNotificationModule(builder.Configuration);

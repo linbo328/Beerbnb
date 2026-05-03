@@ -1,23 +1,23 @@
 using Beerbnb.Common.Application.EventBus;
 using Beerbnb.Payment.Infrastructure.Database;
+using Beerbnb.Payment.Infrastructure.Outbox;
 using Beerbnb.Payment.Infrastructure.Payments;
 using Beerbnb.Reservation.Integration;
-using MassTransit;
 using Microsoft.EntityFrameworkCore;
 
 namespace Beerbnb.Payment.Infrastructure.Consumers;
 
 internal sealed class ReservationCancelledIntegrationEventConsumer(
     PaymentDbContext dbContext,
-    IEventBus eventBus)
-    : IConsumer<ReservationCancelledIntegrationEvent>
+    IIntegrationEventOutbox outbox)
+    : IntegrationEventHandler<ReservationCancelledIntegrationEvent>
 {
-    public async Task Consume(ConsumeContext<ReservationCancelledIntegrationEvent> context)
+    public override async Task Handle(
+        ReservationCancelledIntegrationEvent message,
+        CancellationToken cancellationToken = default)
     {
-        ReservationCancelledIntegrationEvent message = context.Message;
-
         PaymentTransaction? transaction = await dbContext.PaymentTransactions
-            .SingleOrDefaultAsync(x => x.ReservationId == message.ReservationId, context.CancellationToken);
+            .SingleOrDefaultAsync(x => x.ReservationId == message.ReservationId, cancellationToken);
 
         if (transaction is null || transaction.Status != PaymentStatus.Captured)
         {
@@ -27,16 +27,15 @@ internal sealed class ReservationCancelledIntegrationEventConsumer(
         transaction.Status = PaymentStatus.Refunded;
         transaction.UpdatedOnUtc = DateTime.UtcNow;
 
-        await dbContext.SaveChangesAsync(context.CancellationToken);
-
-        await eventBus.PublishAsync(
+        outbox.Add(
             new RefundIssuedIntegrationEvent(
                 Guid.NewGuid(),
                 DateTime.UtcNow,
                 message.ReservationId,
                 Guid.NewGuid(),
                 transaction.Amount,
-                "reservation_cancelled"),
-            context.CancellationToken);
+                "reservation_cancelled"));
+
+        await dbContext.SaveChangesAsync(cancellationToken);
     }
 }
