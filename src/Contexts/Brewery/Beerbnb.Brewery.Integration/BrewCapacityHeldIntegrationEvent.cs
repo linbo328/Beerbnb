@@ -1,10 +1,10 @@
 using Beerbnb.Common.Application.EventBus;
 
-namespace Beerbnb.Reservation.Integration;
+namespace Beerbnb.Brewery.Integration;
 
-public sealed class BrewCapacityReleasedIntegrationEvent : IntegrationEvent
+public sealed class BrewCapacityHeldIntegrationEvent : IntegrationEvent
 {
-    public BrewCapacityReleasedIntegrationEvent(Guid id, DateTime occurredOnUtc, Guid reservationId, Guid brewHoldId)
+    public BrewCapacityHeldIntegrationEvent(Guid id, DateTime occurredOnUtc, Guid reservationId, Guid brewHoldId)
         : base(id, occurredOnUtc)
     {
         ReservationId = reservationId;

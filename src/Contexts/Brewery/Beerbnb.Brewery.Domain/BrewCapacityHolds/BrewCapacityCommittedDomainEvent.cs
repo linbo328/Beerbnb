@@ -1,8 +1,8 @@
 using Beerbnb.Common.Domain;
 
-namespace Beerbnb.Brewery.Infrastructure.BrewCapacityHolds;
+namespace Beerbnb.Brewery.Domain.BrewCapacityHolds;
 
-internal sealed class BrewCapacityCommittedDomainEvent(
+public sealed class BrewCapacityCommittedDomainEvent(
     Guid id,
     DateTime occurredOnUtc,
     Guid reservationId,

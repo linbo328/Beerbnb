@@ -1,4 +1,3 @@
-using Beerbnb.Payment.Infrastructure.Consumers;
 using Beerbnb.Payment.Infrastructure.Database;
 using Beerbnb.Payment.Infrastructure.Inbox;
 using Beerbnb.Payment.Infrastructure.Outbox;

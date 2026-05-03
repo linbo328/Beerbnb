@@ -1,4 +1,3 @@
-using Beerbnb.Reservation.Domain.Reservations;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 

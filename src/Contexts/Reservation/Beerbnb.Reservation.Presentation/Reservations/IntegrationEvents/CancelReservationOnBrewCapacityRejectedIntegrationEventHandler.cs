@@ -1,6 +1,6 @@
+using Beerbnb.Brewery.Integration;
 using Beerbnb.Common.Application.EventBus;
 using Beerbnb.Reservation.Application.Reservations.CancelReservation;
-using Beerbnb.Reservation.Integration;
 using MediatR;
 
 namespace Beerbnb.Reservation.Presentation.Reservations.IntegrationEvents;

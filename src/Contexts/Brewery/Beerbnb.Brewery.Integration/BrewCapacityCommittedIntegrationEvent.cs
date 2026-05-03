@@ -1,6 +1,6 @@
 using Beerbnb.Common.Application.EventBus;
 
-namespace Beerbnb.Reservation.Integration;
+namespace Beerbnb.Brewery.Integration;
 
 public sealed class BrewCapacityCommittedIntegrationEvent : IntegrationEvent
 {

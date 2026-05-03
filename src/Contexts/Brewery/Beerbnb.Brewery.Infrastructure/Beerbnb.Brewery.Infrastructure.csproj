@@ -9,6 +9,13 @@
     <ItemGroup>
       <ProjectReference Include="..\..\..\Common\Beerbnb.Common.Infrastructure\Beerbnb.Common.Infrastructure.csproj" />
       <ProjectReference Include="..\..\Reservation\Beerbnb.Reservation.Integration\Beerbnb.Reservation.Integration.csproj" />
+      <ProjectReference Include="..\Beerbnb.Brewery.Application\Beerbnb.Brewery.Application.csproj" />
+      <ProjectReference Include="..\Beerbnb.Brewery.Presentation\Beerbnb.Brewery.Presentation.csproj" />
+    </ItemGroup>
+
+    <ItemGroup>
+      <Folder Include="BrewCapacityHolds\PublishIntegrationEvents\" />
+      <Folder Include="Consumers\" />
     </ItemGroup>
 
 </Project>

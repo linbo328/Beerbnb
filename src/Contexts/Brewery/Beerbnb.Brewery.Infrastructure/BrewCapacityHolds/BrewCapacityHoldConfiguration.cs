@@ -1,3 +1,4 @@
+using Beerbnb.Brewery.Domain.BrewCapacityHolds;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 

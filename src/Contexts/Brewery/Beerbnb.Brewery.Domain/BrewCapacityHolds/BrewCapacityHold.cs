@@ -1,8 +1,8 @@
 using Beerbnb.Common.Domain;
 
-namespace Beerbnb.Brewery.Infrastructure.BrewCapacityHolds;
+namespace Beerbnb.Brewery.Domain.BrewCapacityHolds;
 
-internal sealed class BrewCapacityHold : AggregateRoot<Guid>
+public sealed class BrewCapacityHold : AggregateRoot<Guid>
 {
     public Guid ReservationId { get; set; }
 
@@ -41,7 +41,7 @@ internal sealed class BrewCapacityHold : AggregateRoot<Guid>
         };
 
         hold.Raise(new BrewCapacityRejectedDomainEvent(
-            Guid.NewGuid(),
+            Guid.NewGuid(), 
             DateTime.UtcNow,
             reservationId,
             reason));
@@ -108,5 +108,18 @@ internal sealed class BrewCapacityHold : AggregateRoot<Guid>
             DateTime.UtcNow,
             ReservationId,
             Id));
+    }
+
+    public void Reject(string rejectReason)
+    {
+        Status = BrewCapacityHoldStatus.Rejected;
+        RejectReason = rejectReason;
+        UpdatedOnUtc = DateTime.UtcNow;
+        
+        Raise(new BrewCapacityRejectedDomainEvent(
+            Guid.NewGuid(),
+            DateTime.UtcNow,
+            ReservationId,
+            RejectReason));
     }
 }

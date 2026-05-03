@@ -1,4 +1,3 @@
-using Beerbnb.Availability.Infrastructure.Consumers;
 using Beerbnb.Availability.Infrastructure.Database;
 using Beerbnb.Availability.Infrastructure.Inbox;
 using Beerbnb.Availability.Infrastructure.Outbox;

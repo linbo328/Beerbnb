@@ -1,8 +1,9 @@
+using Beerbnb.Brewery.Domain.BrewCapacityHolds;
+using Beerbnb.Brewery.Integration;
 using Beerbnb.Common.Application.EventBus;
 using Beerbnb.Common.Application.Messaging;
-using Beerbnb.Reservation.Integration;
 
-namespace Beerbnb.Brewery.Infrastructure.BrewCapacityHolds.PublishIntegrationEvents;
+namespace Beerbnb.Brewery.Application.BrewCapacityHolds.HoldBrewCapacity;
 
 internal sealed class BrewCapacityHeldDomainEventHandler(IEventBus eventBus)
     : DomainEventHandler<BrewCapacityHeldDomainEvent>

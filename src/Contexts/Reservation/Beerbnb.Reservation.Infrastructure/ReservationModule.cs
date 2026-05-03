@@ -1,3 +1,4 @@
+using Beerbnb.Brewery.Integration;
 using Beerbnb.Common.Application.EventBus;
 using Beerbnb.Common.Application.Messaging;
 using Beerbnb.Common.Infrastructure.Outbox;
@@ -17,7 +18,6 @@ using Microsoft.EntityFrameworkCore.Migrations;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
-using Microsoft.Extensions.Options;
 
 namespace Beerbnb.Reservation.Infrastructure;
 

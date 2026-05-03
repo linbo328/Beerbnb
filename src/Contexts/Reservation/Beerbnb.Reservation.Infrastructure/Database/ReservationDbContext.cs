@@ -1,7 +1,6 @@
 using Beerbnb.Common.Infrastructure.Inbox;
 using Beerbnb.Common.Infrastructure.Outbox;
 using Beerbnb.Reservation.Application.Abstractions.Data;
-using Beerbnb.Reservation.Domain.Reservations;
 using Beerbnb.Reservation.Infrastructure.Guests;
 using Beerbnb.Reservation.Infrastructure.Reservations;
 using Microsoft.EntityFrameworkCore;
