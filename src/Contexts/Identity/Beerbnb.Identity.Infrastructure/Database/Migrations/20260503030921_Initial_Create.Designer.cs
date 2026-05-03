@@ -12,7 +12,7 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace Beerbnb.Identity.Infrastructure.Database.Migrations
 {
     [DbContext(typeof(IdentityDbContext))]
-    [Migration("20260502103152_Initial_Create")]
+    [Migration("20260503030921_Initial_Create")]
     partial class Initial_Create
     {
         /// <inheritdoc />
@@ -38,6 +38,14 @@ namespace Beerbnb.Identity.Infrastructure.Database.Migrations
                         .HasMaxLength(2000)
                         .HasColumnType("nvarchar(max)")
                         .HasColumnName("content");
+
+                    b.Property<Guid?>("ConversationId")
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("conversation_id");
+
+                    b.Property<Guid?>("CorrelationId")
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("correlation_id");
 
                     b.Property<string>("Error")
                         .HasColumnType("nvarchar(max)")
@@ -209,6 +217,10 @@ namespace Beerbnb.Identity.Infrastructure.Database.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(450)")
                         .HasColumnName("identity_id");
+
+                    b.Property<bool>("IsBnbOwner")
+                        .HasColumnType("bit")
+                        .HasColumnName("is_bnb_owner");
 
                     b.Property<string>("LastName")
                         .IsRequired()

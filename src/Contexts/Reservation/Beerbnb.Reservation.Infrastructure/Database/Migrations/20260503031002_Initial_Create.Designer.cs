@@ -12,8 +12,8 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace Beerbnb.Reservation.Infrastructure.Database.Migrations
 {
     [DbContext(typeof(ReservationDbContext))]
-    [Migration("20260502124010_Add_Reservation_Expiry_Metadata")]
-    partial class Add_Reservation_Expiry_Metadata
+    [Migration("20260503031002_Initial_Create")]
+    partial class Initial_Create
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -38,6 +38,14 @@ namespace Beerbnb.Reservation.Infrastructure.Database.Migrations
                         .HasMaxLength(2000)
                         .HasColumnType("nvarchar(max)")
                         .HasColumnName("content");
+
+                    b.Property<Guid?>("ConversationId")
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("conversation_id");
+
+                    b.Property<Guid?>("CorrelationId")
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("correlation_id");
 
                     b.Property<string>("Error")
                         .HasColumnType("nvarchar(max)")
@@ -203,6 +211,53 @@ namespace Beerbnb.Reservation.Infrastructure.Database.Migrations
                         .HasName("pk_reservations");
 
                     b.ToTable("reservations", "reservations");
+                });
+
+            modelBuilder.Entity("Beerbnb.Reservation.Infrastructure.Guests.Guest", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("id");
+
+                    b.Property<DateTime>("CreatedOnUtc")
+                        .HasColumnType("datetime2")
+                        .HasColumnName("created_on_utc");
+
+                    b.Property<string>("Email")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)")
+                        .HasColumnName("email");
+
+                    b.Property<string>("FirstName")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)")
+                        .HasColumnName("first_name");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("bit")
+                        .HasColumnName("is_active");
+
+                    b.Property<string>("LastName")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)")
+                        .HasColumnName("last_name");
+
+                    b.Property<DateTime>("UpdatedOnUtc")
+                        .HasColumnType("datetime2")
+                        .HasColumnName("updated_on_utc");
+
+                    b.HasKey("Id")
+                        .HasName("pk_guests");
+
+                    b.HasIndex("Email")
+                        .IsUnique()
+                        .HasDatabaseName("ix_guests_email");
+
+                    b.ToTable("guests", "reservations");
                 });
 #pragma warning restore 612, 618
         }

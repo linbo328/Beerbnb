@@ -12,8 +12,8 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace Beerbnb.Notification.Infrastructure.Database.Migrations
 {
     [DbContext(typeof(NotificationDbContext))]
-    [Migration("20260502211636_Add_Inbox_Correlation_Metadata")]
-    partial class Add_Inbox_Correlation_Metadata
+    [Migration("20260503030935_Initial_Create")]
+    partial class Initial_Create
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)

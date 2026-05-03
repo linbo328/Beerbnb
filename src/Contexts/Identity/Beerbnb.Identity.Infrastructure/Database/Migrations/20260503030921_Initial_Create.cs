@@ -36,6 +36,8 @@ namespace Beerbnb.Identity.Infrastructure.Database.Migrations
                 {
                     id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
                     type = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    correlation_id = table.Column<Guid>(type: "uniqueidentifier", nullable: true),
+                    conversation_id = table.Column<Guid>(type: "uniqueidentifier", nullable: true),
                     content = table.Column<string>(type: "nvarchar(max)", maxLength: 2000, nullable: false),
                     occurred_on_utc = table.Column<DateTime>(type: "datetime2", nullable: false),
                     processed_on_utc = table.Column<DateTime>(type: "datetime2", nullable: true),
@@ -109,7 +111,8 @@ namespace Beerbnb.Identity.Infrastructure.Database.Migrations
                     email = table.Column<string>(type: "nvarchar(300)", maxLength: 300, nullable: false),
                     first_name = table.Column<string>(type: "nvarchar(200)", maxLength: 200, nullable: false),
                     last_name = table.Column<string>(type: "nvarchar(200)", maxLength: 200, nullable: false),
-                    identity_id = table.Column<string>(type: "nvarchar(450)", nullable: false)
+                    identity_id = table.Column<string>(type: "nvarchar(450)", nullable: false),
+                    is_bnb_owner = table.Column<bool>(type: "bit", nullable: false)
                 },
                 constraints: table =>
                 {

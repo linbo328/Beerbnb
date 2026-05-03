@@ -15,6 +15,24 @@ namespace Beerbnb.Reservation.Infrastructure.Database.Migrations
                 name: "reservations");
 
             migrationBuilder.CreateTable(
+                name: "guests",
+                schema: "reservations",
+                columns: table => new
+                {
+                    id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
+                    email = table.Column<string>(type: "nvarchar(200)", maxLength: 200, nullable: false),
+                    first_name = table.Column<string>(type: "nvarchar(100)", maxLength: 100, nullable: false),
+                    last_name = table.Column<string>(type: "nvarchar(100)", maxLength: 100, nullable: false),
+                    is_active = table.Column<bool>(type: "bit", nullable: false),
+                    created_on_utc = table.Column<DateTime>(type: "datetime2", nullable: false),
+                    updated_on_utc = table.Column<DateTime>(type: "datetime2", nullable: false)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("pk_guests", x => x.id);
+                });
+
+            migrationBuilder.CreateTable(
                 name: "inbox_message_consumers",
                 schema: "reservations",
                 columns: table => new
@@ -34,6 +52,8 @@ namespace Beerbnb.Reservation.Infrastructure.Database.Migrations
                 {
                     id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
                     type = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    correlation_id = table.Column<Guid>(type: "uniqueidentifier", nullable: true),
+                    conversation_id = table.Column<Guid>(type: "uniqueidentifier", nullable: true),
                     content = table.Column<string>(type: "nvarchar(max)", maxLength: 2000, nullable: false),
                     occurred_on_utc = table.Column<DateTime>(type: "datetime2", nullable: false),
                     processed_on_utc = table.Column<DateTime>(type: "datetime2", nullable: true),
@@ -89,17 +109,32 @@ namespace Beerbnb.Reservation.Infrastructure.Database.Migrations
                     status = table.Column<string>(type: "nvarchar(32)", maxLength: 32, nullable: false),
                     inventory_hold_id = table.Column<Guid>(type: "uniqueidentifier", nullable: true),
                     brew_hold_id = table.Column<Guid>(type: "uniqueidentifier", nullable: true),
-                    brew_selection_required = table.Column<bool>(type: "bit", nullable: false)
+                    brew_selection_required = table.Column<bool>(type: "bit", nullable: false),
+                    refunded_amount = table.Column<decimal>(type: "decimal(18,2)", precision: 18, scale: 2, nullable: false),
+                    refunded_on_utc = table.Column<DateTime>(type: "datetime2", nullable: true),
+                    created_on_utc = table.Column<DateTime>(type: "datetime2", nullable: false),
+                    updated_on_utc = table.Column<DateTime>(type: "datetime2", nullable: false)
                 },
                 constraints: table =>
                 {
                     table.PrimaryKey("pk_reservations", x => x.id);
                 });
+
+            migrationBuilder.CreateIndex(
+                name: "ix_guests_email",
+                schema: "reservations",
+                table: "guests",
+                column: "email",
+                unique: true);
         }
 
         /// <inheritdoc />
         protected override void Down(MigrationBuilder migrationBuilder)
         {
+            migrationBuilder.DropTable(
+                name: "guests",
+                schema: "reservations");
+
             migrationBuilder.DropTable(
                 name: "inbox_message_consumers",
                 schema: "reservations");
