@@ -1,6 +1,5 @@
 using Beerbnb.Brewery.Infrastructure.BrewCapacityHolds;
 using Beerbnb.Brewery.Infrastructure.Database;
-using Beerbnb.Brewery.Infrastructure.Outbox;
 using Beerbnb.Common.Application.EventBus;
 using Beerbnb.Reservation.Integration;
 using Microsoft.EntityFrameworkCore;
@@ -8,8 +7,7 @@ using Microsoft.EntityFrameworkCore;
 namespace Beerbnb.Brewery.Infrastructure.Consumers;
 
 internal sealed class ReservationConfirmedIntegrationEventConsumer(
-    BreweryDbContext dbContext,
-    IIntegrationEventOutbox outbox)
+    BreweryDbContext dbContext)
     : IntegrationEventHandler<ReservationConfirmedIntegrationEvent>
 {
     public override async Task Handle(
@@ -24,15 +22,7 @@ internal sealed class ReservationConfirmedIntegrationEventConsumer(
             return;
         }
 
-        hold.Status = BrewCapacityHoldStatus.Committed;
-        hold.UpdatedOnUtc = DateTime.UtcNow;
-
-        outbox.Add(
-            new BrewCapacityCommittedIntegrationEvent(
-                Guid.NewGuid(),
-                DateTime.UtcNow,
-                message.ReservationId,
-                hold.Id));
+        hold.Commit();
 
         await dbContext.SaveChangesAsync(cancellationToken);
     }

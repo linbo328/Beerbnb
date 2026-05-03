@@ -2,10 +2,12 @@ using System.Data;
 using System.Data.Common;
 using Beerbnb.Common.Application.Clock;
 using Beerbnb.Common.Application.Data;
-using Beerbnb.Common.Application.EventBus;
+using Beerbnb.Common.Application.Messaging;
+using Beerbnb.Common.Domain;
 using Beerbnb.Common.Infrastructure.Outbox;
 using Beerbnb.Common.Infrastructure.Serialization;
 using Dapper;
+using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
 using Newtonsoft.Json;
@@ -16,7 +18,7 @@ namespace Beerbnb.Catalog.Infrastructure.Outbox;
 [DisallowConcurrentExecution]
 internal sealed class ProcessOutboxJob(
     IDbConnectionFactory dbConnectionFactory,
-    IEventBus eventBus,
+    IServiceScopeFactory serviceScopeFactory,
     IDateTimeProvider dateTimeProvider,
     IOptions<OutboxOptions> outboxOptions,
     ILogger<ProcessOutboxJob> logger) : IJob
@@ -34,13 +36,24 @@ internal sealed class ProcessOutboxJob(
         foreach (OutboxMessageResponse outboxMessage in outboxMessages)
         {
             Exception? exception = null;
+
             try
             {
-                IIntegrationEvent integrationEvent = JsonConvert.DeserializeObject<IIntegrationEvent>(
+                IDomainEvent domainEvent = JsonConvert.DeserializeObject<IDomainEvent>(
                     outboxMessage.Content,
                     SerializerSettings.Instance)!;
 
-                await eventBus.PublishAsync(integrationEvent, context.CancellationToken);
+                using IServiceScope scope = serviceScopeFactory.CreateScope();
+
+                IEnumerable<IDomainEventHandler> handlers = DomainEventHandlersFactory.GetHandlers(
+                    domainEvent.GetType(),
+                    scope.ServiceProvider,
+                    AssemblyReference.Assembly);
+
+                foreach (IDomainEventHandler domainEventHandler in handlers)
+                {
+                    await domainEventHandler.Handle(domainEvent, context.CancellationToken);
+                }
             }
             catch (Exception caughtException)
             {

@@ -1,15 +1,13 @@
 using Beerbnb.Common.Application.EventBus;
 using Beerbnb.Brewery.Infrastructure.BrewCapacityHolds;
 using Beerbnb.Brewery.Infrastructure.Database;
-using Beerbnb.Brewery.Infrastructure.Outbox;
 using Beerbnb.Reservation.Integration;
 using Microsoft.EntityFrameworkCore;
 
 namespace Beerbnb.Brewery.Infrastructure.Consumers;
 
 internal sealed class ReservationRequestedIntegrationEventConsumer(
-    BreweryDbContext dbContext,
-    IIntegrationEventOutbox outbox)
+    BreweryDbContext dbContext)
     : IntegrationEventHandler<ReservationRequestedIntegrationEvent>
 {
     public override async Task Handle(
@@ -31,50 +29,23 @@ internal sealed class ReservationRequestedIntegrationEventConsumer(
 
         if (message.Amount < 50)
         {
-            dbContext.BrewCapacityHolds.Add(new BrewCapacityHold
-            {
-                Id = Guid.NewGuid(),
-                ReservationId = message.ReservationId,
-                ListingId = message.ListingId,
-                CheckIn = message.CheckIn,
-                CheckOut = message.CheckOut,
-                Status = BrewCapacityHoldStatus.Rejected,
-                RejectReason = "brew_unavailable",
-                CreatedOnUtc = DateTime.UtcNow,
-                UpdatedOnUtc = DateTime.UtcNow
-            });
-
-            outbox.Add(
-                new BrewCapacityRejectedIntegrationEvent(
-                    Guid.NewGuid(),
-                    DateTime.UtcNow,
-                    message.ReservationId,
-                    "brew_unavailable"));
+            dbContext.BrewCapacityHolds.Add(BrewCapacityHold.CreateRejected(
+                message.ReservationId,
+                message.ListingId,
+                message.CheckIn,
+                message.CheckOut,
+                "brew_unavailable"));
 
             await dbContext.SaveChangesAsync(cancellationToken);
 
             return;
         }
 
-        var hold = new BrewCapacityHold
-        {
-            Id = Guid.NewGuid(),
-            ReservationId = message.ReservationId,
-            ListingId = message.ListingId,
-            CheckIn = message.CheckIn,
-            CheckOut = message.CheckOut,
-            Status = BrewCapacityHoldStatus.Held,
-            CreatedOnUtc = DateTime.UtcNow,
-            UpdatedOnUtc = DateTime.UtcNow
-        };
-
-        dbContext.BrewCapacityHolds.Add(hold);
-        outbox.Add(
-            new BrewCapacityHeldIntegrationEvent(
-                Guid.NewGuid(),
-                DateTime.UtcNow,
-                message.ReservationId,
-                hold.Id));
+        dbContext.BrewCapacityHolds.Add(BrewCapacityHold.CreateHeld(
+            message.ReservationId,
+            message.ListingId,
+            message.CheckIn,
+            message.CheckOut));
 
         await dbContext.SaveChangesAsync(cancellationToken);
     }

@@ -1,15 +1,13 @@
 using Beerbnb.Common.Application.EventBus;
 using Beerbnb.Availability.Infrastructure.Database;
 using Beerbnb.Availability.Infrastructure.InventoryHolds;
-using Beerbnb.Availability.Infrastructure.Outbox;
 using Beerbnb.Reservation.Integration;
 using Microsoft.EntityFrameworkCore;
 
 namespace Beerbnb.Availability.Infrastructure.Consumers;
 
 internal sealed class ReservationRequestedIntegrationEventConsumer(
-    AvailabilityDbContext dbContext,
-    IIntegrationEventOutbox outbox)
+    AvailabilityDbContext dbContext)
     : IntegrationEventHandler<ReservationRequestedIntegrationEvent>
 {
     public override async Task Handle(
@@ -26,52 +24,25 @@ internal sealed class ReservationRequestedIntegrationEventConsumer(
 
         if (message.GuestCount > 10)
         {
-            dbContext.InventoryHolds.Add(new InventoryHold
-            {
-                Id = Guid.NewGuid(),
-                ReservationId = message.ReservationId,
-                ListingId = message.ListingId,
-                CheckIn = message.CheckIn,
-                CheckOut = message.CheckOut,
-                GuestCount = message.GuestCount,
-                Status = InventoryHoldStatus.Rejected,
-                RejectReason = "inventory_unavailable",
-                CreatedOnUtc = DateTime.UtcNow,
-                UpdatedOnUtc = DateTime.UtcNow
-            });
-
-            outbox.Add(
-                new InventoryRejectedIntegrationEvent(
-                    Guid.NewGuid(),
-                    DateTime.UtcNow,
-                    message.ReservationId,
-                    "inventory_unavailable"));
+            dbContext.InventoryHolds.Add(InventoryHold.CreateRejected(
+                message.ReservationId,
+                message.ListingId,
+                message.CheckIn,
+                message.CheckOut,
+                message.GuestCount,
+                "inventory_unavailable"));
 
             await dbContext.SaveChangesAsync(cancellationToken);
 
             return;
         }
 
-        var hold = new InventoryHold
-        {
-            Id = Guid.NewGuid(),
-            ReservationId = message.ReservationId,
-            ListingId = message.ListingId,
-            CheckIn = message.CheckIn,
-            CheckOut = message.CheckOut,
-            GuestCount = message.GuestCount,
-            Status = InventoryHoldStatus.Held,
-            CreatedOnUtc = DateTime.UtcNow,
-            UpdatedOnUtc = DateTime.UtcNow
-        };
-
-        dbContext.InventoryHolds.Add(hold);
-        outbox.Add(
-            new InventoryHeldIntegrationEvent(
-                Guid.NewGuid(),
-                DateTime.UtcNow,
-                message.ReservationId,
-                hold.Id));
+        dbContext.InventoryHolds.Add(InventoryHold.CreateHeld(
+            message.ReservationId,
+            message.ListingId,
+            message.CheckIn,
+            message.CheckOut,
+            message.GuestCount));
 
         await dbContext.SaveChangesAsync(cancellationToken);
     }

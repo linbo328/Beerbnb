@@ -1,15 +1,13 @@
 using Beerbnb.Availability.Infrastructure.Database;
 using Beerbnb.Availability.Infrastructure.InventoryHolds;
 using Beerbnb.Common.Application.EventBus;
-using Beerbnb.Availability.Infrastructure.Outbox;
 using Beerbnb.Reservation.Integration;
 using Microsoft.EntityFrameworkCore;
 
 namespace Beerbnb.Availability.Infrastructure.Consumers;
 
 internal sealed class ReservationConfirmedIntegrationEventConsumer(
-    AvailabilityDbContext dbContext,
-    IIntegrationEventOutbox outbox)
+    AvailabilityDbContext dbContext)
     : IntegrationEventHandler<ReservationConfirmedIntegrationEvent>
 {
     public override async Task Handle(
@@ -24,15 +22,7 @@ internal sealed class ReservationConfirmedIntegrationEventConsumer(
             return;
         }
 
-        hold.Status = InventoryHoldStatus.Committed;
-        hold.UpdatedOnUtc = DateTime.UtcNow;
-
-        outbox.Add(
-            new InventoryCommittedIntegrationEvent(
-                Guid.NewGuid(),
-                DateTime.UtcNow,
-                message.ReservationId,
-                hold.Id));
+        hold.Commit();
 
         await dbContext.SaveChangesAsync(cancellationToken);
     }

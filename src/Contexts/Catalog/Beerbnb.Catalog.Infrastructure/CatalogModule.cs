@@ -2,6 +2,7 @@ using Beerbnb.Catalog.Infrastructure.Database;
 using Beerbnb.Catalog.Infrastructure.Inbox;
 using Beerbnb.Catalog.Infrastructure.Outbox;
 using Beerbnb.Common.Application.EventBus;
+using Beerbnb.Common.Application.Messaging;
 using Beerbnb.Common.Infrastructure.Outbox;
 using Beerbnb.Common.Presentation.Endpoints;
 using Beerbnb.Identity.Integration;
@@ -31,11 +32,36 @@ public static class CatalogModule
         services.ConfigureOptions<ConfigureProcessInboxJob>();
         services.Configure<OutboxOptions>(configuration.GetSection("Catalog:Outbox"));
         services.ConfigureOptions<ConfigureProcessOutboxJob>();
-        services.AddScoped<IIntegrationEventOutbox, IntegrationEventOutbox>();
+        AddDomainEventHandlers(services);
         AddIntegrationEventHandlers(services);
         services.AddEndpoints(AssemblyReference.Assembly);
 
         return services;
+    }
+
+    private static void AddDomainEventHandlers(IServiceCollection services)
+    {
+        Type[] domainEventHandlers = AssemblyReference.Assembly
+            .GetTypes()
+            .Where(t => t.IsAssignableTo(typeof(IDomainEventHandler)) &&
+                        !t.IsAbstract &&
+                        !t.IsGenericTypeDefinition &&
+                        t != typeof(IdempotentDomainEventHandler<>))
+            .ToArray();
+
+        foreach (Type domainEventHandler in domainEventHandlers)
+        {
+            services.TryAddScoped(domainEventHandler);
+
+            Type domainEvent = domainEventHandler
+                .GetInterfaces()
+                .Single(i => i.IsGenericType)
+                .GetGenericArguments()
+                .Single();
+
+            Type closedIdempotentHandler = typeof(IdempotentDomainEventHandler<>).MakeGenericType(domainEvent);
+            services.Decorate(domainEventHandler, closedIdempotentHandler);
+        }
     }
 
     public static void AddIntegrationEventConsumers(IRegistrationConfigurator configure)
