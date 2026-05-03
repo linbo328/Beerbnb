@@ -1,6 +1,5 @@
 using Beerbnb.Common.Application.EventBus;
 using Beerbnb.Payment.Infrastructure.Database;
-using Beerbnb.Payment.Infrastructure.Outbox;
 using Beerbnb.Payment.Infrastructure.Payments;
 using Beerbnb.Reservation.Integration;
 using Microsoft.EntityFrameworkCore;
@@ -8,8 +7,7 @@ using Microsoft.EntityFrameworkCore;
 namespace Beerbnb.Payment.Infrastructure.Consumers;
 
 internal sealed class ReservationCancelledIntegrationEventConsumer(
-    PaymentDbContext dbContext,
-    IIntegrationEventOutbox outbox)
+    PaymentDbContext dbContext)
     : IntegrationEventHandler<ReservationCancelledIntegrationEvent>
 {
     public override async Task Handle(
@@ -24,17 +22,7 @@ internal sealed class ReservationCancelledIntegrationEventConsumer(
             return;
         }
 
-        transaction.Status = PaymentStatus.Refunded;
-        transaction.UpdatedOnUtc = DateTime.UtcNow;
-
-        outbox.Add(
-            new RefundIssuedIntegrationEvent(
-                Guid.NewGuid(),
-                DateTime.UtcNow,
-                message.ReservationId,
-                Guid.NewGuid(),
-                transaction.Amount,
-                "reservation_cancelled"));
+        transaction.Refund("reservation_cancelled");
 
         await dbContext.SaveChangesAsync(cancellationToken);
     }

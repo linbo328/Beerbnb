@@ -1,6 +1,5 @@
 using Beerbnb.Common.Application.EventBus;
 using Beerbnb.Payment.Infrastructure.Database;
-using Beerbnb.Payment.Infrastructure.Outbox;
 using Beerbnb.Payment.Infrastructure.Payments;
 using Beerbnb.Reservation.Integration;
 using Microsoft.EntityFrameworkCore;
@@ -10,7 +9,6 @@ namespace Beerbnb.Payment.Infrastructure.Consumers;
 
 internal sealed class ReservationPendingPaymentIntegrationEventConsumer(
     PaymentDbContext dbContext,
-    IIntegrationEventOutbox outbox,
     IOptions<PaymentProcessingOptions> processingOptions)
     : IntegrationEventHandler<ReservationPendingPaymentIntegrationEvent>
 {
@@ -33,51 +31,23 @@ internal sealed class ReservationPendingPaymentIntegrationEventConsumer(
 
         if (message.Amount <= 0)
         {
-            dbContext.PaymentTransactions.Add(new PaymentTransaction
-            {
-                Id = Guid.NewGuid(),
-                ReservationId = message.ReservationId,
-                ListingId = message.ListingId,
-                GuestId = message.GuestId,
-                Amount = message.Amount,
-                Status = PaymentStatus.Failed,
-                FailureReason = "payment_failed",
-                CreatedOnUtc = DateTime.UtcNow,
-                UpdatedOnUtc = DateTime.UtcNow
-            });
-
-            outbox.Add(
-                new PaymentFailedIntegrationEvent(
-                    Guid.NewGuid(),
-                    DateTime.UtcNow,
-                    message.ReservationId,
-                    "payment_failed"));
+            dbContext.PaymentTransactions.Add(PaymentTransaction.CreateFailed(
+                message.ReservationId,
+                message.ListingId,
+                message.GuestId,
+                message.Amount,
+                "payment_failed"));
 
             await dbContext.SaveChangesAsync(cancellationToken);
 
             return;
         }
 
-        var transaction = new PaymentTransaction
-        {
-            Id = Guid.NewGuid(),
-            ReservationId = message.ReservationId,
-            ListingId = message.ListingId,
-            GuestId = message.GuestId,
-            Amount = message.Amount,
-            Status = PaymentStatus.Captured,
-            CreatedOnUtc = DateTime.UtcNow,
-            UpdatedOnUtc = DateTime.UtcNow
-        };
-
-        dbContext.PaymentTransactions.Add(transaction);
-        outbox.Add(
-            new PaymentCapturedIntegrationEvent(
-                Guid.NewGuid(),
-                DateTime.UtcNow,
-                message.ReservationId,
-                transaction.Id,
-                message.Amount));
+        dbContext.PaymentTransactions.Add(PaymentTransaction.CreateCaptured(
+            message.ReservationId,
+            message.ListingId,
+            message.GuestId,
+            message.Amount));
 
         await dbContext.SaveChangesAsync(cancellationToken);
     }
