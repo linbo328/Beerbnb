@@ -48,7 +48,7 @@ internal sealed class ProcessOutboxJob(
                 IEnumerable<IDomainEventHandler> handlers = DomainEventHandlersFactory.GetHandlers(
                     domainEvent.GetType(),
                     scope.ServiceProvider,
-                    AssemblyReference.Assembly);
+                    Application.AssemblyReference.Assembly);
 
                 foreach (IDomainEventHandler domainEventHandler in handlers)
                 {

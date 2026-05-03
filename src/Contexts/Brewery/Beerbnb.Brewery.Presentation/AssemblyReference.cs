@@ -1,6 +1,6 @@
-using System.Reflection;
+﻿using System.Reflection;
 
-namespace Beerbnb.Brewery.Infrastructure;
+namespace Beerbnb.Brewery.Presentation;
 
 public static class AssemblyReference
 {

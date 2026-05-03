@@ -30,7 +30,8 @@ builder.Services.AddSwaggerDocumentation();
 Assembly[] moduleApplicationAssemblies = [
     Beerbnb.Notification.Application.AssemblyReference.Assembly,
     Beerbnb.Identity.Application.AssemblyReference.Assembly,
-    Beerbnb.Reservation.Application.AssemblyReference.Assembly
+    Beerbnb.Reservation.Application.AssemblyReference.Assembly,
+    Beerbnb.Brewery.Application.AssemblyReference.Assembly
     ];
 
 builder.Services.AddApplication(moduleApplicationAssemblies);

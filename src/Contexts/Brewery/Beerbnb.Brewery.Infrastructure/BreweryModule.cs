@@ -1,6 +1,9 @@
 using Beerbnb.Brewery.Infrastructure.Database;
 using Beerbnb.Brewery.Infrastructure.Inbox;
 using Beerbnb.Brewery.Infrastructure.Outbox;
+using Beerbnb.Brewery.Application.Abstraction.Data;
+using Beerbnb.Brewery.Domain.BrewCapacityHolds;
+using Beerbnb.Brewery.Infrastructure.BrewCapacityHolds;
 using Beerbnb.Common.Application.EventBus;
 using Beerbnb.Common.Application.Messaging;
 using Beerbnb.Common.Infrastructure.Outbox;
@@ -31,6 +34,8 @@ public static class BreweryModule
         services.ConfigureOptions<ConfigureProcessInboxJob>();
         services.Configure<OutboxOptions>(configuration.GetSection("Brewery:Outbox"));
         services.ConfigureOptions<ConfigureProcessOutboxJob>();
+        services.AddScoped<IBrewCapacityHoldRepository, BrewCapacityHoldRepository>();
+        services.AddScoped<IUnitOfWork>(sp => sp.GetRequiredService<BreweryDbContext>());
 
         AddDomainEventHandlers(services);
         AddIntegrationEventHandlers(services);
@@ -40,7 +45,7 @@ public static class BreweryModule
 
     private static void AddDomainEventHandlers(IServiceCollection services)
     {
-        Type[] domainEventHandlers = AssemblyReference.Assembly
+        Type[] domainEventHandlers = Application.AssemblyReference.Assembly
             .GetTypes()
             .Where(t => t.IsAssignableTo(typeof(IDomainEventHandler)) &&
                         !t.IsAbstract &&
@@ -73,7 +78,7 @@ public static class BreweryModule
 
     private static void AddIntegrationEventHandlers(IServiceCollection services)
     {
-        Type[] integrationEventHandlers = AssemblyReference.Assembly
+        Type[] integrationEventHandlers = Presentation.AssemblyReference.Assembly
             .GetTypes()
             .Where(t => t.IsAssignableTo(typeof(IIntegrationEventHandler)) &&
                         !t.IsAbstract &&
