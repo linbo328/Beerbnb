@@ -4,7 +4,7 @@ using Beerbnb.PropertyManagement.Domain.Sites;
 
 namespace Beerbnb.PropertyManagement.Domain.Listings;
 
-public sealed class BnbListing : AggregateRoot<ListingId>
+public sealed class BnbListing : AggregateRoot<Guid>
 {
     private readonly List<string> _amenities = [];
 
@@ -41,7 +41,7 @@ public sealed class BnbListing : AggregateRoot<ListingId>
     {
         var listing = new BnbListing
         {
-            Id = new ListingId(Guid.NewGuid()),
+            Id = Guid.NewGuid(),
             SiteId = siteId,
             Name = name,
             Description = description,
@@ -56,7 +56,7 @@ public sealed class BnbListing : AggregateRoot<ListingId>
             CancellationPolicy = cancellationPolicy
         };
 
-        listing.Raise(new BnbListingCreatedDomainEvent(listing.Id.Value, listing.SiteId));
+        listing.Raise(new BnbListingCreatedDomainEvent(listing.Id, listing.SiteId));
 
         return listing;
     }
@@ -80,7 +80,7 @@ public sealed class BnbListing : AggregateRoot<ListingId>
         CheckOutTime = checkOutTime;
         CancellationPolicy = cancellationPolicy;
 
-        Raise(new BnbListingUpdatedDomainEvent(Id.Value));
+        Raise(new BnbListingUpdatedDomainEvent(Id));
     }
 
     public void ChangeStatus(ListingStatus newStatus)
@@ -95,11 +95,11 @@ public sealed class BnbListing : AggregateRoot<ListingId>
 
         if (newStatus == ListingStatus.Active)
         {
-            Raise(new BnbListingActivatedDomainEvent(Id.Value, SiteId));
+            Raise(new BnbListingActivatedDomainEvent(Id, SiteId));
         }
         else if (previousStatus == ListingStatus.Active)
         {
-            Raise(new BnbListingDeactivatedDomainEvent(Id.Value, SiteId));
+            Raise(new BnbListingDeactivatedDomainEvent(Id, SiteId));
         }
     }
 
@@ -113,7 +113,7 @@ public sealed class BnbListing : AggregateRoot<ListingId>
         BasePricePerNight = basePricePerNight;
         CleaningFee = cleaningFee;
 
-        Raise(new BnbListingPriceChangedDomainEvent(Id.Value, SiteId, basePricePerNight, cleaningFee));
+        Raise(new BnbListingPriceChangedDomainEvent(Id, SiteId, basePricePerNight, cleaningFee));
     }
 
     public void AddAmenity(string amenity)

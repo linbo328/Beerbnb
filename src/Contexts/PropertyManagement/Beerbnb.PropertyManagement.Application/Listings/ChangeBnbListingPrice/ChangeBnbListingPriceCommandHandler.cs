@@ -13,7 +13,7 @@ internal sealed class ChangeBnbListingPriceCommandHandler(
 {
     public async Task<Result> Handle(ChangeBnbListingPriceCommand request, CancellationToken cancellationToken)
     {
-        var listing = await bnbListingRepository.GetAsync(new ListingId(request.ListingId), cancellationToken);
+        var listing = await bnbListingRepository.GetAsync(request.ListingId, cancellationToken);
 
         if (listing is null)
         {

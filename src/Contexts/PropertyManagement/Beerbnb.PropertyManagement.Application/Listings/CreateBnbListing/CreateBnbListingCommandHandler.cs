@@ -11,15 +11,15 @@ internal sealed class CreateBnbListingCommandHandler(
     IBnbListingRepository bnbListingRepository,
     ISiteRepository siteRepository,
     IUnitOfWork unitOfWork)
-    : ICommandHandler<CreateBnbListingCommand, ListingId>
+    : ICommandHandler<CreateBnbListingCommand, Guid>
 {
-    public async Task<Result<ListingId>> Handle(CreateBnbListingCommand request, CancellationToken cancellationToken)
+    public async Task<Result<Guid>> Handle(CreateBnbListingCommand request, CancellationToken cancellationToken)
     {
         var site = await siteRepository.GetAsync(request.SiteId, cancellationToken);
 
         if (site is null)
         {
-            return Result.Failure<ListingId>(SiteErrors.NotFound(request.SiteId));
+            return Result.Failure<Guid>(SiteErrors.NotFound(request.SiteId));
         }
 
         var basePricePerNight = Money.Create(request.BasePriceAmount, Currency.FromCode(request.BasePriceCurrency));

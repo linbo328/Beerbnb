@@ -18,4 +18,4 @@ public sealed record CreateBnbListingCommand(
     int CheckInMinute,
     int CheckOutHour,
     int CheckOutMinute,
-    int CancellationPolicy) : ICommand<ListingId>;
+    int CancellationPolicy) : ICommand<Guid>;

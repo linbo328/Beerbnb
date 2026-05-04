@@ -10,7 +10,7 @@ internal sealed class BnbListingCreatedDomainEventHandler(IBnbListingRepository 
 {
     public override async Task Handle(BnbListingCreatedDomainEvent domainEvent, CancellationToken cancellationToken)
     {
-        var listing = await bnbListingRepository.GetAsync(new ListingId(domainEvent.ListingId), cancellationToken);
+        var listing = await bnbListingRepository.GetAsync(domainEvent.ListingId, cancellationToken);
 
         if (listing is null)
         {
