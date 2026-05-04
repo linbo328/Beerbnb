@@ -1,0 +1,33 @@
+using Beerbnb.BreweryOperations.Application.Beers.ChangeBeerAvailability;
+using Beerbnb.BreweryOperations.Domain.Beers;
+using Beerbnb.Common.Domain;
+using Beerbnb.Common.Presentation.Endpoints;
+using Beerbnb.Common.Presentation.Results;
+using MediatR;
+using Microsoft.AspNetCore.Builder;
+using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Routing;
+
+namespace Beerbnb.BreweryOperations.Presentation.Beers;
+
+internal sealed class ChangeBeerAvailability : IEndpoint
+{
+    public void MapEndpoint(IEndpointRouteBuilder app)
+    {
+        app.MapPatch("beers/{beerId:guid}/availability", async (Guid beerId, Request request, ISender sender) =>
+        {
+            Result result = await sender.Send(new ChangeBeerAvailabilityCommand(
+                new BeerId(beerId),
+                request.AvailabilityStatus));
+
+            return result.Match(Results.NoContent, ApiResults.Problem);
+        })
+        .RequireAuthorization(Permissions.ChangeBeerAvailability)
+        .WithTags(Tags.Beers);
+    }
+
+    internal sealed class Request
+    {
+        public AvailabilityStatus AvailabilityStatus { get; init; }
+    }
+}
