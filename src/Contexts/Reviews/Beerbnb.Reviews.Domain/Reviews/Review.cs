@@ -2,7 +2,7 @@ using Beerbnb.Common.Domain;
 
 namespace Beerbnb.Reviews.Domain.Reviews;
 
-public sealed class Review : AggregateRoot<ReviewId>
+public sealed class Review : AggregateRoot<Guid>
 {
     private Review()
     {
@@ -41,7 +41,7 @@ public sealed class Review : AggregateRoot<ReviewId>
     {
         var review = new Review
         {
-            Id = new ReviewId(Guid.NewGuid()),
+            Id = Guid.NewGuid(),
             AuthorId = authorId,
             SubjectId = listingId,
             SubjectType = ReviewSubjectType.Listing,
@@ -58,7 +58,7 @@ public sealed class Review : AggregateRoot<ReviewId>
         };
 
         review.Raise(new ReviewCreatedDomainEvent(
-            review.Id.Value, authorId, listingId, ReviewSubjectType.Listing, bookingId, overallRating.Value));
+            review.Id, authorId, listingId, ReviewSubjectType.Listing, bookingId, overallRating.Value));
 
         return review;
     }
@@ -75,7 +75,7 @@ public sealed class Review : AggregateRoot<ReviewId>
     {
         var review = new Review
         {
-            Id = new ReviewId(Guid.NewGuid()),
+            Id = Guid.NewGuid(),
             AuthorId = authorId,
             SubjectId = breweryId,
             SubjectType = ReviewSubjectType.Brewery,
@@ -89,7 +89,7 @@ public sealed class Review : AggregateRoot<ReviewId>
         };
 
         review.Raise(new ReviewCreatedDomainEvent(
-            review.Id.Value, authorId, breweryId, ReviewSubjectType.Brewery, null, overallRating.Value));
+            review.Id, authorId, breweryId, ReviewSubjectType.Brewery, null, overallRating.Value));
 
         return review;
     }
