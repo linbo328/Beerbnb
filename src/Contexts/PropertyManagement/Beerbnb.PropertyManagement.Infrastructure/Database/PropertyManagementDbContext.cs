@@ -1,8 +1,10 @@
 using Beerbnb.Common.Infrastructure.Inbox;
 using Beerbnb.Common.Infrastructure.Outbox;
 using Beerbnb.PropertyManagement.Application.Abstractions.Data;
+using Beerbnb.PropertyManagement.Domain.BnbOwners;
 using Beerbnb.PropertyManagement.Domain.Listings;
 using Beerbnb.PropertyManagement.Domain.Sites;
+using Beerbnb.PropertyManagement.Infrastructure.BnbOwners;
 using Beerbnb.PropertyManagement.Infrastructure.Listings;
 using Beerbnb.PropertyManagement.Infrastructure.Sites;
 using Microsoft.EntityFrameworkCore;
@@ -14,6 +16,7 @@ internal sealed class PropertyManagementDbContext(DbContextOptions<PropertyManag
 {
     internal DbSet<BnbListing> Listings => Set<BnbListing>();
     internal DbSet<Site> Sites => Set<Site>();
+    internal DbSet<BnbOwner> BnbOwners => Set<BnbOwner>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -25,5 +28,6 @@ internal sealed class PropertyManagementDbContext(DbContextOptions<PropertyManag
         modelBuilder.ApplyConfiguration(new InboxMessageConsumerConfiguration());
         modelBuilder.ApplyConfiguration(new BnbListingConfiguration());
         modelBuilder.ApplyConfiguration(new SiteConfiguration());
+        modelBuilder.ApplyConfiguration(new BnbOwnerConfiguration());
     }
 }

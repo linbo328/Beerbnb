@@ -41,7 +41,8 @@ string redisConnectionString = builder.Configuration.GetConnectionStringOrThrow(
 builder.Services.AddInfrastructure(
     DiagnosticsConfig.ServiceName,
     [
-        NotificationModule.AddIntegrationEventConsumers
+        NotificationModule.AddIntegrationEventConsumers,
+        PropertyManagementModule.AddIntegrationEventConsumers
     ],
     databaseConnectionString,
     redisConnectionString);
