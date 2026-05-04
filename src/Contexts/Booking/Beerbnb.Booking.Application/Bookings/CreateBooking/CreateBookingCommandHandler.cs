@@ -9,9 +9,9 @@ namespace Beerbnb.Booking.Application.Bookings.CreateBooking;
 internal sealed class CreateBookingCommandHandler(
     IBookingRepository bookingRepository,
     IUnitOfWork unitOfWork)
-    : ICommandHandler<CreateBookingCommand, BookingId>
+    : ICommandHandler<CreateBookingCommand, Guid>
 {
-    public async Task<Result<BookingId>> Handle(CreateBookingCommand request, CancellationToken cancellationToken)
+    public async Task<Result<Guid>> Handle(CreateBookingCommand request, CancellationToken cancellationToken)
     {
         var booking = BookingAggregate.Create(
             request.CustomerId,

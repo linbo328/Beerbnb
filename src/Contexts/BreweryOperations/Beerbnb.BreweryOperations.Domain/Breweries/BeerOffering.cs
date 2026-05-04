@@ -10,13 +10,13 @@ public sealed class BeerOffering : Entity<Guid>
     {
     }
 
-    public BreweryId BreweryId { get; private set; } = null!;
-    public BeerId BeerId { get; private set; } = null!;
+    public Guid BreweryId { get; private set; }
+    public Guid BeerId { get; private set; }
     public Beer Beer { get; private set; } = null!;
     public PourSize PourSize { get; private set; }
     public Money PourPrice { get; private set; } = null!;
 
-    public static BeerOffering Create(BreweryId breweryId, Beer beer, PourSize pourSize, Money pourPrice)
+    public static BeerOffering Create(Guid breweryId, Beer beer, PourSize pourSize, Money pourPrice)
     {
         return new BeerOffering
         {

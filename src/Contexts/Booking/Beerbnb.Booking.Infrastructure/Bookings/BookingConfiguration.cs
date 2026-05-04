@@ -11,11 +11,6 @@ internal sealed class BookingConfiguration : IEntityTypeConfiguration<BookingEnt
     {
         builder.HasKey(b => b.Id);
 
-        builder.Property(b => b.Id)
-            .HasConversion(
-                id => id.Value,
-                value => new BookingId(value));
-
         builder.Property(b => b.Status)
             .HasConversion<string>()
             .IsRequired();

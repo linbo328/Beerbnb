@@ -4,7 +4,7 @@ using Beerbnb.Common.Domain.ValueObjects;
 
 namespace Beerbnb.BreweryOperations.Domain.Breweries;
 
-public sealed class Brewery : AggregateRoot<BreweryId>
+public sealed class Brewery : AggregateRoot<Guid>
 {
     private readonly List<BeerOffering> _beerOfferings = [];
 
@@ -23,14 +23,14 @@ public sealed class Brewery : AggregateRoot<BreweryId>
     {
         var brewery = new Brewery
         {
-            Id = new BreweryId(Guid.NewGuid()),
+            Id = Guid.NewGuid(),
             SiteId = siteId,
             Name = name,
             Description = description,
             TastingRoomHours = tastingRoomHours
         };
 
-        brewery.Raise(new BreweryCreatedDomainEvent(brewery.Id.Value, siteId));
+        brewery.Raise(new BreweryCreatedDomainEvent(brewery.Id, siteId));
 
         return brewery;
     }
@@ -41,7 +41,7 @@ public sealed class Brewery : AggregateRoot<BreweryId>
         Description = description;
         TastingRoomHours = tastingRoomHours;
 
-        Raise(new BreweryUpdatedDomainEvent(Id.Value));
+        Raise(new BreweryUpdatedDomainEvent(Id));
     }
 
     public void AddBeer(Beer beer, PourSize pourSize, Money pourPrice)
@@ -54,10 +54,10 @@ public sealed class Brewery : AggregateRoot<BreweryId>
         var offering = BeerOffering.Create(Id, beer, pourSize, pourPrice);
         _beerOfferings.Add(offering);
 
-        Raise(new BeerAddedToMenuDomainEvent(Id.Value, beer.Id.Value, pourSize, pourPrice));
+        Raise(new BeerAddedToMenuDomainEvent(Id, beer.Id, pourSize, pourPrice));
     }
 
-    public void RemoveBeer(BeerId beerId)
+    public void RemoveBeer(Guid beerId)
     {
         var offering = _beerOfferings.FirstOrDefault(o => o.BeerId == beerId);
         if (offering is null)
@@ -67,10 +67,10 @@ public sealed class Brewery : AggregateRoot<BreweryId>
 
         _beerOfferings.Remove(offering);
 
-        Raise(new BeerRemovedFromMenuDomainEvent(Id.Value, beerId.Value));
+        Raise(new BeerRemovedFromMenuDomainEvent(Id, beerId));
     }
 
-    public void UpdatePourPrice(BeerId beerId, Money newPourPrice)
+    public void UpdatePourPrice(Guid beerId, Money newPourPrice)
     {
         var offering = _beerOfferings.FirstOrDefault(o => o.BeerId == beerId);
         if (offering is null || offering.PourPrice == newPourPrice)

@@ -1,4 +1,3 @@
-using Beerbnb.Booking.Domain.Bookings;
 using Beerbnb.Common.Application.Messaging;
 using Beerbnb.Common.Domain.ValueObjects;
 
@@ -12,4 +11,4 @@ public sealed record CreateBookingCommand(
     DateTimeRange StayPeriod,
     Money TotalPrice,
     Money? SecurityDeposit)
-    : ICommand<BookingId>;
+    : ICommand<Guid>;

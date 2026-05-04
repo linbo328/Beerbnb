@@ -11,9 +11,7 @@ internal sealed class BeerConfiguration : IEntityTypeConfiguration<Beer>
         builder.HasKey(b => b.Id);
 
         builder.Property(b => b.Id)
-            .HasConversion(
-                id => id.Value,
-                value => new BeerId(value));
+            .HasConversion(typeof(Guid));
 
         builder.Property(b => b.Name)
             .IsRequired()

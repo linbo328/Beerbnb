@@ -10,11 +10,6 @@ internal sealed class BreweryConfiguration : IEntityTypeConfiguration<Brewery>
     {
         builder.HasKey(b => b.Id);
 
-        builder.Property(b => b.Id)
-            .HasConversion(
-                id => id.Value,
-                value => new BreweryId(value));
-
         builder.Property(b => b.Name)
             .IsRequired()
             .HasMaxLength(200);

@@ -7,7 +7,7 @@ namespace Beerbnb.Booking.Infrastructure.Bookings;
 
 internal sealed class BookingRepository(BookingDbContext context) : IBookingRepository
 {
-    public async Task<BookingEntity?> GetByIdAsync(BookingId id, CancellationToken cancellationToken = default)
+    public async Task<BookingEntity?> GetByIdAsync(Guid id, CancellationToken cancellationToken = default)
     {
         return await context.Bookings.SingleOrDefaultAsync(b => b.Id == id, cancellationToken);
     }

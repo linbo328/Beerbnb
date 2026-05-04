@@ -1,5 +1,4 @@
 using Beerbnb.BreweryOperations.Application.Breweries.CreateBrewery;
-using Beerbnb.BreweryOperations.Domain.Breweries;
 using Beerbnb.Common.Domain;
 using Beerbnb.Common.Domain.ValueObjects;
 using Beerbnb.Common.Presentation.Endpoints;
@@ -21,7 +20,7 @@ internal sealed class CreateBrewery : IEndpoint
                 new Time(request.OpenHour, request.OpenMinute),
                 new Time(request.CloseHour, request.CloseMinute));
 
-            Result<BreweryId> result = await sender.Send(new CreateBreweryCommand(
+            Result<Guid> result = await sender.Send(new CreateBreweryCommand(
                 request.SiteId,
                 request.Name,
                 request.Description,

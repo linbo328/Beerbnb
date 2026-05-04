@@ -16,7 +16,7 @@ internal sealed class CreateBeer : IEndpoint
     {
         app.MapPost("beers", async (Request request, ISender sender) =>
         {
-            Result<BeerId> result = await sender.Send(new CreateBeerCommand(
+            Result<Guid> result = await sender.Send(new CreateBeerCommand(
                 request.Name,
                 request.Style,
                 request.Origin,

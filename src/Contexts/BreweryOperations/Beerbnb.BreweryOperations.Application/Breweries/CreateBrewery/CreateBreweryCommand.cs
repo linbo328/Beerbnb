@@ -1,4 +1,3 @@
-using Beerbnb.BreweryOperations.Domain.Breweries;
 using Beerbnb.Common.Application.Messaging;
 using Beerbnb.Common.Domain.ValueObjects;
 
@@ -9,4 +8,4 @@ public sealed record CreateBreweryCommand(
     string Name,
     string Description,
     TimeRange TastingRoomHours)
-    : ICommand<BreweryId>;
+    : ICommand<Guid>;

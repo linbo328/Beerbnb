@@ -8,9 +8,9 @@ namespace Beerbnb.BreweryOperations.Application.Breweries.CreateBrewery;
 internal sealed class CreateBreweryCommandHandler(
     IBreweryRepository breweryRepository,
     IUnitOfWork unitOfWork)
-    : ICommandHandler<CreateBreweryCommand, BreweryId>
+    : ICommandHandler<CreateBreweryCommand, Guid>
 {
-    public async Task<Result<BreweryId>> Handle(CreateBreweryCommand request, CancellationToken cancellationToken)
+    public async Task<Result<Guid>> Handle(CreateBreweryCommand request, CancellationToken cancellationToken)
     {
         var brewery = Brewery.Create(
             request.SiteId,

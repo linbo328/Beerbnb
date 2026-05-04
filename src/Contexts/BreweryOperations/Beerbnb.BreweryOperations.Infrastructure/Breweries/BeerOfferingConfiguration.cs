@@ -13,14 +13,10 @@ internal sealed class BeerOfferingConfiguration : IEntityTypeConfiguration<BeerO
         builder.HasKey(o => o.Id);
 
         builder.Property(o => o.BreweryId)
-            .HasConversion(
-                id => id.Value,
-                value => new BreweryId(value));
+            .HasConversion(typeof(Guid));
 
         builder.Property(o => o.BeerId)
-            .HasConversion(
-                id => id.Value,
-                value => new BeerId(value));
+            .HasConversion(typeof(Guid));
 
         builder.Property(o => o.PourSize)
             .HasConversion<string>()

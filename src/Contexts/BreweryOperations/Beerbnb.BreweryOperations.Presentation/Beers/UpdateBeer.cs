@@ -17,7 +17,7 @@ internal sealed class UpdateBeer : IEndpoint
         app.MapPut("beers/{beerId:guid}", async (Guid beerId, Request request, ISender sender) =>
         {
             Result result = await sender.Send(new UpdateBeerCommand(
-                new BeerId(beerId),
+                beerId,
                 request.Name,
                 request.Style,
                 request.Abv,

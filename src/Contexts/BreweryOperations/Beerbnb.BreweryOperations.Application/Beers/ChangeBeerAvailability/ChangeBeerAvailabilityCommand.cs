@@ -4,6 +4,6 @@ using Beerbnb.Common.Application.Messaging;
 namespace Beerbnb.BreweryOperations.Application.Beers.ChangeBeerAvailability;
 
 public sealed record ChangeBeerAvailabilityCommand(
-    BeerId BeerId,
+    Guid BeerId,
     AvailabilityStatus NewStatus)
     : ICommand;

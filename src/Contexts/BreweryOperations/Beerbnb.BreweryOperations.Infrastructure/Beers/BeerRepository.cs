@@ -6,12 +6,12 @@ namespace Beerbnb.BreweryOperations.Infrastructure.Beers;
 
 internal sealed class BeerRepository(BreweryOperationsDbContext context) : IBeerRepository
 {
-    public async Task<Beer?> GetByIdAsync(BeerId id, CancellationToken cancellationToken = default)
+    public async Task<Beer?> GetByIdAsync(Guid id, CancellationToken cancellationToken = default)
     {
         return await context.Beers.SingleOrDefaultAsync(b => b.Id == id, cancellationToken);
     }
 
-    public async Task<IReadOnlyCollection<Beer>> GetByIdsAsync(IEnumerable<BeerId> ids, CancellationToken cancellationToken = default)
+    public async Task<IReadOnlyCollection<Beer>> GetByIdsAsync(IEnumerable<Guid> ids, CancellationToken cancellationToken = default)
     {
         return await context.Beers
             .Where(b => ids.Contains(b.Id))

@@ -1,5 +1,4 @@
 using Beerbnb.BreweryOperations.Application.Breweries.UpdateBrewery;
-using Beerbnb.BreweryOperations.Domain.Breweries;
 using Beerbnb.Common.Domain;
 using Beerbnb.Common.Domain.ValueObjects;
 using Beerbnb.Common.Presentation.Endpoints;
@@ -22,7 +21,7 @@ internal sealed class UpdateBrewery : IEndpoint
                 new Time(request.CloseHour, request.CloseMinute));
 
             Result result = await sender.Send(new UpdateBreweryCommand(
-                new BreweryId(breweryId),
+                breweryId,
                 request.Name,
                 request.Description,
                 tastingRoomHours));

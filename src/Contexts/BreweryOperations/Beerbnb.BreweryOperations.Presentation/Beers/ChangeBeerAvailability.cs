@@ -17,7 +17,7 @@ internal sealed class ChangeBeerAvailability : IEndpoint
         app.MapPatch("beers/{beerId:guid}/availability", async (Guid beerId, Request request, ISender sender) =>
         {
             Result result = await sender.Send(new ChangeBeerAvailabilityCommand(
-                new BeerId(beerId),
+                beerId,
                 request.AvailabilityStatus));
 
             return result.Match(Results.NoContent, ApiResults.Problem);

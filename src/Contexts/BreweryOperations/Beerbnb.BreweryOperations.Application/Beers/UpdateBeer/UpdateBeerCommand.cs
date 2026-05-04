@@ -4,7 +4,7 @@ using Beerbnb.Common.Application.Messaging;
 namespace Beerbnb.BreweryOperations.Application.Beers.UpdateBeer;
 
 public sealed record UpdateBeerCommand(
-    BeerId BeerId,
+    Guid BeerId,
     string Name,
     BeerStyle Style,
     decimal Abv,

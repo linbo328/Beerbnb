@@ -2,7 +2,7 @@ using Beerbnb.Common.Domain;
 
 namespace Beerbnb.BreweryOperations.Domain.Beers;
 
-public sealed class Beer : AggregateRoot<BeerId>
+public sealed class Beer : AggregateRoot<Guid>
 {
     private Beer()
     {
@@ -28,7 +28,7 @@ public sealed class Beer : AggregateRoot<BeerId>
     {
         var beer = new Beer
         {
-            Id = new BeerId(Guid.NewGuid()),
+            Id = Guid.NewGuid(),
             Name = name,
             Style = style,
             Origin = origin,
@@ -39,7 +39,7 @@ public sealed class Beer : AggregateRoot<BeerId>
             Status = AvailabilityStatus.Available
         };
 
-        beer.Raise(new BeerCreatedDomainEvent(beer.Id.Value, name, style));
+        beer.Raise(new BeerCreatedDomainEvent(beer.Id, name, style));
 
         return beer;
     }
@@ -53,7 +53,7 @@ public sealed class Beer : AggregateRoot<BeerId>
 
         Status = newStatus;
 
-        Raise(new BeerAvailabilityChangedDomainEvent(Id.Value, Status));
+        Raise(new BeerAvailabilityChangedDomainEvent(Id, Status));
     }
 
     public void Update(string name, BeerStyle style, decimal abv, int ibu, string description)

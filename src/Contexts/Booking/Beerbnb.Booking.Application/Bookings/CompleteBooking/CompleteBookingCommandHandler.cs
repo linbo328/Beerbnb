@@ -13,8 +13,7 @@ internal sealed class CompleteBookingCommandHandler(
 {
     public async Task<Result> Handle(CompleteBookingCommand request, CancellationToken cancellationToken)
     {
-        var bookingId = new BookingId(request.BookingId);
-        BookingAggregate? booking = await bookingRepository.GetByIdAsync(bookingId, cancellationToken);
+        BookingAggregate? booking = await bookingRepository.GetByIdAsync(request.BookingId, cancellationToken);
 
         if (booking is null)
         {

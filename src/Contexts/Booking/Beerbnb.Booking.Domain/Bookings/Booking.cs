@@ -3,7 +3,7 @@ using Beerbnb.Common.Domain.ValueObjects;
 
 namespace Beerbnb.Booking.Domain.Bookings;
 
-public sealed class Booking : AggregateRoot<BookingId>
+public sealed class Booking : AggregateRoot<Guid>
 {
     private Booking()
     {
@@ -29,7 +29,7 @@ public sealed class Booking : AggregateRoot<BookingId>
     {
         var booking = new Booking
         {
-            Id = new BookingId(Guid.NewGuid()),
+            Id = Guid.NewGuid(),
             CustomerId = customerId,
             ListingId = listingId,
             SiteId = siteId,
@@ -41,7 +41,7 @@ public sealed class Booking : AggregateRoot<BookingId>
         };
 
         booking.Raise(new BookingCreatedDomainEvent(
-            booking.Id.Value, customerId, listingId, siteId, stayPeriod.Start, stayPeriod.End));
+            booking.Id, customerId, listingId, siteId, stayPeriod.Start, stayPeriod.End));
 
         return booking;
     }
@@ -55,7 +55,7 @@ public sealed class Booking : AggregateRoot<BookingId>
 
         Status = BookingStatus.Confirmed;
 
-        Raise(new BookingConfirmedDomainEvent(Id.Value, ListingId, StayPeriod.Start, StayPeriod.End));
+        Raise(new BookingConfirmedDomainEvent(Id, ListingId, StayPeriod.Start, StayPeriod.End));
     }
 
     public void Cancel()
@@ -67,7 +67,7 @@ public sealed class Booking : AggregateRoot<BookingId>
 
         Status = BookingStatus.Cancelled;
 
-        Raise(new BookingCancelledDomainEvent(Id.Value, ListingId, StayPeriod.Start, StayPeriod.End));
+        Raise(new BookingCancelledDomainEvent(Id, ListingId, StayPeriod.Start, StayPeriod.End));
     }
 
     public void MarkCompleted()
@@ -79,7 +79,7 @@ public sealed class Booking : AggregateRoot<BookingId>
 
         Status = BookingStatus.Completed;
 
-        Raise(new BookingCompletedDomainEvent(Id.Value, CustomerId, ListingId));
+        Raise(new BookingCompletedDomainEvent(Id, CustomerId, ListingId));
     }
 
     public void MarkNoShow()
@@ -91,6 +91,6 @@ public sealed class Booking : AggregateRoot<BookingId>
 
         Status = BookingStatus.NoShow;
 
-        Raise(new BookingNoShowDomainEvent(Id.Value, CustomerId, ListingId));
+        Raise(new BookingNoShowDomainEvent(Id, CustomerId, ListingId));
     }
 }

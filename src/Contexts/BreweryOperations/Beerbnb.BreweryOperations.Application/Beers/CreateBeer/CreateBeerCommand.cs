@@ -11,4 +11,4 @@ public sealed record CreateBeerCommand(
     decimal Abv,
     int Ibu,
     string Description)
-    : ICommand<BeerId>;
+    : ICommand<Guid>;

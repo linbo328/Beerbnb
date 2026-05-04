@@ -1,6 +1,5 @@
 using Beerbnb.BreweryOperations.Application.Breweries.AddBeerToBrewery;
 using Beerbnb.BreweryOperations.Domain.Beers;
-using Beerbnb.BreweryOperations.Domain.Breweries;
 using Beerbnb.Common.Domain;
 using Beerbnb.Common.Domain.ValueObjects;
 using Beerbnb.Common.Presentation.Endpoints;
@@ -21,8 +20,8 @@ internal sealed class AddBeerToBrewery : IEndpoint
             var pourPrice = Money.Create(request.PriceAmount, Currency.FromCode(request.CurrencyCode));
 
             Result result = await sender.Send(new AddBeerToBreweryCommand(
-                new BreweryId(breweryId),
-                new BeerId(request.BeerId),
+                breweryId,
+                request.BeerId,
                 request.PourSize,
                 pourPrice));
 
