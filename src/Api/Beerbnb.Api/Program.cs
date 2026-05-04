@@ -10,6 +10,7 @@ using Beerbnb.Common.Infrastructure.Configuration;
 using Beerbnb.Common.Presentation.Endpoints;
 using Beerbnb.Identity.Infrastructure;
 using Beerbnb.PropertyManagement.Infrastructure;
+using Beerbnb.Reviews.Infrastructure;
 using HealthChecks.UI.Client;
 using Microsoft.AspNetCore.Diagnostics.HealthChecks;
 using Serilog;
@@ -28,7 +29,8 @@ Assembly[] moduleApplicationAssemblies = [
     Beerbnb.Booking.Application.AssemblyReference.Assembly,
     Beerbnb.Notification.Application.AssemblyReference.Assembly,
     Beerbnb.Identity.Application.AssemblyReference.Assembly,
-    Beerbnb.PropertyManagement.Application.AssemblyReference.Assembly
+    Beerbnb.PropertyManagement.Application.AssemblyReference.Assembly,
+    Beerbnb.Reviews.Application.AssemblyReference.Assembly
     ];
 
 builder.Services.AddApplication(moduleApplicationAssemblies);
@@ -51,12 +53,13 @@ builder.Services.AddHealthChecks()
     .AddRedis(redisConnectionString)
     .AddKeyCloak(keyCloakHealthUrl);
 
-builder.Configuration.AddContexts(["identity", "notification", "booking", "propertymanagement"]);
+builder.Configuration.AddContexts(["identity", "notification", "booking", "propertymanagement", "reviews"]);
 
 builder.Services.AddUsersModule(builder.Configuration);
 builder.Services.AddNotificationModule(builder.Configuration);
 builder.Services.AddBookingsModule(builder.Configuration);
 builder.Services.AddPropertyManagementModule(builder.Configuration);
+builder.Services.AddReviewsModule(builder.Configuration);
 
 
 WebApplication app = builder.Build();

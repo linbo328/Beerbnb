@@ -49,7 +49,10 @@
     <Project Path="src/Contexts/Booking/Beerbnb.Booking.Presentation/Beerbnb.Booking.Presentation.csproj" />
   </Folder>
   <Folder Name="/src/Contexts/Reviews/">
+    <Project Path="src/Contexts/Reviews/Beerbnb.Reviews.Application/Beerbnb.Reviews.Application.csproj" />
     <Project Path="src/Contexts/Reviews/Beerbnb.Reviews.Domain/Beerbnb.Reviews.Domain.csproj" />
+    <Project Path="src/Contexts/Reviews/Beerbnb.Reviews.Infrastructure/Beerbnb.Reviews.Infrastructure.csproj" />
     <Project Path="src/Contexts/Reviews/Beerbnb.Reviews.Integration/Beerbnb.Reviews.Integration.csproj" />
+    <Project Path="src/Contexts/Reviews/Beerbnb.Reviews.Presentation/Beerbnb.Reviews.Presentation.csproj" />
   </Folder>
 </Solution>
