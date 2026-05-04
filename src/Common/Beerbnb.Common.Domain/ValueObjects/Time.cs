@@ -18,6 +18,14 @@ public class Time : ValueObject
 
     public static Time FromTimeOnly(TimeOnly timeOnly) 
         => new Time(timeOnly.Hour, timeOnly.Minute);
+    
+    public static Time FromTimeString(string time)
+    {
+        if (!TimeOnly.TryParseExact(time, "HH:mm", out var timeOnly))
+            throw new ArgumentException("Time must be in HH:mm format", nameof(time));
+
+        return FromTimeOnly(timeOnly);
+    }
 
     public TimeOnly ToTimeOnly() => new TimeOnly(Hour, Minute);
 

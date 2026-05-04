@@ -28,6 +28,7 @@
     <Project Path="src/Contexts/Identity/Beerbnb.Identity.Presentation/Beerbnb.Identity.Presentation.csproj" />
   </Folder>
   <Folder Name="/src/Contexts/PropertyManagement/">
+    <Project Path="src/Contexts/PropertyManagement/Beerbnb.PropertyManagement.Application/Beerbnb.PropertyManagement.Application.csproj" />
     <Project Path="src/Contexts/PropertyManagement/Beerbnb.PropertyManagement.Domain/Beerbnb.PropertyManagement.Domain.csproj" />
     <Project Path="src/Contexts/PropertyManagement/Beerbnb.PropertyManagement.Integration/Beerbnb.PropertyManagement.Integration.csproj" />
   </Folder>
