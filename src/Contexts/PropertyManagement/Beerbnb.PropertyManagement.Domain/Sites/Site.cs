@@ -3,7 +3,7 @@ using Beerbnb.Common.Domain.ValueObjects;
 
 namespace Beerbnb.PropertyManagement.Domain.Sites;
 
-public sealed class Site : AggregateRoot<SiteId>
+public sealed class Site : AggregateRoot<Guid>
 {
     private readonly List<string> _images = [];
     private readonly List<string> _amenities = [];
@@ -31,7 +31,7 @@ public sealed class Site : AggregateRoot<SiteId>
     {
         var site = new Site
         {
-            Id = new SiteId(Guid.NewGuid()),
+            Id = Guid.NewGuid(),
             BnbOwnerId = bnbOwnerId,
             Name = name,
             Description = description,
@@ -40,7 +40,7 @@ public sealed class Site : AggregateRoot<SiteId>
             Status = OperatingStatus.Draft
         };
 
-        site.Raise(new SiteCreatedDomainEvent(site.Id.Value));
+        site.Raise(new SiteCreatedDomainEvent(site.Id));
 
         return site;
     }
@@ -52,7 +52,7 @@ public sealed class Site : AggregateRoot<SiteId>
         Address = address;
         ContactDetails = contactDetails;
 
-        Raise(new SiteUpdatedDomainEvent(Id.Value));
+        Raise(new SiteUpdatedDomainEvent(Id));
     }
 
     public void ChangeStatus(OperatingStatus newStatus)
@@ -64,7 +64,7 @@ public sealed class Site : AggregateRoot<SiteId>
 
         Status = newStatus;
 
-        Raise(new SiteStatusChangedDomainEvent(Id.Value, Status));
+        Raise(new SiteStatusChangedDomainEvent(Id, Status));
     }
 
     public void LinkBrewery(Guid breweryId)

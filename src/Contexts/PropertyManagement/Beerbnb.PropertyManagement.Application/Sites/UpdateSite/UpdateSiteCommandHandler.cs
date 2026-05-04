@@ -13,7 +13,7 @@ internal sealed class UpdateSiteCommandHandler(
 {
     public async Task<Result> Handle(UpdateSiteCommand request, CancellationToken cancellationToken)
     {
-        var siteId = new SiteId(request.SiteId);
+        var siteId = request.SiteId;
         
         var site = await siteRepository.GetAsync(siteId, cancellationToken);
 

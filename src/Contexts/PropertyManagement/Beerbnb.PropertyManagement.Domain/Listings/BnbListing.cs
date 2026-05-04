@@ -12,7 +12,7 @@ public sealed class BnbListing : AggregateRoot<ListingId>
     {
     }
 
-    public SiteId SiteId { get; private set; } = null!;
+    public Guid SiteId { get; private set; }
     public string Name { get; private set; } = string.Empty;
     public string Description { get; private set; } = string.Empty;
     public int MaxGuests { get; private set; }
@@ -27,7 +27,7 @@ public sealed class BnbListing : AggregateRoot<ListingId>
     public IReadOnlyCollection<string> Amenities => _amenities.AsReadOnly();
 
     public static BnbListing Create(
-        SiteId siteId,
+        Guid siteId,
         string name,
         string description,
         int maxGuests,
@@ -56,7 +56,7 @@ public sealed class BnbListing : AggregateRoot<ListingId>
             CancellationPolicy = cancellationPolicy
         };
 
-        listing.Raise(new BnbListingCreatedDomainEvent(listing.Id.Value, listing.SiteId.Value));
+        listing.Raise(new BnbListingCreatedDomainEvent(listing.Id.Value, listing.SiteId));
 
         return listing;
     }
@@ -95,11 +95,11 @@ public sealed class BnbListing : AggregateRoot<ListingId>
 
         if (newStatus == ListingStatus.Active)
         {
-            Raise(new BnbListingActivatedDomainEvent(Id.Value, SiteId.Value));
+            Raise(new BnbListingActivatedDomainEvent(Id.Value, SiteId));
         }
         else if (previousStatus == ListingStatus.Active)
         {
-            Raise(new BnbListingDeactivatedDomainEvent(Id.Value, SiteId.Value));
+            Raise(new BnbListingDeactivatedDomainEvent(Id.Value, SiteId));
         }
     }
 
@@ -113,7 +113,7 @@ public sealed class BnbListing : AggregateRoot<ListingId>
         BasePricePerNight = basePricePerNight;
         CleaningFee = cleaningFee;
 
-        Raise(new BnbListingPriceChangedDomainEvent(Id.Value, SiteId.Value, basePricePerNight, cleaningFee));
+        Raise(new BnbListingPriceChangedDomainEvent(Id.Value, SiteId, basePricePerNight, cleaningFee));
     }
 
     public void AddAmenity(string amenity)
