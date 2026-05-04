@@ -1,4 +1,5 @@
-﻿using Beerbnb.Common.Application.Caching;
+﻿using Beerbnb.Common.Application.Abstractions.Identity;
+using Beerbnb.Common.Application.Caching;
 using Beerbnb.Common.Application.Clock;
 using Beerbnb.Common.Application.Data;
 using Beerbnb.Common.Application.EventBus;
@@ -30,6 +31,8 @@ public static class InfrastructureConfiguration
         services.AddAuthenticationInternal();
 
         services.AddAuthorizationInternal();
+
+        services.TryAddScoped<IUserContext, UserContext>();
 
         services.TryAddSingleton<IDateTimeProvider, DateTimeProvider>();
 

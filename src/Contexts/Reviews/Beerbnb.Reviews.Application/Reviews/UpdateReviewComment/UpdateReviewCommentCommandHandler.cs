@@ -1,3 +1,4 @@
+using Beerbnb.Common.Application.Abstractions.Identity;
 using Beerbnb.Common.Application.Messaging;
 using Beerbnb.Common.Domain;
 using Beerbnb.Reviews.Application.Abstractions.Data;
@@ -7,7 +8,8 @@ namespace Beerbnb.Reviews.Application.Reviews.UpdateReviewComment;
 
 internal sealed class UpdateReviewCommentCommandHandler(
     IReviewRepository reviewRepository,
-    IUnitOfWork unitOfWork) : ICommandHandler<UpdateReviewCommentCommand>
+    IUnitOfWork unitOfWork,
+    IUserContext userContext) : ICommandHandler<UpdateReviewCommentCommand>
 {
     public async Task<Result> Handle(UpdateReviewCommentCommand command, CancellationToken cancellationToken)
     {
@@ -16,6 +18,11 @@ internal sealed class UpdateReviewCommentCommandHandler(
         if (review is null)
         {
             return Result.Failure(ReviewErrors.NotFound(command.ReviewId));
+        }
+
+        if (review.AuthorId != userContext.UserId)
+        {
+            return Result.Failure(Error.Forbidden("Review.NotAuthorized", "You can only update your own reviews"));
         }
 
         review.UpdateComment(command.Comment);
