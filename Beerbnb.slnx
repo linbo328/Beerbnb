@@ -27,4 +27,20 @@
     <Project Path="src/Contexts/Identity/Beerbnb.Identity.Integration/Beerbnb.Identity.Integration.csproj" />
     <Project Path="src/Contexts/Identity/Beerbnb.Identity.Presentation/Beerbnb.Identity.Presentation.csproj" />
   </Folder>
+  <Folder Name="/src/Contexts/PropertyManagement/">
+    <Project Path="src/Contexts/PropertyManagement/Beerbnb.PropertyManagement.Domain/Beerbnb.PropertyManagement.Domain.csproj" />
+    <Project Path="src/Contexts/PropertyManagement/Beerbnb.PropertyManagement.Integration/Beerbnb.PropertyManagement.Integration.csproj" />
+  </Folder>
+  <Folder Name="/src/Contexts/BreweryOperations/">
+    <Project Path="src/Contexts/BreweryOperations/Beerbnb.BreweryOperations.Domain/Beerbnb.BreweryOperations.Domain.csproj" />
+    <Project Path="src/Contexts/BreweryOperations/Beerbnb.BreweryOperations.Integration/Beerbnb.BreweryOperations.Integration.csproj" />
+  </Folder>
+  <Folder Name="/src/Contexts/Booking/">
+    <Project Path="src/Contexts/Booking/Beerbnb.Booking.Domain/Beerbnb.Booking.Domain.csproj" />
+    <Project Path="src/Contexts/Booking/Beerbnb.Booking.Integration/Beerbnb.Booking.Integration.csproj" />
+  </Folder>
+  <Folder Name="/src/Contexts/Reviews/">
+    <Project Path="src/Contexts/Reviews/Beerbnb.Reviews.Domain/Beerbnb.Reviews.Domain.csproj" />
+    <Project Path="src/Contexts/Reviews/Beerbnb.Reviews.Integration/Beerbnb.Reviews.Integration.csproj" />
+  </Folder>
 </Solution>

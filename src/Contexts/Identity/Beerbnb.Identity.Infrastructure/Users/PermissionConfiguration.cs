@@ -27,9 +27,12 @@ internal sealed class PermissionConfiguration : IEntityTypeConfiguration<Permiss
                 joinBuilder.ToTable("role_permissions");
 
                 joinBuilder.HasData(
-                    // Member permissions
-                    CreateRolePermission(Role.Member, Permission.UserRead),
-                    CreateRolePermission(Role.Member, Permission.UserUpdate)
+                    // BnbOwner permissions
+                    CreateRolePermission(Role.BnbOwner, Permission.UserRead),
+                    CreateRolePermission(Role.BnbOwner, Permission.UserUpdate),
+                    // Customer permissions
+                    CreateRolePermission(Role.Customer, Permission.UserRead),
+                    CreateRolePermission(Role.Customer, Permission.UserUpdate)
                 );
             });
     }

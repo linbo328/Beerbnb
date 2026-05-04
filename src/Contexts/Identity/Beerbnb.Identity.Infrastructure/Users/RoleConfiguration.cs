@@ -25,9 +25,8 @@ internal sealed class RoleConfiguration : IEntityTypeConfiguration<Role>
             });
 
         builder.HasData(
-            Role.Member,
-            Role.DealershipAdmin,
-            Role.BranchAdmin,
-            Role.PlatformAdmin);
+            Role.PlatformAdmin,
+            Role.BnbOwner,
+            Role.Customer);
     }
 }
