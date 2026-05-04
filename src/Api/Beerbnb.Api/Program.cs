@@ -2,6 +2,7 @@ using System.Reflection;
 using Beerbnb.Api.Extensions;
 using Beerbnb.Api.Middleware;
 using Beerbnb.Api.OpenTelemetry;
+using Beerbnb.Booking.Infrastructure;
 using Beerbnb.Notification.Infrastructure;
 using Beerbnb.Common.Application;
 using Beerbnb.Common.Infrastructure;
@@ -23,6 +24,7 @@ builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerDocumentation();
 
 Assembly[] moduleApplicationAssemblies = [
+    Beerbnb.Booking.Application.AssemblyReference.Assembly,
     Beerbnb.Notification.Application.AssemblyReference.Assembly,
     Beerbnb.Identity.Application.AssemblyReference.Assembly
     ];
@@ -47,10 +49,11 @@ builder.Services.AddHealthChecks()
     .AddRedis(redisConnectionString)
     .AddKeyCloak(keyCloakHealthUrl);
 
-builder.Configuration.AddContexts(["identity", "notification"]);
+builder.Configuration.AddContexts(["identity", "notification", "booking"]);
 
 builder.Services.AddUsersModule(builder.Configuration);
 builder.Services.AddNotificationModule(builder.Configuration);
+builder.Services.AddBookingsModule(builder.Configuration);
 
 
 WebApplication app = builder.Build();
