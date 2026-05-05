@@ -1,0 +1,50 @@
+using Beerbnb.Common.Application.Messaging;
+using Beerbnb.Common.Domain;
+using Beerbnb.Common.Domain.ValueObjects;
+using Beerbnb.PropertyManagement.Application.Abstractions.Data;
+using Beerbnb.PropertyManagement.Domain.Listings;
+using Beerbnb.PropertyManagement.Domain.Sites;
+
+namespace Beerbnb.PropertyManagement.Application.Listings.CreateBnbListing;
+
+internal sealed class CreateBnbListingCommandHandler(
+    IBnbListingRepository bnbListingRepository,
+    ISiteRepository siteRepository,
+    IUnitOfWork unitOfWork)
+    : ICommandHandler<CreateBnbListingCommand, Guid>
+{
+    public async Task<Result<Guid>> Handle(CreateBnbListingCommand request, CancellationToken cancellationToken)
+    {
+        var site = await siteRepository.GetAsync(request.SiteId, cancellationToken);
+
+        if (site is null)
+        {
+            return Result.Failure<Guid>(SiteErrors.NotFound(request.SiteId));
+        }
+
+        var basePricePerNight = Money.Create(request.BasePriceAmount, Currency.FromCode(request.BasePriceCurrency));
+        var cleaningFee = Money.Create(request.CleaningFeeAmount, Currency.FromCode(request.CleaningFeeCurrency));
+        var checkInTime = new Time(request.CheckInHour, request.CheckInMinute);
+        var checkOutTime = new Time(request.CheckOutHour, request.CheckOutMinute);
+        var cancellationPolicy = (CancellationPolicy)request.CancellationPolicy;
+
+        var listing = BnbListing.Create(
+            site.Id,
+            request.Name,
+            request.Description,
+            request.MaxGuests,
+            request.BedroomCount,
+            request.BathroomCount,
+            basePricePerNight,
+            cleaningFee,
+            checkInTime,
+            checkOutTime,
+            cancellationPolicy);
+
+        bnbListingRepository.Insert(listing);
+
+        await unitOfWork.SaveChangesAsync(cancellationToken);
+
+        return listing.Id;
+    }
+}

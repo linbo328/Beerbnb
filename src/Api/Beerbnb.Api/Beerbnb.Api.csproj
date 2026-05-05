@@ -20,13 +20,13 @@
     </ItemGroup>
 
     <ItemGroup>
+      <ProjectReference Include="..\..\Contexts\Booking\Beerbnb.Booking.Infrastructure\Beerbnb.Booking.Infrastructure.csproj" />
+      <ProjectReference Include="..\..\Contexts\BreweryOperations\Beerbnb.BreweryOperations.Infrastructure\Beerbnb.BreweryOperations.Infrastructure.csproj" />
+      <ProjectReference Include="..\..\Contexts\BreweryOperations\Beerbnb.BreweryOperations.Presentation\Beerbnb.BreweryOperations.Presentation.csproj" />
       <ProjectReference Include="..\..\Contexts\Notification\Beerbnb.Notification.Infrastructure\Beerbnb.Notification.Infrastructure.csproj" />
       <ProjectReference Include="..\..\Contexts\Identity\Beerbnb.Identity.Infrastructure\Beerbnb.Identity.Infrastructure.csproj" />
-      <ProjectReference Include="..\..\Contexts\Reservation\Beerbnb.Reservation.Infrastructure\Beerbnb.Reservation.Infrastructure.csproj" />
-      <ProjectReference Include="..\..\Contexts\Availability\Beerbnb.Availability.Infrastructure\Beerbnb.Availability.Infrastructure.csproj" />
-      <ProjectReference Include="..\..\Contexts\Brewery\Beerbnb.Brewery.Infrastructure\Beerbnb.Brewery.Infrastructure.csproj" />
-      <ProjectReference Include="..\..\Contexts\Payment\Beerbnb.Payment.Infrastructure\Beerbnb.Payment.Infrastructure.csproj" />
-      <ProjectReference Include="..\..\Contexts\Catalog\Beerbnb.Catalog.Infrastructure\Beerbnb.Catalog.Infrastructure.csproj" />
+      <ProjectReference Include="..\..\Contexts\PropertyManagement\Beerbnb.PropertyManagement.Infrastructure\Beerbnb.PropertyManagement.Infrastructure.csproj" />
+      <ProjectReference Include="..\..\Contexts\Reviews\Beerbnb.Reviews.Infrastructure\Beerbnb.Reviews.Infrastructure.csproj" />
     </ItemGroup>
 
     <ItemGroup>

@@ -3,9 +3,8 @@
 public sealed class Role
 {
     public static readonly Role PlatformAdmin = new("PlatformAdmin");
-    public static readonly Role DealershipAdmin = new("DealershipAdmin");
-    public static readonly Role BranchAdmin = new("BranchAdmin");
-    public static readonly Role Member = new("Member");
+    public static readonly Role BnbOwner = new("BnbOwner");
+    public static readonly Role Customer = new("Customer");
 
     private Role(string name)
     {

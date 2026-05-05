@@ -175,19 +175,15 @@ namespace Beerbnb.Identity.Infrastructure.Database.Migrations
                     b.HasData(
                         new
                         {
-                            Name = "Member"
-                        },
-                        new
-                        {
-                            Name = "DealershipAdmin"
-                        },
-                        new
-                        {
-                            Name = "BranchAdmin"
-                        },
-                        new
-                        {
                             Name = "PlatformAdmin"
+                        },
+                        new
+                        {
+                            Name = "BnbOwner"
+                        },
+                        new
+                        {
+                            Name = "Customer"
                         });
                 });
 
@@ -261,12 +257,22 @@ namespace Beerbnb.Identity.Infrastructure.Database.Migrations
                         new
                         {
                             PermissionCode = "users:read",
-                            RoleName = "Member"
+                            RoleName = "BnbOwner"
                         },
                         new
                         {
                             PermissionCode = "users:update",
-                            RoleName = "Member"
+                            RoleName = "BnbOwner"
+                        },
+                        new
+                        {
+                            PermissionCode = "users:read",
+                            RoleName = "Customer"
+                        },
+                        new
+                        {
+                            PermissionCode = "users:update",
+                            RoleName = "Customer"
                         });
                 });
 

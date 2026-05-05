@@ -1,0 +1,51 @@
+using Beerbnb.Common.Domain;
+using Beerbnb.Common.Presentation.Endpoints;
+using Beerbnb.Common.Presentation.Results;
+using Beerbnb.PropertyManagement.Application.Sites.CreateSite;
+using MediatR;
+using Microsoft.AspNetCore.Builder;
+using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Routing;
+
+namespace Beerbnb.PropertyManagement.Presentation.Sites;
+
+internal sealed class CreateSite : IEndpoint
+{
+    public void MapEndpoint(IEndpointRouteBuilder app)
+    {
+        app.MapPost("sites", async (Request request, ISender sender) =>
+        {
+            Result result = await sender.Send(new CreateSiteCommand(
+                request.BnbOwnerId,
+                request.Name,
+                request.Description,
+                request.Street,
+                request.Suburb,
+                request.City,
+                request.State,
+                request.PostCode,
+                request.Country,
+                request.Phone,
+                request.Email));
+
+            return result.Match(Results.NoContent, ApiResults.Problem);
+        })
+        .RequireAuthorization(Permissions.CreateSite)
+        .WithTags(Tags.Sites);
+    }
+
+    internal sealed class Request
+    {
+        public Guid BnbOwnerId { get; init; }
+        public string Name { get; init; }
+        public string Description { get; init; }
+        public string Street { get; init; }
+        public string? Suburb { get; init; }
+        public string City { get; init; }
+        public string? State { get; init; }
+        public string PostCode { get; init; }
+        public string Country { get; init; }
+        public string Phone { get; init; }
+        public string Email { get; init; }
+    }
+}

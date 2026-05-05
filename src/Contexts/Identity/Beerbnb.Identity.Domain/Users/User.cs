@@ -34,7 +34,7 @@ public sealed class User : AggregateRoot<Guid>
             IsBnbOwner = isBnbOwner
         };
 
-        user._roles.Add(Role.Member);
+        user._roles.Add(Role.Customer);
 
         user.Raise(new UserRegisteredDomainEvent(user.Id, user.IsBnbOwner));
 

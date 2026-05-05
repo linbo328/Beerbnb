@@ -2,8 +2,12 @@ namespace Beerbnb.Common.Domain.ValueObjects;
 
 public class TimeRange : ValueObject
 {
-    public Time OpenTime { get; }
-    public Time CloseTime { get; }
+    public Time OpenTime { get; init; }
+    public Time CloseTime { get; init; }
+
+    private TimeRange()
+    {
+    }
 
     public TimeRange(Time openTime, Time closeTime)
     {
