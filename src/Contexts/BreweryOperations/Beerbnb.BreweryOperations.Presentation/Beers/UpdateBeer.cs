@@ -1,9 +1,9 @@
 using Beerbnb.BreweryOperations.Application.Beers.UpdateBeer;
 using Beerbnb.BreweryOperations.Domain.Beers;
+using Beerbnb.Common.Application.Messaging;
 using Beerbnb.Common.Domain;
 using Beerbnb.Common.Presentation.Endpoints;
 using Beerbnb.Common.Presentation.Results;
-using MediatR;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Routing;
@@ -14,15 +14,20 @@ internal sealed class UpdateBeer : IEndpoint
 {
     public void MapEndpoint(IEndpointRouteBuilder app)
     {
-        app.MapPut("beers/{beerId:guid}", async (Guid beerId, Request request, ISender sender) =>
+        app.MapPut("beers/{beerId:guid}", async (
+            Guid beerId,
+            Request request,
+            ICommandHandler<UpdateBeerCommand> handler,
+            CancellationToken cancellationToken) =>
         {
-            Result result = await sender.Send(new UpdateBeerCommand(
+            Result result = await handler.Handle(new UpdateBeerCommand(
                 beerId,
                 request.Name,
                 request.Style,
                 request.Abv,
                 request.Ibu,
-                request.Description));
+                request.Description),
+                cancellationToken);
 
             return result.Match(Results.NoContent, ApiResults.Problem);
         })

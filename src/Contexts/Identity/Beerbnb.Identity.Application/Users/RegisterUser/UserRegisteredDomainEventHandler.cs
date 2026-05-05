@@ -5,27 +5,22 @@ using Beerbnb.Common.Domain;
 using Beerbnb.Identity.Application.Users.GetUser;
 using Beerbnb.Identity.Domain.Users;
 using Beerbnb.Identity.Integration;
-using MediatR;
 
 namespace Beerbnb.Identity.Application.Users.RegisterUser;
 
-internal sealed class UserRegisteredDomainEventHandler(ISender sender, IEventBus bus)
+internal sealed class UserRegisteredDomainEventHandler(IQueryHandler<GetUserQuery, UserResponse> handler, IEventBus eventBus)
     : DomainEventHandler<UserRegisteredDomainEvent>
 {
-    public override async Task Handle(
-        UserRegisteredDomainEvent domainEvent,
-        CancellationToken cancellationToken = default)
+    public override async Task Handle(UserRegisteredDomainEvent domainEvent, CancellationToken cancellationToken = default)
     {
-        Result<UserResponse> result = await sender.Send(
-            new GetUserQuery(domainEvent.UserId),
-            cancellationToken);
+        Result<UserResponse> result = await handler.Handle(new GetUserQuery(domainEvent.UserId), cancellationToken);
 
         if (result.IsFailure)
         {
             throw new BeerbnbException(nameof(GetUserQuery), result.Error);
         }
 
-        await bus.PublishAsync(
+        await eventBus.PublishAsync(
             new UserRegisteredIntegrationEvent(
                 domainEvent.Id,
                 domainEvent.OccurredOnUtc,

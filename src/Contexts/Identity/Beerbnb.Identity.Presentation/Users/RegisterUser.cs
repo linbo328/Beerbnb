@@ -1,8 +1,8 @@
-﻿using Beerbnb.Common.Domain;
+﻿using Beerbnb.Common.Application.Messaging;
+using Beerbnb.Common.Domain;
 using Beerbnb.Common.Presentation.Endpoints;
 using Beerbnb.Common.Presentation.Results;
 using Beerbnb.Identity.Application.Users.RegisterUser;
-using MediatR;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Routing;
@@ -13,14 +13,18 @@ internal sealed class RegisterUser : IEndpoint
 {
     public void MapEndpoint(IEndpointRouteBuilder app)
     {
-        app.MapPost("users/register", async (Request request, ISender sender) =>
-        {
-            Result<Guid> result = await sender.Send(new RegisterUserCommand(
-                request.Email,
-                request.Password,
-                request.FirstName,
-                request.LastName,
-                request.IsBnbOwner));
+        app.MapPost("users/register", async (
+                RegisterUserRequest registerUserRequest, 
+                ICommandHandler<RegisterUserCommand, Guid> handler, 
+                CancellationToken cancellationToken) =>
+            {
+                Result<Guid> result = await handler.Handle(new RegisterUserCommand(
+                    registerUserRequest.Email,
+                    registerUserRequest.Password,
+                    registerUserRequest.FirstName,
+                    registerUserRequest.LastName,
+                    registerUserRequest.IsBnbOwner),
+                    cancellationToken);
 
             return result.Match(Results.Ok, ApiResults.Problem);
         })
@@ -28,7 +32,7 @@ internal sealed class RegisterUser : IEndpoint
         .WithTags(Tags.Users);
     }
 
-    internal sealed class Request
+    internal sealed class RegisterUserRequest
     {
         public string Email { get; init; }
 

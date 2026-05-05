@@ -1,8 +1,8 @@
+using Beerbnb.Common.Application.Messaging;
 using Beerbnb.Common.Domain;
 using Beerbnb.Common.Presentation.Endpoints;
 using Beerbnb.Common.Presentation.Results;
 using Beerbnb.PropertyManagement.Application.Listings.CreateBnbListing;
-using MediatR;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Routing;
@@ -13,9 +13,12 @@ internal sealed class CreateBnbListing : IEndpoint
 {
     public void MapEndpoint(IEndpointRouteBuilder app)
     {
-        app.MapPost("listings", async (Request request, ISender sender) =>
+        app.MapPost("listings", async (
+            Request request,
+            ICommandHandler<CreateBnbListingCommand, Guid> handler,
+            CancellationToken cancellationToken) =>
         {
-            Result<Guid> result = await sender.Send(new CreateBnbListingCommand(
+            Result<Guid> result = await handler.Handle(new CreateBnbListingCommand(
                 request.SiteId,
                 request.Name,
                 request.Description,
@@ -30,7 +33,8 @@ internal sealed class CreateBnbListing : IEndpoint
                 request.CheckInMinute,
                 request.CheckOutHour,
                 request.CheckOutMinute,
-                request.CancellationPolicy));
+                request.CancellationPolicy),
+                cancellationToken);
 
             return result.Match(Results.Ok, ApiResults.Problem);
         })

@@ -1,10 +1,10 @@
 ﻿using System.Security.Claims;
+using Beerbnb.Common.Application.Messaging;
 using Beerbnb.Common.Domain;
 using Beerbnb.Common.Infrastructure.Authentication;
 using Beerbnb.Common.Presentation.Endpoints;
 using Beerbnb.Common.Presentation.Results;
 using Beerbnb.Identity.Application.Users.GetUser;
-using MediatR;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Routing;
@@ -15,13 +15,16 @@ internal sealed class GetUserProfile : IEndpoint
 {
     public void MapEndpoint(IEndpointRouteBuilder app)
     {
-        app.MapGet("users/profile", async (ClaimsPrincipal claims, ISender sender) =>
+        app.MapGet("users/profile", async (
+                ClaimsPrincipal claims, 
+                IQueryHandler<GetUserQuery, UserResponse> handler,
+                CancellationToken cancellationToken) =>
         {
-            Result<UserResponse> result = await sender.Send(new GetUserQuery(claims.GetUserId()));
+            Result<UserResponse> result = await handler.Handle(new GetUserQuery(claims.GetUserId()), cancellationToken);
 
             return result.Match(Results.Ok, ApiResults.Problem);
         })
-        .RequireAuthorization(Permissions.GetUser)
+        .RequireAuthorization()
         .WithTags(Tags.Users);
     }
 }

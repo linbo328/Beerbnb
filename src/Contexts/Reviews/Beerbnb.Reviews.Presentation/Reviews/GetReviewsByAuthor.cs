@@ -1,9 +1,9 @@
+using Beerbnb.Common.Application.Messaging;
 using Beerbnb.Common.Domain;
 using Beerbnb.Common.Presentation.Endpoints;
 using Beerbnb.Common.Presentation.Results;
 using Beerbnb.Reviews.Application.Reviews.GetReview;
 using Beerbnb.Reviews.Application.Reviews.GetReviewsByAuthor;
-using MediatR;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Routing;
@@ -14,10 +14,14 @@ internal sealed class GetReviewsByAuthor : IEndpoint
 {
     public void MapEndpoint(IEndpointRouteBuilder app)
     {
-        app.MapGet("reviews/author/{authorId:guid}", async (Guid authorId, ISender sender) =>
+        app.MapGet("reviews/author/{authorId:guid}", async (
+            Guid authorId,
+            IQueryHandler<GetReviewsByAuthorQuery, IReadOnlyCollection<ReviewResponse>> handler,
+            CancellationToken cancellationToken) =>
         {
-            Result<IReadOnlyCollection<ReviewResponse>> result = await sender.Send(
-                new GetReviewsByAuthorQuery(authorId));
+            Result<IReadOnlyCollection<ReviewResponse>> result = await handler.Handle(
+                new GetReviewsByAuthorQuery(authorId),
+                cancellationToken);
 
             return result.Match(Results.Ok, ApiResults.Problem);
         })

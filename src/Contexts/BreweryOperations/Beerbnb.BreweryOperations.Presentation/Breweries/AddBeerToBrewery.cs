@@ -1,10 +1,10 @@
 using Beerbnb.BreweryOperations.Application.Breweries.AddBeerToBrewery;
 using Beerbnb.BreweryOperations.Domain.Beers;
+using Beerbnb.Common.Application.Messaging;
 using Beerbnb.Common.Domain;
 using Beerbnb.Common.Domain.ValueObjects;
 using Beerbnb.Common.Presentation.Endpoints;
 using Beerbnb.Common.Presentation.Results;
-using MediatR;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Routing;
@@ -15,15 +15,20 @@ internal sealed class AddBeerToBrewery : IEndpoint
 {
     public void MapEndpoint(IEndpointRouteBuilder app)
     {
-        app.MapPost("breweries/{breweryId:guid}/beers", async (Guid breweryId, Request request, ISender sender) =>
+        app.MapPost("breweries/{breweryId:guid}/beers", async (
+            Guid breweryId,
+            Request request,
+            ICommandHandler<AddBeerToBreweryCommand> handler,
+            CancellationToken cancellationToken) =>
         {
             var pourPrice = Money.Create(request.PriceAmount, Currency.FromCode(request.CurrencyCode));
 
-            Result result = await sender.Send(new AddBeerToBreweryCommand(
+            Result result = await handler.Handle(new AddBeerToBreweryCommand(
                 breweryId,
                 request.BeerId,
                 request.PourSize,
-                pourPrice));
+                pourPrice),
+                cancellationToken);
 
             return result.Match(Results.NoContent, ApiResults.Problem);
         })

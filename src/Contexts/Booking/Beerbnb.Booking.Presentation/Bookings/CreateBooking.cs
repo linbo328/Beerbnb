@@ -1,9 +1,9 @@
 using Beerbnb.Booking.Application.Bookings.CreateBooking;
+using Beerbnb.Common.Application.Messaging;
 using Beerbnb.Common.Domain;
 using Beerbnb.Common.Domain.ValueObjects;
 using Beerbnb.Common.Presentation.Endpoints;
 using Beerbnb.Common.Presentation.Results;
-using MediatR;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Routing;
@@ -14,9 +14,12 @@ internal sealed class CreateBooking : IEndpoint
 {
     public void MapEndpoint(IEndpointRouteBuilder app)
     {
-        app.MapPost("bookings", async (Request request, ISender sender) =>
+        app.MapPost("bookings", async (
+            Request request,
+            ICommandHandler<CreateBookingCommand, Guid> handler,
+            CancellationToken cancellationToken) =>
         {
-            var result = await sender.Send(new CreateBookingCommand(
+            var result = await handler.Handle(new CreateBookingCommand(
                 request.CustomerId,
                 request.ListingId,
                 request.SiteId,
@@ -25,7 +28,8 @@ internal sealed class CreateBooking : IEndpoint
                 Money.Create(request.TotalPriceAmount, Currency.FromCode(request.Currency)),
                 request.SecurityDepositAmount is not null
                     ? Money.Create(request.SecurityDepositAmount.Value, Currency.FromCode(request.Currency))
-                    : null));
+                    : null),
+                cancellationToken);
 
             return result.Match(Results.Ok, ApiResults.Problem);
         })

@@ -1,6 +1,6 @@
-﻿using Beerbnb.Common.Domain;
-using MediatR;
+using System.Diagnostics.CodeAnalysis;
 
 namespace Beerbnb.Common.Application.Messaging;
 
-public interface IQuery<TResponse> : IRequest<Result<TResponse>>;
+[SuppressMessage("Major Code Smell", "S2326:Unused type parameters should be removed")]
+public interface IQuery<TResponse>;

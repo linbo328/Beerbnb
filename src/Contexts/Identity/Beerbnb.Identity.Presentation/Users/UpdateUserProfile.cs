@@ -1,10 +1,10 @@
 ﻿using System.Security.Claims;
+using Beerbnb.Common.Application.Messaging;
 using Beerbnb.Common.Domain;
 using Beerbnb.Common.Infrastructure.Authentication;
 using Beerbnb.Common.Presentation.Endpoints;
 using Beerbnb.Common.Presentation.Results;
 using Beerbnb.Identity.Application.Users.UpdateUser;
-using MediatR;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Routing;
@@ -15,20 +15,21 @@ internal sealed class UpdateUserProfile : IEndpoint
 {
     public void MapEndpoint(IEndpointRouteBuilder app)
     {
-        app.MapPut("users/profile", async (Request request,  ClaimsPrincipal claims, ISender sender) =>
+        app.MapPut("users/profile", async (UpdateUserProfileRequest request,  ClaimsPrincipal claims, ICommandHandler<UpdateUserCommand> handler,
+                CancellationToken cancellationToken) =>
         {
-            Result result = await sender.Send(new UpdateUserCommand(
+            Result result = await handler.Handle(new UpdateUserCommand(
                 claims.GetUserId(),
                 request.FirstName,
-                request.LastName));
+                request.LastName), cancellationToken);
 
             return result.Match(Results.NoContent, ApiResults.Problem);
         })
-        .RequireAuthorization(Permissions.ModifyUser)
+        .RequireAuthorization()
         .WithTags(Tags.Users);
     }
 
-    internal sealed class Request
+    internal sealed class UpdateUserProfileRequest
     {
         public string FirstName { get; init; }
 

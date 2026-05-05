@@ -1,8 +1,8 @@
 using Beerbnb.Booking.Application.Bookings.ConfirmBooking;
+using Beerbnb.Common.Application.Messaging;
 using Beerbnb.Common.Domain;
 using Beerbnb.Common.Presentation.Endpoints;
 using Beerbnb.Common.Presentation.Results;
-using MediatR;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Routing;
@@ -13,9 +13,12 @@ internal sealed class ConfirmBooking : IEndpoint
 {
     public void MapEndpoint(IEndpointRouteBuilder app)
     {
-        app.MapPut("bookings/{bookingId:guid}/confirm", async (Guid bookingId, ISender sender) =>
+        app.MapPut("bookings/{bookingId:guid}/confirm", async (
+            Guid bookingId,
+            ICommandHandler<ConfirmBookingCommand> handler,
+            CancellationToken cancellationToken) =>
         {
-            Result result = await sender.Send(new ConfirmBookingCommand(bookingId));
+            Result result = await handler.Handle(new ConfirmBookingCommand(bookingId), cancellationToken);
 
             return result.Match(Results.NoContent, ApiResults.Problem);
         })

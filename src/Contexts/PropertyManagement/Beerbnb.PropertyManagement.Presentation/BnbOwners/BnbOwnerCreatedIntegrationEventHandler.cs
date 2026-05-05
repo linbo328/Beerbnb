@@ -1,18 +1,20 @@
 using Beerbnb.Common.Application.EventBus;
+using Beerbnb.Common.Application.Messaging;
 using Beerbnb.Identity.Integration;
-using MediatR;
+using Beerbnb.PropertyManagement.Application.BnbOwners.CreateBnbOwner;
 
 namespace Beerbnb.PropertyManagement.Presentation.BnbOwners;
 
-internal sealed class BnbOwnerCreatedIntegrationEventHandler(ISender sender)
+internal sealed class BnbOwnerCreatedIntegrationEventHandler(
+    ICommandHandler<CreateBnbOwnerCommand> handler)
     : IntegrationEventHandler<UserRegisteredIntegrationEvent>
 {
     public override async Task Handle(
         UserRegisteredIntegrationEvent integrationEvent,
         CancellationToken cancellationToken = default)
     {
-        await sender.Send(
-            new Application.BnbOwners.CreateBnbOwner.CreateBnbOwnerCommand(
+        await handler.Handle(
+            new CreateBnbOwnerCommand(
                 integrationEvent.UserId,
                 integrationEvent.Email,
                 integrationEvent.FirstName,

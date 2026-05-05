@@ -1,8 +1,8 @@
-﻿using Beerbnb.Common.Domain;
+﻿using Beerbnb.Common.Application.Messaging;
+using Beerbnb.Common.Domain;
 using Beerbnb.Common.Presentation.Endpoints;
 using Beerbnb.Common.Presentation.Results;
 using Beerbnb.Identity.Application.Users.LogInUser;
-using MediatR;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Routing;
@@ -13,11 +13,14 @@ internal sealed class LogInUser : IEndpoint
 {
     public void MapEndpoint(IEndpointRouteBuilder app)
     {
-        app.MapPost("users/login", async (Request request, ISender sender) =>
+        app.MapPost("users/login", async (
+                LogInUserRequest request, 
+                ICommandHandler<LogInUserCommand, LogInUserResponse> handler, 
+                CancellationToken cancellationToken) =>
         {
-            Result<LogInUserResponse> result = await sender.Send(new LogInUserCommand(
+            Result<LogInUserResponse> result = await handler.Handle(new LogInUserCommand(
                 request.Email,
-                request.Password));
+                request.Password), cancellationToken);
 
             return result.Match(Results.Ok, ApiResults.Problem);
         })
@@ -25,7 +28,7 @@ internal sealed class LogInUser : IEndpoint
         .WithTags(Tags.Users);
     }
 
-    internal sealed class Request
+    internal sealed class LogInUserRequest
     {
         public required string Email { get; init; }
 
