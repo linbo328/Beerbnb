@@ -12,34 +12,24 @@ rm -r .containers
 docker volume rm beerbnb_sql_data
 
 
-echo "Deleting Availability Migrations"
-rm -r src/Contexts/Availability/Beerbnb.Availability.Infrastructure/Database/Migrations
+echo "Deleting Booking Migrations"
+rm -r src/Contexts/Booking/Beerbnb.Booking.Infrastructure/Database/Migrations
 
-echo "Creating Availability Migration"
+echo "Creating Booking Migration"
 dotnet ef migrations add Initial_Create \
-  --project src/Contexts/Availability/Beerbnb.Availability.Infrastructure/Beerbnb.Availability.Infrastructure.csproj \
+  --project src/Contexts/Booking/Beerbnb.Booking.Infrastructure/Beerbnb.Booking.Infrastructure.csproj \
   --startup-project src/Api/Beerbnb.Api/Beerbnb.Api.csproj \
-  --context AvailabilityDbContext \
+  --context BookingDbContext \
   -o Database/Migrations
   
-echo "Deleting Brewery Migrations"
-rm -r src/Contexts/Brewery/Beerbnb.Brewery.Infrastructure/Database/Migrations
+echo "Deleting BreweryOperations Migrations"
+rm -r src/Contexts/BreweryOperations/Beerbnb.BreweryOperations.Infrastructure/Database/Migrations
 
-echo "Creating Brewery Migration"
+echo "Creating BreweryOperations Migration"
 dotnet ef migrations add Initial_Create \
-  --project src/Contexts/Brewery/Beerbnb.Brewery.Infrastructure/Beerbnb.Brewery.Infrastructure.csproj \
+  --project src/Contexts/BreweryOperations/Beerbnb.BreweryOperations.Infrastructure/Beerbnb.BreweryOperations.Infrastructure.csproj \
   --startup-project src/Api/Beerbnb.Api/Beerbnb.Api.csproj \
-  --context BreweryDbContext \
-  -o Database/Migrations
-  
-echo "Deleting Catalog Migrations"
-rm -r src/Contexts/Catalog/Beerbnb.Catalog.Infrastructure/Database/Migrations
-
-echo "Creating Catalog Migration"
-dotnet ef migrations add Initial_Create \
-  --project src/Contexts/Catalog/Beerbnb.Catalog.Infrastructure/Beerbnb.Catalog.Infrastructure.csproj \
-  --startup-project src/Api/Beerbnb.Api/Beerbnb.Api.csproj \
-  --context CatalogDbContext \
+  --context BreweryOperationsDbContext \
   -o Database/Migrations
 
 echo "Deleting Identity Migrations"
@@ -62,22 +52,22 @@ dotnet ef migrations add Initial_Create \
   --context NotificationDbContext \
   -o Database/Migrations
   
-echo "Deleting Payment Migrations"  
-rm -r src/Contexts/Payment/Beerbnb.Payment.Infrastructure/Database/Migrations
+echo "Deleting PropertyManagement Migrations"  
+rm -r src/Contexts/PropertyManagement/Beerbnb.PropertyManagement.Infrastructure/Database/Migrations
 
-echo "Creating Payment Migration"  
+echo "Creating PropertyManagement Migration"  
 dotnet ef migrations add Initial_Create \
-  --project src/Contexts/Payment/Beerbnb.Payment.Infrastructure/Beerbnb.Payment.Infrastructure.csproj \
+  --project src/Contexts/PropertyManagement/Beerbnb.PropertyManagement.Infrastructure/Beerbnb.PropertyManagement.Infrastructure.csproj \
   --startup-project src/Api/Beerbnb.Api/Beerbnb.Api.csproj \
-  --context PaymentDbContext \
+  --context PropertyManagementDbContext \
   -o Database/Migrations
   
-echo "Deleting Reservation Migrations"  
-rm -r src/Contexts/Reservation/Beerbnb.Reservation.Infrastructure/Database/Migrations
+echo "Deleting Reviews Migrations"  
+rm -r src/Contexts/Reviews/Beerbnb.Reviews.Infrastructure/Database/Migrations
 
-echo "Creating Reservation Migration"  
+echo "Creating Reviews Migration"  
 dotnet ef migrations add Initial_Create \
-  --project src/Contexts/Reservation/Beerbnb.Reservation.Infrastructure/Beerbnb.Reservation.Infrastructure.csproj \
+  --project src/Contexts/Reviews/Beerbnb.Reviews.Infrastructure/Beerbnb.Reviews.Infrastructure.csproj \
   --startup-project src/Api/Beerbnb.Api/Beerbnb.Api.csproj \
-  --context ReservationDbContext \
+  --context ReviewsDbContext \
   -o Database/Migrations

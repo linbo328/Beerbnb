@@ -25,6 +25,9 @@ internal sealed class BeerConfiguration : IEntityTypeConfiguration<Beer>
             .HasConversion<string>()
             .IsRequired();
 
+        builder.Property(b => b.Abv)
+            .HasPrecision(5, 2);
+
         builder.Property(b => b.Brewery)
             .HasMaxLength(200);
 

@@ -7,7 +7,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace Beerbnb.Reviews.Infrastructure.Database;
 
-internal sealed class ReviewsDbContext(DbContextOptions<ReviewsDbContext> options)
+public sealed class ReviewsDbContext(DbContextOptions<ReviewsDbContext> options)
     : DbContext(options), IUnitOfWork
 {
     internal DbSet<Review> Reviews => Set<Review>();

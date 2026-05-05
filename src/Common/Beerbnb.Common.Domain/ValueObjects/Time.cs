@@ -2,8 +2,12 @@ namespace Beerbnb.Common.Domain.ValueObjects;
 
 public class Time : ValueObject
 {
-    public int Hour { get; }
-    public int Minute { get; }
+    public int Hour { get; init; }
+    public int Minute { get; init; }
+
+    private Time()
+    {
+    }
 
     public Time(int hour, int minute)
     {

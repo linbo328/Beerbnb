@@ -6,7 +6,7 @@ using BookingEntity = Beerbnb.Booking.Domain.Bookings.Booking;
 
 namespace Beerbnb.Booking.Infrastructure.Database;
 
-internal sealed class BookingDbContext(DbContextOptions<BookingDbContext> options) : DbContext(options), IUnitOfWork
+public sealed class BookingDbContext(DbContextOptions<BookingDbContext> options) : DbContext(options), IUnitOfWork
 {
     internal DbSet<BookingEntity> Bookings => Set<BookingEntity>();
 

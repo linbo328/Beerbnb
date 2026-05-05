@@ -24,7 +24,7 @@ internal sealed class BookingConfiguration : IEntityTypeConfiguration<BookingEnt
 
         builder.OwnsOne(b => b.TotalPrice, price =>
         {
-            price.Property(p => p.Amount).HasColumnName("total_price_amount");
+            price.Property(p => p.Amount).HasColumnName("total_price_amount").HasPrecision(18, 2);
             price.Property(p => p.Currency)
                 .HasColumnName("total_price_currency")
                 .HasConversion(
@@ -34,7 +34,7 @@ internal sealed class BookingConfiguration : IEntityTypeConfiguration<BookingEnt
 
         builder.OwnsOne(b => b.SecurityDeposit, deposit =>
         {
-            deposit.Property(d => d.Amount).HasColumnName("security_deposit_amount");
+            deposit.Property(d => d.Amount).HasColumnName("security_deposit_amount").HasPrecision(18, 2);
             deposit.Property(d => d.Currency)
                 .HasColumnName("security_deposit_currency")
                 .HasConversion(

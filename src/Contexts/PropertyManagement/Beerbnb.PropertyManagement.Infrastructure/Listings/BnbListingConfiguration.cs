@@ -1,6 +1,7 @@
 using Beerbnb.Common.Domain.ValueObjects;
 using Beerbnb.PropertyManagement.Domain.Listings;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.ChangeTracking;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 
@@ -26,7 +27,7 @@ internal sealed class BnbListingConfiguration : IEntityTypeConfiguration<BnbList
 
         builder.OwnsOne(l => l.BasePricePerNight, price =>
         {
-            price.Property(p => p.Amount).HasColumnName("base_price_amount");
+            price.Property(p => p.Amount).HasColumnName("base_price_amount").HasPrecision(18, 2);
             price.Property(p => p.Currency)
                 .HasColumnName("base_price_currency")
                 .HasConversion(
@@ -36,7 +37,7 @@ internal sealed class BnbListingConfiguration : IEntityTypeConfiguration<BnbList
 
         builder.OwnsOne(l => l.CleaningFee, fee =>
         {
-            fee.Property(f => f.Amount).HasColumnName("cleaning_fee_amount");
+            fee.Property(f => f.Amount).HasColumnName("cleaning_fee_amount").HasPrecision(18, 2);
             fee.Property(f => f.Currency)
                 .HasColumnName("cleaning_fee_currency")
                 .HasConversion(
@@ -60,7 +61,11 @@ internal sealed class BnbListingConfiguration : IEntityTypeConfiguration<BnbList
             .HasConversion(
                 v => string.Join(",", v),
                 v => v.Split(',', StringSplitOptions.RemoveEmptyEntries).ToList())
-            .HasColumnName("amenities");
+            .HasColumnName("amenities")
+            .Metadata.SetValueComparer(new ValueComparer<IReadOnlyCollection<string>>(
+                (c1, c2) => c1 != null && c2 != null && c1.SequenceEqual(c2),
+                c => c.Aggregate(0, (a, v) => HashCode.Combine(a, v.GetHashCode())),
+                c => c.ToList()));
 
         builder.HasIndex(l => l.SiteId);
     }

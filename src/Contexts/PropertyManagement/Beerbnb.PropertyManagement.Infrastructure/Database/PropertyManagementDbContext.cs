@@ -11,7 +11,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace Beerbnb.PropertyManagement.Infrastructure.Database;
 
-internal sealed class PropertyManagementDbContext(DbContextOptions<PropertyManagementDbContext> options)
+public sealed class PropertyManagementDbContext(DbContextOptions<PropertyManagementDbContext> options)
     : DbContext(options), IUnitOfWork
 {
     internal DbSet<BnbListing> Listings => Set<BnbListing>();

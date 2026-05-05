@@ -19,8 +19,17 @@ internal sealed class BreweryConfiguration : IEntityTypeConfiguration<Brewery>
 
         builder.OwnsOne(b => b.TastingRoomHours, trh =>
         {
-            trh.Property(t => t.OpenTime).HasColumnName("TastingRoomStart");
-            trh.Property(t => t.CloseTime).HasColumnName("TastingRoomEnd");
+            trh.OwnsOne(t => t.OpenTime, time =>
+            {
+                time.Property(t => t.Hour).HasColumnName("tasting_room_open_hour");
+                time.Property(t => t.Minute).HasColumnName("tasting_room_open_minute");
+            });
+
+            trh.OwnsOne(t => t.CloseTime, time =>
+            {
+                time.Property(t => t.Hour).HasColumnName("tasting_room_close_hour");
+                time.Property(t => t.Minute).HasColumnName("tasting_room_close_minute");
+            });
         });
 
         builder.HasMany(b => b.BeerOfferings)

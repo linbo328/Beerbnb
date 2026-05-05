@@ -15,16 +15,13 @@ internal sealed class BeerOfferingConfiguration : IEntityTypeConfiguration<BeerO
         builder.Property(o => o.BreweryId)
             .HasConversion(typeof(Guid));
 
-        builder.Property(o => o.BeerId)
-            .HasConversion(typeof(Guid));
-
         builder.Property(o => o.PourSize)
             .HasConversion<string>()
             .IsRequired();
 
         builder.OwnsOne(o => o.PourPrice, pp =>
         {
-            pp.Property(p => p.Amount).HasColumnName("PourPrice_Amount");
+            pp.Property(p => p.Amount).HasColumnName("PourPrice_Amount").HasPrecision(18, 2);
             pp.Property(p => p.Currency)
                 .HasColumnName("PourPrice_Currency")
                 .HasConversion(
@@ -32,7 +29,7 @@ internal sealed class BeerOfferingConfiguration : IEntityTypeConfiguration<BeerO
                     code => Currency.FromCode(code));
         });
 
-        builder.HasOne<Beer>()
+        builder.HasOne(o => o.Beer)
             .WithMany()
             .HasForeignKey(o => o.BeerId);
     }

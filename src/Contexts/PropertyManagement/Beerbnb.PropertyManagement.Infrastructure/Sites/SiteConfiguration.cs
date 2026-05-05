@@ -1,6 +1,7 @@
 using Beerbnb.Common.Domain.ValueObjects;
 using Beerbnb.PropertyManagement.Domain.Sites;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.ChangeTracking;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
 namespace Beerbnb.PropertyManagement.Infrastructure.Sites;
@@ -46,13 +47,21 @@ internal sealed class SiteConfiguration : IEntityTypeConfiguration<Site>
             .HasConversion(
                 v => string.Join(",", v),
                 v => v.Split(',', StringSplitOptions.RemoveEmptyEntries).ToList())
-            .HasColumnName("images");
+            .HasColumnName("images")
+            .Metadata.SetValueComparer(new ValueComparer<IReadOnlyCollection<string>>(
+                (c1, c2) => c1 != null && c2 != null && c1.SequenceEqual(c2),
+                c => c.Aggregate(0, (a, v) => HashCode.Combine(a, v.GetHashCode())),
+                c => c.ToList()));
 
         builder.Property(s => s.Amenities)
             .HasConversion(
                 v => string.Join(",", v),
                 v => v.Split(',', StringSplitOptions.RemoveEmptyEntries).ToList())
-            .HasColumnName("amenities");
+            .HasColumnName("amenities")
+            .Metadata.SetValueComparer(new ValueComparer<IReadOnlyCollection<string>>(
+                (c1, c2) => c1 != null && c2 != null && c1.SequenceEqual(c2),
+                c => c.Aggregate(0, (a, v) => HashCode.Combine(a, v.GetHashCode())),
+                c => c.ToList()));
 
         builder.HasIndex(s => s.BnbOwnerId);
     }

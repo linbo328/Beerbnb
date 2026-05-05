@@ -14,6 +14,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
+using Microsoft.Extensions.Options;
 
 namespace Beerbnb.BreweryOperations.Infrastructure;
 
@@ -29,6 +30,7 @@ public static class BreweryOperationsModule
                     configuration.GetConnectionString("Database"),
                     sqlOptions => sqlOptions
                         .MigrationsHistoryTable(HistoryRepository.DefaultTableName, Schemas.BreweryOperations))
+                .AddInterceptors(sp.GetRequiredService<InsertOutboxMessagesInterceptor>())
                 .UseSnakeCaseNamingConvention());
 
         services.AddScoped<IUnitOfWork>(sp => sp.GetRequiredService<BreweryOperationsDbContext>());
@@ -36,14 +38,16 @@ public static class BreweryOperationsModule
         services.AddScoped<IBeerRepository, BeerRepository>();
         services.AddScoped<IBreweryRepository, BreweryRepository>();
 
-        AddOutbox(services);
-        AddInbox(services);
+        AddOutbox(services, configuration);
+        AddInbox(services, configuration);
 
         return services;
     }
 
-    private static void AddOutbox(IServiceCollection services)
+    private static void AddOutbox(IServiceCollection services, IConfiguration configuration)
     {
+        services.Configure<OutboxOptions>(configuration.GetSection("BreweryOperations:Outbox"));
+
         services.ConfigureOptions<ConfigureProcessOutboxJob>();
 
         services.TryDecorate(typeof(IDomainEventHandler<>), typeof(IdempotentDomainEventHandler<>));
@@ -51,8 +55,10 @@ public static class BreweryOperationsModule
         services.AddScoped<InsertOutboxMessagesInterceptor>();
     }
 
-    private static void AddInbox(IServiceCollection services)
+    private static void AddInbox(IServiceCollection services, IConfiguration configuration)
     {
+        services.Configure<InboxOptions>(configuration.GetSection("BreweryOperations:Inbox"));
+
         services.ConfigureOptions<ConfigureProcessInboxJob>();
 
         services.TryDecorate(typeof(IIntegrationEventHandler<>), typeof(IdempotentIntegrationEventHandler<>));
