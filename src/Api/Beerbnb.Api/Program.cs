@@ -93,6 +93,11 @@ app.UseAuthorization();
 
 app.MapEndpoints();
 
+if (app.Environment.IsDevelopment())
+{
+    app.MapDevSeedEndpoint();
+}
+
 app.Run();
 
 namespace Beerbnb.Api
