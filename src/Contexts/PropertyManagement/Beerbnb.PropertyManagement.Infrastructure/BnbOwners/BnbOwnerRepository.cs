@@ -6,9 +6,9 @@ namespace Beerbnb.PropertyManagement.Infrastructure.BnbOwners;
 
 internal sealed class BnbOwnerRepository(PropertyManagementDbContext context) : IBnbOwnerRepository
 {
-    public async Task<BnbOwner?> GetByUserIdAsync(Guid userId, CancellationToken cancellationToken = default)
+    public async Task<BnbOwner?> GetAsync(Guid id, CancellationToken cancellationToken = default)
     {
-        return await context.BnbOwners.SingleOrDefaultAsync(o => o.UserId == userId, cancellationToken);
+        return await context.BnbOwners.SingleOrDefaultAsync(o => o.Id == id, cancellationToken);
     }
 
     public void Insert(BnbOwner bnbOwner)

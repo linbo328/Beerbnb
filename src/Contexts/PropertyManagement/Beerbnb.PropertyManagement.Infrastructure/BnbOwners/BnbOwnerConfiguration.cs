@@ -15,7 +15,5 @@ internal sealed class BnbOwnerConfiguration : IEntityTypeConfiguration<BnbOwner>
         builder.Property(o => o.FirstName).HasMaxLength(200).IsRequired();
 
         builder.Property(o => o.LastName).HasMaxLength(200).IsRequired();
-
-        builder.HasIndex(o => o.UserId).IsUnique();
     }
 }

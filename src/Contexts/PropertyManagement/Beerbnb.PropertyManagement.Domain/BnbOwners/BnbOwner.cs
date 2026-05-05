@@ -7,8 +7,7 @@ public sealed class BnbOwner : AggregateRoot<Guid>
     private BnbOwner()
     {
     }
-
-    public Guid UserId { get; private set; }
+    
     public string Email { get; private set; } = string.Empty;
     public string FirstName { get; private set; } = string.Empty;
     public string LastName { get; private set; } = string.Empty;
@@ -17,8 +16,7 @@ public sealed class BnbOwner : AggregateRoot<Guid>
     {
         var bnbOwner = new BnbOwner
         {
-            Id = Guid.NewGuid(),
-            UserId = userId,
+            Id = userId, // BnbOwner in PropertyManagement should have the same Id as the corresponding user from Identity
             Email = email,
             FirstName = firstName,
             LastName = lastName

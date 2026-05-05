@@ -11,7 +11,7 @@ internal sealed class CreateBnbOwnerCommandHandler(
 {
     public async Task<Result> Handle(CreateBnbOwnerCommand command, CancellationToken cancellationToken)
     {
-        BnbOwner? existing = await bnbOwnerRepository.GetByUserIdAsync(command.UserId, cancellationToken);
+        BnbOwner? existing = await bnbOwnerRepository.GetAsync(command.UserId, cancellationToken);
 
         if (existing is not null)
         {
