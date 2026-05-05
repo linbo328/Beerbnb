@@ -23,9 +23,6 @@ builder.Host.UseSerilog((context, loggerConfig) => loggerConfig.ReadFrom.Configu
 builder.Services.AddExceptionHandler<GlobalExceptionHandler>();
 builder.Services.AddProblemDetails();
 
-builder.Services.AddEndpointsApiExplorer();
-builder.Services.AddSwaggerDocumentation();
-
 Assembly[] moduleApplicationAssemblies = [
     Beerbnb.Booking.Application.AssemblyReference.Assembly,
     Beerbnb.BreweryOperations.Application.AssemblyReference.Assembly,
@@ -50,6 +47,9 @@ builder.Services.AddInfrastructure(
     databaseConnectionString,
     redisConnectionString,
     rabbitMqConnectionString);
+
+builder.Services.AddEndpointsApiExplorer();
+builder.Services.AddSwaggerDocumentation();
 
 Uri keyCloakHealthUrl = builder.Configuration.GetKeyCloakHealthUrl();
 
