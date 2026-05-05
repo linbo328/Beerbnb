@@ -39,6 +39,7 @@ builder.Services.AddApplication(moduleApplicationAssemblies);
 
 string databaseConnectionString = builder.Configuration.GetConnectionStringOrThrow("Database");
 string redisConnectionString = builder.Configuration.GetConnectionStringOrThrow("Cache");
+string rabbitMqConnectionString = builder.Configuration.GetConnectionStringOrThrow("Queue");
 
 builder.Services.AddInfrastructure(
     DiagnosticsConfig.ServiceName,
@@ -47,7 +48,8 @@ builder.Services.AddInfrastructure(
         PropertyManagementModule.AddIntegrationEventConsumers
     ],
     databaseConnectionString,
-    redisConnectionString);
+    redisConnectionString,
+    rabbitMqConnectionString);
 
 Uri keyCloakHealthUrl = builder.Configuration.GetKeyCloakHealthUrl();
 

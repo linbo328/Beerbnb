@@ -26,7 +26,8 @@ public static class InfrastructureConfiguration
         string serviceName,
         Action<IRegistrationConfigurator>[] configureIntegrationEventConsumers,
         string databaseConnectionString,
-        string redisConnectionString)
+        string redisConnectionString,
+        string rabbitMqConnectionString)
     {
         services.AddAuthenticationInternal();
 
@@ -76,8 +77,13 @@ public static class InfrastructureConfiguration
 
             configure.SetKebabCaseEndpointNameFormatter();
 
-            configure.UsingInMemory((context, cfg) =>
+            configure.UsingRabbitMq((context, cfg) =>
             {
+                cfg.Host(rabbitMqConnectionString);
+
+                cfg.Durable = true;
+                cfg.AutoDelete = false;
+
                 cfg.ConfigureEndpoints(context);
             });
         });
