@@ -1,12 +1,11 @@
 ﻿using Beerbnb.Common.Application.Abstractions.Identity;
 using Beerbnb.Common.Application.Caching;
-using Beerbnb.Common.Application.Clock;
 using Beerbnb.Common.Application.Data;
+using Beerbnb.Common.Application.DateTimeProvider;
 using Beerbnb.Common.Application.EventBus;
 using Beerbnb.Common.Infrastructure.Authentication;
 using Beerbnb.Common.Infrastructure.Authorization;
 using Beerbnb.Common.Infrastructure.Caching;
-using Beerbnb.Common.Infrastructure.Clock;
 using Beerbnb.Common.Infrastructure.Data;
 using Beerbnb.Common.Infrastructure.Outbox;
 using MassTransit;
@@ -35,7 +34,7 @@ public static class InfrastructureConfiguration
 
         services.TryAddScoped<IUserContext, UserContext>();
 
-        services.TryAddSingleton<IDateTimeProvider, DateTimeProvider>();
+        services.TryAddSingleton<IDateTimeProvider, DateTimeProvider.DateTimeProvider>();
 
         services.TryAddSingleton<IEventBus, EventBus.EventBus>();
 

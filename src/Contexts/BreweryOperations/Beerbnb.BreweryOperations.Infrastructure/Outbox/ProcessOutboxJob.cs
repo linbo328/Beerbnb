@@ -1,7 +1,7 @@
 using System.Data;
 using System.Data.Common;
-using Beerbnb.Common.Application.Clock;
 using Beerbnb.Common.Application.Data;
+using Beerbnb.Common.Application.DateTimeProvider;
 using Beerbnb.Common.Application.Messaging;
 using Beerbnb.Common.Domain;
 using Beerbnb.Common.Infrastructure.Outbox;

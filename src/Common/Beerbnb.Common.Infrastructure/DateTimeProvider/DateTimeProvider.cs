@@ -1,6 +1,6 @@
-﻿using Beerbnb.Common.Application.Clock;
+﻿using Beerbnb.Common.Application.DateTimeProvider;
 
-namespace Beerbnb.Common.Infrastructure.Clock;
+namespace Beerbnb.Common.Infrastructure.DateTimeProvider;
 
 internal sealed class DateTimeProvider : IDateTimeProvider
 {

@@ -1,4 +1,4 @@
-﻿using Beerbnb.Common.Application.Clock;
+﻿using Beerbnb.Common.Application.DateTimeProvider;
 using Beerbnb.Common.Application.Messaging;
 using Beerbnb.Common.Domain;
 using Beerbnb.Identity.Application.Abstractions.Identity;

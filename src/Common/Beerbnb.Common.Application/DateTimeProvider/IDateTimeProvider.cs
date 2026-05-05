@@ -1,4 +1,4 @@
-﻿namespace Beerbnb.Common.Application.Clock;
+﻿namespace Beerbnb.Common.Application.DateTimeProvider;
 
 public interface IDateTimeProvider
 {
