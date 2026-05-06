@@ -12,7 +12,7 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace Beerbnb.Identity.Infrastructure.Database.Migrations
 {
     [DbContext(typeof(IdentityDbContext))]
-    [Migration("20260506041338_Initial_Create")]
+    [Migration("20260506054048_Initial_Create")]
     partial class Initial_Create
     {
         /// <inheritdoc />
@@ -25,6 +25,117 @@ namespace Beerbnb.Identity.Infrastructure.Database.Migrations
                 .HasAnnotation("Relational:MaxIdentifierLength", 128);
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
+
+            modelBuilder.Entity("Beerbnb.Common.Domain.Permission", b =>
+                {
+                    b.Property<string>("Code")
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)")
+                        .HasColumnName("code");
+
+                    b.HasKey("Code")
+                        .HasName("pk_permissions");
+
+                    b.ToTable("permissions", "users");
+
+                    b.HasData(
+                        new
+                        {
+                            Code = "bookings:booking:cancel"
+                        },
+                        new
+                        {
+                            Code = "bookings:booking:complete"
+                        },
+                        new
+                        {
+                            Code = "bookings:booking:confirm"
+                        },
+                        new
+                        {
+                            Code = "bookings:booking:create"
+                        },
+                        new
+                        {
+                            Code = "bookings:booking:update"
+                        },
+                        new
+                        {
+                            Code = "brewery_operations:brewery:add_beer_to_brewery"
+                        },
+                        new
+                        {
+                            Code = "brewery_operations:beer:change_beer_availability"
+                        },
+                        new
+                        {
+                            Code = "brewery_operations:beer:create"
+                        },
+                        new
+                        {
+                            Code = "brewery_operations:brewery:create"
+                        },
+                        new
+                        {
+                            Code = "brewery_operations:brewery:remove_beer_from_brewery"
+                        },
+                        new
+                        {
+                            Code = "brewery_operations:beer:update"
+                        },
+                        new
+                        {
+                            Code = "brewery_operations:brewery:update"
+                        },
+                        new
+                        {
+                            Code = "brewery_operations:brewery:update_pour_price_for_beer"
+                        },
+                        new
+                        {
+                            Code = "identity:user:get"
+                        },
+                        new
+                        {
+                            Code = "identity:user:update"
+                        },
+                        new
+                        {
+                            Code = "property_management:bnb_listing:activate"
+                        },
+                        new
+                        {
+                            Code = "property_management:bnb_listing:change_price"
+                        },
+                        new
+                        {
+                            Code = "property_management:bnb_listing:create"
+                        },
+                        new
+                        {
+                            Code = "property_management:site:create"
+                        },
+                        new
+                        {
+                            Code = "property_management:bnb_listing:deactivate"
+                        },
+                        new
+                        {
+                            Code = "property_management:site:get"
+                        },
+                        new
+                        {
+                            Code = "property_management:bnb_listing:update"
+                        },
+                        new
+                        {
+                            Code = "property_management:bnb_owner:update"
+                        },
+                        new
+                        {
+                            Code = "property_management:site:update"
+                        });
+                });
 
             modelBuilder.Entity("Beerbnb.Common.Infrastructure.Inbox.InboxMessage", b =>
                 {
@@ -132,29 +243,6 @@ namespace Beerbnb.Identity.Infrastructure.Database.Migrations
                     b.ToTable("outbox_message_consumers", "users");
                 });
 
-            modelBuilder.Entity("Beerbnb.Identity.Domain.Users.Permission", b =>
-                {
-                    b.Property<string>("Code")
-                        .HasMaxLength(100)
-                        .HasColumnType("nvarchar(100)")
-                        .HasColumnName("code");
-
-                    b.HasKey("Code")
-                        .HasName("pk_permissions");
-
-                    b.ToTable("permissions", "users");
-
-                    b.HasData(
-                        new
-                        {
-                            Code = "users:read"
-                        },
-                        new
-                        {
-                            Code = "users:update"
-                        });
-                });
-
             modelBuilder.Entity("Beerbnb.Identity.Domain.Users.Role", b =>
                 {
                     b.Property<string>("Name")
@@ -251,23 +339,133 @@ namespace Beerbnb.Identity.Infrastructure.Database.Migrations
                     b.HasData(
                         new
                         {
-                            PermissionCode = "users:read",
-                            RoleName = "BnbOwner"
-                        },
-                        new
-                        {
-                            PermissionCode = "users:update",
-                            RoleName = "BnbOwner"
-                        },
-                        new
-                        {
-                            PermissionCode = "users:read",
+                            PermissionCode = "identity:user:get",
                             RoleName = "Customer"
                         },
                         new
                         {
-                            PermissionCode = "users:update",
+                            PermissionCode = "identity:user:update",
                             RoleName = "Customer"
+                        },
+                        new
+                        {
+                            PermissionCode = "bookings:booking:cancel",
+                            RoleName = "BnbOwner"
+                        },
+                        new
+                        {
+                            PermissionCode = "bookings:booking:complete",
+                            RoleName = "BnbOwner"
+                        },
+                        new
+                        {
+                            PermissionCode = "bookings:booking:confirm",
+                            RoleName = "BnbOwner"
+                        },
+                        new
+                        {
+                            PermissionCode = "bookings:booking:create",
+                            RoleName = "BnbOwner"
+                        },
+                        new
+                        {
+                            PermissionCode = "bookings:booking:update",
+                            RoleName = "BnbOwner"
+                        },
+                        new
+                        {
+                            PermissionCode = "brewery_operations:brewery:add_beer_to_brewery",
+                            RoleName = "BnbOwner"
+                        },
+                        new
+                        {
+                            PermissionCode = "brewery_operations:beer:change_beer_availability",
+                            RoleName = "BnbOwner"
+                        },
+                        new
+                        {
+                            PermissionCode = "brewery_operations:beer:create",
+                            RoleName = "BnbOwner"
+                        },
+                        new
+                        {
+                            PermissionCode = "brewery_operations:brewery:create",
+                            RoleName = "BnbOwner"
+                        },
+                        new
+                        {
+                            PermissionCode = "brewery_operations:brewery:remove_beer_from_brewery",
+                            RoleName = "BnbOwner"
+                        },
+                        new
+                        {
+                            PermissionCode = "brewery_operations:beer:update",
+                            RoleName = "BnbOwner"
+                        },
+                        new
+                        {
+                            PermissionCode = "brewery_operations:brewery:update",
+                            RoleName = "BnbOwner"
+                        },
+                        new
+                        {
+                            PermissionCode = "brewery_operations:brewery:update_pour_price_for_beer",
+                            RoleName = "BnbOwner"
+                        },
+                        new
+                        {
+                            PermissionCode = "identity:user:get",
+                            RoleName = "BnbOwner"
+                        },
+                        new
+                        {
+                            PermissionCode = "identity:user:update",
+                            RoleName = "BnbOwner"
+                        },
+                        new
+                        {
+                            PermissionCode = "property_management:bnb_listing:activate",
+                            RoleName = "BnbOwner"
+                        },
+                        new
+                        {
+                            PermissionCode = "property_management:bnb_listing:change_price",
+                            RoleName = "BnbOwner"
+                        },
+                        new
+                        {
+                            PermissionCode = "property_management:bnb_listing:create",
+                            RoleName = "BnbOwner"
+                        },
+                        new
+                        {
+                            PermissionCode = "property_management:site:create",
+                            RoleName = "BnbOwner"
+                        },
+                        new
+                        {
+                            PermissionCode = "property_management:bnb_listing:deactivate",
+                            RoleName = "BnbOwner"
+                        },
+                        new
+                        {
+                            PermissionCode = "property_management:site:get",
+                            RoleName = "BnbOwner"
+                        },
+                        new
+                        {
+                            PermissionCode = "property_management:bnb_listing:update",
+                            RoleName = "BnbOwner"
+                        },
+                        new
+                        {
+                            PermissionCode = "property_management:bnb_owner:update",
+                            RoleName = "BnbOwner"
+                        },
+                        new
+                        {
+                            PermissionCode = "property_management:site:update",
+                            RoleName = "BnbOwner"
                         });
                 });
 
@@ -292,7 +490,7 @@ namespace Beerbnb.Identity.Infrastructure.Database.Migrations
 
             modelBuilder.Entity("PermissionRole", b =>
                 {
-                    b.HasOne("Beerbnb.Identity.Domain.Users.Permission", null)
+                    b.HasOne("Beerbnb.Common.Domain.Permission", null)
                         .WithMany()
                         .HasForeignKey("PermissionCode")
                         .OnDelete(DeleteBehavior.Cascade)

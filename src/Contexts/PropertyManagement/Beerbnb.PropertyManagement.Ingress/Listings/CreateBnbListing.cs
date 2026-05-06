@@ -38,7 +38,7 @@ internal sealed class CreateBnbListing : IEndpoint
 
             return result.Match(Results.Ok, ApiResults.Problem);
         })
-        .RequireAuthorization(Permissions.CreateListing)
+        .RequireAuthorization(Permission.PropertyManagementCreateBnbListing.Code)
         .WithTags(Tags.Listings);
     }
 

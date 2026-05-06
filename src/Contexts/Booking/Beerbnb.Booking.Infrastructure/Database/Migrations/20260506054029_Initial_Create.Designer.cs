@@ -12,7 +12,7 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace Beerbnb.Booking.Infrastructure.Database.Migrations
 {
     [DbContext(typeof(BookingDbContext))]
-    [Migration("20260506041318_Initial_Create")]
+    [Migration("20260506054029_Initial_Create")]
     partial class Initial_Create
     {
         /// <inheritdoc />

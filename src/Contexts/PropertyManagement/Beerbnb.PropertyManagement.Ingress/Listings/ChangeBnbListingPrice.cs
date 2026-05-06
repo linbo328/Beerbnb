@@ -28,7 +28,7 @@ internal sealed class ChangeBnbListingPrice : IEndpoint
 
             return result.Match(Results.NoContent, ApiResults.Problem);
         })
-        .RequireAuthorization(Permissions.ChangeListingPrice)
+        .RequireAuthorization(Permission.PropertyManagementChangeBnbListingPrice.Code)
         .WithTags(Tags.Listings);
     }
 

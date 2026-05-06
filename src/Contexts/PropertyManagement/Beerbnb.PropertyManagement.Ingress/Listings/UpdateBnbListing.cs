@@ -33,7 +33,7 @@ internal sealed class UpdateBnbListing : IEndpoint
 
             return result.Match(Results.NoContent, ApiResults.Problem);
         })
-        .RequireAuthorization(Permissions.UpdateListing)
+        .RequireAuthorization(Permission.PropertyManagementUpdateBnbListing.Code)
         .WithTags(Tags.Listings);
     }
 

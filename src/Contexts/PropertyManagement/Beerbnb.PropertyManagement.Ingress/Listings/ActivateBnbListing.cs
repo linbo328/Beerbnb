@@ -22,7 +22,7 @@ internal sealed class ActivateBnbListing : IEndpoint
 
             return result.Match(Results.NoContent, ApiResults.Problem);
         })
-        .RequireAuthorization(Permissions.ActivateListing)
+        .RequireAuthorization(Permission.PropertyManagementActivateBnbListing.Code)
         .WithTags(Tags.Listings);
     }
 }

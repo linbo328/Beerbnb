@@ -177,8 +177,30 @@ namespace Beerbnb.Identity.Infrastructure.Database.Migrations
                 column: "code",
                 values: new object[]
                 {
-                    "users:read",
-                    "users:update"
+                    "bookings:booking:cancel",
+                    "bookings:booking:complete",
+                    "bookings:booking:confirm",
+                    "bookings:booking:create",
+                    "bookings:booking:update",
+                    "brewery_operations:beer:change_beer_availability",
+                    "brewery_operations:beer:create",
+                    "brewery_operations:beer:update",
+                    "brewery_operations:brewery:add_beer_to_brewery",
+                    "brewery_operations:brewery:create",
+                    "brewery_operations:brewery:remove_beer_from_brewery",
+                    "brewery_operations:brewery:update",
+                    "brewery_operations:brewery:update_pour_price_for_beer",
+                    "identity:user:get",
+                    "identity:user:update",
+                    "property_management:bnb_listing:activate",
+                    "property_management:bnb_listing:change_price",
+                    "property_management:bnb_listing:create",
+                    "property_management:bnb_listing:deactivate",
+                    "property_management:bnb_listing:update",
+                    "property_management:bnb_owner:update",
+                    "property_management:site:create",
+                    "property_management:site:get",
+                    "property_management:site:update"
                 });
 
             migrationBuilder.InsertData(
@@ -198,10 +220,32 @@ namespace Beerbnb.Identity.Infrastructure.Database.Migrations
                 columns: new[] { "permission_code", "role_name" },
                 values: new object[,]
                 {
-                    { "users:read", "BnbOwner" },
-                    { "users:read", "Customer" },
-                    { "users:update", "BnbOwner" },
-                    { "users:update", "Customer" }
+                    { "bookings:booking:cancel", "BnbOwner" },
+                    { "bookings:booking:complete", "BnbOwner" },
+                    { "bookings:booking:confirm", "BnbOwner" },
+                    { "bookings:booking:create", "BnbOwner" },
+                    { "bookings:booking:update", "BnbOwner" },
+                    { "brewery_operations:beer:change_beer_availability", "BnbOwner" },
+                    { "brewery_operations:beer:create", "BnbOwner" },
+                    { "brewery_operations:beer:update", "BnbOwner" },
+                    { "brewery_operations:brewery:add_beer_to_brewery", "BnbOwner" },
+                    { "brewery_operations:brewery:create", "BnbOwner" },
+                    { "brewery_operations:brewery:remove_beer_from_brewery", "BnbOwner" },
+                    { "brewery_operations:brewery:update", "BnbOwner" },
+                    { "brewery_operations:brewery:update_pour_price_for_beer", "BnbOwner" },
+                    { "identity:user:get", "BnbOwner" },
+                    { "identity:user:get", "Customer" },
+                    { "identity:user:update", "BnbOwner" },
+                    { "identity:user:update", "Customer" },
+                    { "property_management:bnb_listing:activate", "BnbOwner" },
+                    { "property_management:bnb_listing:change_price", "BnbOwner" },
+                    { "property_management:bnb_listing:create", "BnbOwner" },
+                    { "property_management:bnb_listing:deactivate", "BnbOwner" },
+                    { "property_management:bnb_listing:update", "BnbOwner" },
+                    { "property_management:bnb_owner:update", "BnbOwner" },
+                    { "property_management:site:create", "BnbOwner" },
+                    { "property_management:site:get", "BnbOwner" },
+                    { "property_management:site:update", "BnbOwner" }
                 });
 
             migrationBuilder.CreateIndex(

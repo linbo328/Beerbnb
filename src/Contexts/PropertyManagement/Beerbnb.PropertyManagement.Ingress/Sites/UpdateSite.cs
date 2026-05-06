@@ -35,7 +35,7 @@ internal sealed class UpdateSite : IEndpoint
 
             return result.Match(Results.NoContent, ApiResults.Problem);
         })
-        .RequireAuthorization(Permissions.UpdateSite)
+        .RequireAuthorization(Permission.PropertyManagementUpdateSite.Code)
         .WithTags(Tags.Sites);
     }
 

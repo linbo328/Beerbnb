@@ -22,7 +22,7 @@ internal sealed class DeactivateBnbListing : IEndpoint
 
             return result.Match(Results.NoContent, ApiResults.Problem);
         })
-        .RequireAuthorization(Permissions.DeactivateListing)
+        .RequireAuthorization(Permission.PropertyManagementDeactivateBnbListing.Code)
         .WithTags(Tags.Listings);
     }
 }
