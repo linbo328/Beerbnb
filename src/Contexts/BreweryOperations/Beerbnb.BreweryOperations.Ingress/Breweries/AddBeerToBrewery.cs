@@ -32,7 +32,7 @@ internal sealed class AddBeerToBrewery : IEndpoint
 
             return result.Match(Results.NoContent, ApiResults.Problem);
         })
-        .RequireAuthorization(Permissions.AddBeerToBrewery)
+        .RequireAuthorization(Permission.BreweryOperationsAddBeerToBrewery.Code)
         .WithTags(Tags.Breweries);
     }
 

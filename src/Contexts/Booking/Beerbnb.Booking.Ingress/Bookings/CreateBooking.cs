@@ -1,5 +1,6 @@
 using Beerbnb.Booking.Application.Bookings.CreateBooking;
 using Beerbnb.Common.Application.Messaging;
+using Beerbnb.Common.Domain;
 using Beerbnb.Common.Domain.ValueObjects;
 using Beerbnb.Common.Ingress.Endpoints;
 using Beerbnb.Common.Ingress.Results;
@@ -32,7 +33,7 @@ internal sealed class CreateBooking : IEndpoint
 
             return result.Match(Results.Ok, ApiResults.Problem);
         })
-        .RequireAuthorization(Permissions.CreateBooking)
+        .RequireAuthorization(Permission.BookingsCreateBooking.Code)
         .WithTags(Tags.Bookings);
     }
 

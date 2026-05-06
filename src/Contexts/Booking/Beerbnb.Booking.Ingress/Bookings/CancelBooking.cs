@@ -22,7 +22,7 @@ internal sealed class CancelBooking : IEndpoint
 
             return result.Match(Results.NoContent, ApiResults.Problem);
         })
-        .RequireAuthorization(Permissions.CancelBooking)
+        .RequireAuthorization(Permission.BookingsCancelBooking.Code)
         .WithTags(Tags.Bookings);
     }
 }

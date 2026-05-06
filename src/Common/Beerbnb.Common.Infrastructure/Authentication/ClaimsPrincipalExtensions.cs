@@ -17,6 +17,7 @@ public static class ClaimsPrincipalExtensions
     public static string GetIdentityId(this ClaimsPrincipal? principal)
     {
         return principal?.FindFirst(ClaimTypes.NameIdentifier)?.Value ??
+               principal?.FindFirst(CustomClaims.Sub)?.Value ??
                throw new BeerbnbException("User identity is unavailable");
     }
 

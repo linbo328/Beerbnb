@@ -33,7 +33,7 @@ internal sealed class UpdateBrewery : IEndpoint
 
             return result.Match(Results.NoContent, ApiResults.Problem);
         })
-        .RequireAuthorization(Permissions.UpdateBrewery)
+        .RequireAuthorization(Permission.BreweryOperationsUpdateBrewery.Code)
         .WithTags(Tags.Breweries);
     }
 

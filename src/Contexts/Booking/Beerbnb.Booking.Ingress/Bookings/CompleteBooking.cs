@@ -22,7 +22,7 @@ internal sealed class CompleteBooking : IEndpoint
 
             return result.Match(Results.NoContent, ApiResults.Problem);
         })
-        .RequireAuthorization(Permissions.CompleteBooking)
+        .RequireAuthorization(Permission.BookingsCompleteBooking.Code)
         .WithTags(Tags.Bookings);
     }
 }

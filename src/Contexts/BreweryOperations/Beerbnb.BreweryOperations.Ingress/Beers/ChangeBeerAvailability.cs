@@ -27,7 +27,7 @@ internal sealed class ChangeBeerAvailability : IEndpoint
 
             return result.Match(Results.NoContent, ApiResults.Problem);
         })
-        .RequireAuthorization(Permissions.ChangeBeerAvailability)
+        .RequireAuthorization(Permission.BreweryOperationsChangeBeerAvailability.Code)
         .WithTags(Tags.Beers);
     }
 

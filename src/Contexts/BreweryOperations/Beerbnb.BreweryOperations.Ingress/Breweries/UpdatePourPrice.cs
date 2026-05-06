@@ -31,7 +31,7 @@ internal sealed class UpdatePourPrice : IEndpoint
 
             return result.Match(Results.NoContent, ApiResults.Problem);
         })
-        .RequireAuthorization(Permissions.UpdatePourPrice)
+        .RequireAuthorization(Permission.BreweryOperationsUpdatePourPriceForBeer.Code)
         .WithTags(Tags.Breweries);
     }
 

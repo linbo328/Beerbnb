@@ -31,7 +31,7 @@ internal sealed class CreateBeer : IEndpoint
 
             return result.Match(Results.Ok, ApiResults.Problem);
         })
-        .RequireAuthorization(Permissions.AddBeer)
+        .RequireAuthorization(Permission.BreweryOperationsCreateBeer.Code)
         .WithTags(Tags.Beers);
     }
 

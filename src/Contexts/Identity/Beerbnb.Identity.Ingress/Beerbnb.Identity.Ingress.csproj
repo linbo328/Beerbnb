@@ -11,4 +11,8 @@
       <ProjectReference Include="..\Beerbnb.Identity.Application\Beerbnb.Identity.Application.csproj" />
     </ItemGroup>
 
+    <ItemGroup>
+      <Compile Remove="Permissions.cs" />
+    </ItemGroup>
+
 </Project>

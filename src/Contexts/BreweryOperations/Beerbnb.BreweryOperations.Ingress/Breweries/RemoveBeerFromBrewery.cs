@@ -26,7 +26,7 @@ internal sealed class RemoveBeerFromBrewery : IEndpoint
 
             return result.Match(Results.NoContent, ApiResults.Problem);
         })
-        .RequireAuthorization(Permissions.RemoveBeerFromBrewery)
+        .RequireAuthorization(Permission.BreweryOperationsRemoveBeerFromBrewery.Code)
         .WithTags(Tags.Breweries);
     }
 }

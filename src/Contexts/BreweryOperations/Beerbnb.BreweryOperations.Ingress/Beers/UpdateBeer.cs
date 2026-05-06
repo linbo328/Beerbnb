@@ -31,7 +31,7 @@ internal sealed class UpdateBeer : IEndpoint
 
             return result.Match(Results.NoContent, ApiResults.Problem);
         })
-        .RequireAuthorization(Permissions.UpdateBeer)
+        .RequireAuthorization(Permission.BreweryOperationsUpdateBeer.Code)
         .WithTags(Tags.Beers);
     }
 

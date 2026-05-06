@@ -12,7 +12,13 @@ internal sealed class CustomClaimsTransformation(IServiceScopeFactory serviceSco
 {
     public async Task<ClaimsPrincipal> TransformAsync(ClaimsPrincipal principal)
     {
-        if (principal.HasClaim(c => c.Type == CustomClaims.Sub))
+        ClaimsIdentity? authenticatedIdentity = principal.Identities.FirstOrDefault(i => i.IsAuthenticated);
+        if (authenticatedIdentity is null)
+        {
+            return principal;
+        }
+
+        if (principal.HasClaim(c => c.Type == CustomClaims.Permission))
         {
             return principal;
         }
@@ -21,18 +27,29 @@ internal sealed class CustomClaimsTransformation(IServiceScopeFactory serviceSco
 
         IPermissionService permissionService = scope.ServiceProvider.GetRequiredService<IPermissionService>();
 
-        string identityId = principal.GetIdentityId();
+        string identityId;
+        try
+        {
+            identityId = principal.GetIdentityId();
+        }
+        catch (BeerbnbException)
+        {
+            return principal;
+        }
 
         Result<PermissionsResponse> result = await permissionService.GetUserPermissionsAsync(identityId);
 
         if (result.IsFailure)
         {
-            throw new BeerbnbException(nameof(IPermissionService.GetUserPermissionsAsync), result.Error);
+            return principal;
         }
 
         var claimsIdentity = new ClaimsIdentity();
 
-        claimsIdentity.AddClaim(new Claim(CustomClaims.Sub, result.Value.UserId.ToString()));
+        if (!principal.HasClaim(c => c.Type == CustomClaims.Sub))
+        {
+            claimsIdentity.AddClaim(new Claim(CustomClaims.Sub, result.Value.UserId.ToString()));
+        }
 
         foreach (string permission in result.Value.Permissions)
         {
