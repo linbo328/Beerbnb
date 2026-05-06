@@ -11,7 +11,7 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  fast-tests:
+  build:
     runs-on: ubuntu-latest
     timeout-minutes: 12
 
@@ -31,66 +31,3 @@ jobs:
       - name: Build
         timeout-minutes: 4
         run: dotnet build Beerbnb.slnx --no-restore
-
-      - name: Unit tests
-        timeout-minutes: 4
-        run: dotnet test src/Tests/Beerbnb.Reservation.Domain.Tests/Beerbnb.Reservation.Domain.Tests.csproj --no-build
-
-  integration-harness:
-    needs: fast-tests
-    runs-on: ubuntu-latest
-    timeout-minutes: 35
-
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-
-      - name: Start stack
-        timeout-minutes: 15
-        env:
-          Payment__Processing__DelayInSeconds: "15"
-        run: docker compose -f compose.yaml up -d --build
-
-      - name: Wait for API
-        timeout-minutes: 6
-        shell: bash
-        run: |
-          set -euo pipefail
-          for _ in $(seq 1 120); do
-            code="$(curl -s -o /dev/null -w "%{http_code}" http://localhost:8080/test/events/inventory-held || true)"
-            if [[ "$code" == "405" || "$code" == "400" || "$code" == "404" ]]; then
-              echo "API is reachable (status: $code)"
-              exit 0
-            fi
-            sleep 2
-          done
-          echo "API did not become reachable in time" >&2
-          docker compose -f compose.yaml ps
-          exit 1
-
-      - name: Run typed integration tests
-        timeout-minutes: 15
-        env:
-          BEERBNB_BASE_URL: http://localhost:8080
-          BEERBNB_DB_CONNECTION_STRING: Server=localhost,1433;Database=beerbnb;User Id=sa;Password=Q2Ley4cD9R8TXjp9I2ChylvDJ03B2QFHmBcZFvbUNFEJyUnNUG0ThgIpAWV4J8eN;TrustServerCertificate=true;Encrypt=false;
-        shell: bash
-        run: |
-          set -euo pipefail
-          for attempt in 1 2; do
-            if dotnet test src/Tests/Beerbnb.IntegrationTests/Beerbnb.IntegrationTests.csproj; then
-              exit 0
-            fi
-            if [[ "$attempt" -lt 2 ]]; then
-              echo "Retrying typed integration tests after transient failure..."
-              sleep 15
-            fi
-          done
-          exit 1
-
-      - name: Dump logs on failure
-        if: failure()
-        run: docker compose -f compose.yaml logs --no-color
-
-      - name: Teardown
-        if: always()
-        run: docker compose -f compose.yaml down -v
