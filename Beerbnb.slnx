@@ -10,7 +10,7 @@
     <Project Path="src/Common/Beerbnb.Common.Application/Beerbnb.Common.Application.csproj" />
     <Project Path="src/Common/Beerbnb.Common.Domain/Beerbnb.Common.Domain.csproj" />
     <Project Path="src/Common/Beerbnb.Common.Infrastructure/Beerbnb.Common.Infrastructure.csproj" />
-    <Project Path="src/Common/Beerbnb.Common.Presentation/Beerbnb.Common.Presentation.csproj" />
+    <Project Path="src/Common/Beerbnb.Common.Ingress/Beerbnb.Common.Ingress.csproj" />
   </Folder>
   <Folder Name="/src/Contexts/" />
   <Folder Name="/src/Contexts/Notification/">
@@ -18,41 +18,41 @@
     <Project Path="src/Contexts/Notification/Beerbnb.Notification.Domain/Beerbnb.Notification.Domain.csproj" />
     <Project Path="src/Contexts/Notification/Beerbnb.Notification.Infrastructure/Beerbnb.Notification.Infrastructure.csproj" />
     <Project Path="src/Contexts/Notification/Beerbnb.Notification.Integration/Beerbnb.Notification.Integration.csproj" />
-    <Project Path="src/Contexts/Notification/Beerbnb.Notification.Presentation/Beerbnb.Notification.Presentation.csproj" />
+    <Project Path="src/Contexts/Notification/Beerbnb.Notification.Ingress/Beerbnb.Notification.Ingress.csproj" />
   </Folder>
   <Folder Name="/src/Contexts/Identity/">
     <Project Path="src/Contexts/Identity/Beerbnb.Identity.Application/Beerbnb.Identity.Application.csproj" />
     <Project Path="src/Contexts/Identity/Beerbnb.Identity.Domain/Beerbnb.Identity.Domain.csproj" />
     <Project Path="src/Contexts/Identity/Beerbnb.Identity.Infrastructure/Beerbnb.Identity.Infrastructure.csproj" />
     <Project Path="src/Contexts/Identity/Beerbnb.Identity.Integration/Beerbnb.Identity.Integration.csproj" />
-    <Project Path="src/Contexts/Identity/Beerbnb.Identity.Presentation/Beerbnb.Identity.Presentation.csproj" />
+    <Project Path="src/Contexts/Identity/Beerbnb.Identity.Ingress/Beerbnb.Identity.Ingress.csproj" />
   </Folder>
   <Folder Name="/src/Contexts/PropertyManagement/">
     <Project Path="src/Contexts/PropertyManagement/Beerbnb.PropertyManagement.Application/Beerbnb.PropertyManagement.Application.csproj" />
     <Project Path="src/Contexts/PropertyManagement/Beerbnb.PropertyManagement.Domain/Beerbnb.PropertyManagement.Domain.csproj" />
     <Project Path="src/Contexts/PropertyManagement/Beerbnb.PropertyManagement.Integration/Beerbnb.PropertyManagement.Integration.csproj" />
     <Project Path="src/Contexts/PropertyManagement/Beerbnb.PropertyManagement.Infrastructure/Beerbnb.PropertyManagement.Infrastructure.csproj" />
-    <Project Path="src/Contexts/PropertyManagement/Beerbnb.PropertyManagement.Presentation/Beerbnb.PropertyManagement.Presentation.csproj" />
+    <Project Path="src/Contexts/PropertyManagement/Beerbnb.PropertyManagement.Ingress/Beerbnb.PropertyManagement.Ingress.csproj" />
   </Folder>
   <Folder Name="/src/Contexts/BreweryOperations/">
     <Project Path="src/Contexts/BreweryOperations/Beerbnb.BreweryOperations.Application/Beerbnb.BreweryOperations.Application.csproj" />
     <Project Path="src/Contexts/BreweryOperations/Beerbnb.BreweryOperations.Domain/Beerbnb.BreweryOperations.Domain.csproj" />
     <Project Path="src/Contexts/BreweryOperations/Beerbnb.BreweryOperations.Infrastructure/Beerbnb.BreweryOperations.Infrastructure.csproj" />
     <Project Path="src/Contexts/BreweryOperations/Beerbnb.BreweryOperations.Integration/Beerbnb.BreweryOperations.Integration.csproj" />
-    <Project Path="src/Contexts/BreweryOperations/Beerbnb.BreweryOperations.Presentation/Beerbnb.BreweryOperations.Presentation.csproj" />
+    <Project Path="src/Contexts/BreweryOperations/Beerbnb.BreweryOperations.Ingress/Beerbnb.BreweryOperations.Ingress.csproj" />
   </Folder>
   <Folder Name="/src/Contexts/Booking/">
     <Project Path="src/Contexts/Booking/Beerbnb.Booking.Application/Beerbnb.Booking.Application.csproj" />
     <Project Path="src/Contexts/Booking/Beerbnb.Booking.Domain/Beerbnb.Booking.Domain.csproj" />
     <Project Path="src/Contexts/Booking/Beerbnb.Booking.Infrastructure/Beerbnb.Booking.Infrastructure.csproj" />
     <Project Path="src/Contexts/Booking/Beerbnb.Booking.Integration/Beerbnb.Booking.Integration.csproj" />
-    <Project Path="src/Contexts/Booking/Beerbnb.Booking.Presentation/Beerbnb.Booking.Presentation.csproj" />
+    <Project Path="src/Contexts/Booking/Beerbnb.Booking.Ingress/Beerbnb.Booking.Ingress.csproj" />
   </Folder>
   <Folder Name="/src/Contexts/Reviews/">
     <Project Path="src/Contexts/Reviews/Beerbnb.Reviews.Application/Beerbnb.Reviews.Application.csproj" />
     <Project Path="src/Contexts/Reviews/Beerbnb.Reviews.Domain/Beerbnb.Reviews.Domain.csproj" />
     <Project Path="src/Contexts/Reviews/Beerbnb.Reviews.Infrastructure/Beerbnb.Reviews.Infrastructure.csproj" />
     <Project Path="src/Contexts/Reviews/Beerbnb.Reviews.Integration/Beerbnb.Reviews.Integration.csproj" />
-    <Project Path="src/Contexts/Reviews/Beerbnb.Reviews.Presentation/Beerbnb.Reviews.Presentation.csproj" />
+    <Project Path="src/Contexts/Reviews/Beerbnb.Reviews.Ingress/Beerbnb.Reviews.Ingress.csproj" />
   </Folder>
 </Solution>

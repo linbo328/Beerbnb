@@ -9,7 +9,7 @@
     <ItemGroup>
       <ProjectReference Include="..\..\..\Common\Beerbnb.Common.Infrastructure\Beerbnb.Common.Infrastructure.csproj" />
       <ProjectReference Include="..\Beerbnb.Reviews.Application\Beerbnb.Reviews.Application.csproj" />
-      <ProjectReference Include="..\Beerbnb.Reviews.Presentation\Beerbnb.Reviews.Presentation.csproj" />
+      <ProjectReference Include="..\Beerbnb.Reviews.Ingress\Beerbnb.Reviews.Ingress.csproj" />
     </ItemGroup>
 
 </Project>

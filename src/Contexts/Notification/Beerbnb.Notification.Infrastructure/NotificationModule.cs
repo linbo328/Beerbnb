@@ -1,6 +1,6 @@
 using System.Net.Mail;
 using Beerbnb.Common.Application.EventBus;
-using Beerbnb.Common.Presentation.Endpoints;
+using Beerbnb.Common.Ingress.Endpoints;
 using Beerbnb.Notification.Application.Abstractions.Email;
 using Beerbnb.Notification.Application.Abstractions.Notifications;
 using Beerbnb.Notification.Infrastructure.Database;
@@ -22,7 +22,7 @@ public static class NotificationModule
     {
         services.AddIntegrationEventHandlers();
         services.AddInfrastructure(configuration);
-        services.AddEndpoints(Presentation.AssemblyReference.Assembly);
+        services.AddEndpoints(Ingress.AssemblyReference.Assembly);
 
         return services;
     }
@@ -65,7 +65,7 @@ public static class NotificationModule
 
     private static void AddIntegrationEventHandlers(this IServiceCollection services)
     {
-        Type[] integrationEventHandlers = Presentation.AssemblyReference.Assembly
+        Type[] integrationEventHandlers = Ingress.AssemblyReference.Assembly
             .GetTypes()
             .Where(t => t.IsAssignableTo(typeof(IIntegrationEventHandler)))
             .ToArray();

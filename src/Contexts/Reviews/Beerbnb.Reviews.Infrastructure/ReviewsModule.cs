@@ -1,7 +1,7 @@
 using Beerbnb.Common.Application.Messaging;
 using Beerbnb.Common.Application.EventBus;
 using Beerbnb.Common.Infrastructure.Outbox;
-using Beerbnb.Common.Presentation.Endpoints;
+using Beerbnb.Common.Ingress.Endpoints;
 using Beerbnb.Reviews.Application.Abstractions.Data;
 using Beerbnb.Reviews.Domain.Reviews;
 using Beerbnb.Reviews.Infrastructure.Database;
@@ -28,7 +28,7 @@ public static class ReviewsModule
 
         services.AddInfrastructure(configuration);
 
-        services.AddEndpoints(Presentation.AssemblyReference.Assembly);
+        services.AddEndpoints(Ingress.AssemblyReference.Assembly);
 
         return services;
     }
@@ -82,7 +82,7 @@ public static class ReviewsModule
 
     private static void AddIntegrationEventHandlers(this IServiceCollection services)
     {
-        Type[] integrationEventHandlers = Presentation.AssemblyReference.Assembly
+        Type[] integrationEventHandlers = Ingress.AssemblyReference.Assembly
             .GetTypes()
             .Where(t => t.IsAssignableTo(typeof(IIntegrationEventHandler)))
             .ToArray();

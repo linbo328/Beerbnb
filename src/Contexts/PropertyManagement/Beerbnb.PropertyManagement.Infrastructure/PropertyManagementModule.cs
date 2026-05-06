@@ -1,7 +1,7 @@
 using Beerbnb.Common.Application.Messaging;
 using Beerbnb.Common.Application.EventBus;
 using Beerbnb.Common.Infrastructure.Outbox;
-using Beerbnb.Common.Presentation.Endpoints;
+using Beerbnb.Common.Ingress.Endpoints;
 using Beerbnb.PropertyManagement.Application.Abstractions.Data;
 using Beerbnb.PropertyManagement.Domain.BnbOwners;
 using Beerbnb.PropertyManagement.Domain.Listings;
@@ -33,7 +33,7 @@ public static class PropertyManagementModule
 
         services.AddInfrastructure(configuration);
 
-        services.AddEndpoints(Presentation.AssemblyReference.Assembly);
+        services.AddEndpoints(Ingress.AssemblyReference.Assembly);
 
         return services;
     }
@@ -91,7 +91,7 @@ public static class PropertyManagementModule
 
     private static void AddIntegrationEventHandlers(this IServiceCollection services)
     {
-        Type[] integrationEventHandlers = Presentation.AssemblyReference.Assembly
+        Type[] integrationEventHandlers = Ingress.AssemblyReference.Assembly
             .GetTypes()
             .Where(t => t.IsAssignableTo(typeof(IIntegrationEventHandler)))
             .ToArray();

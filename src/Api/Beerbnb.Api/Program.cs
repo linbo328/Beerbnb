@@ -8,7 +8,7 @@ using Beerbnb.Notification.Infrastructure;
 using Beerbnb.Common.Application;
 using Beerbnb.Common.Infrastructure;
 using Beerbnb.Common.Infrastructure.Configuration;
-using Beerbnb.Common.Presentation.Endpoints;
+using Beerbnb.Common.Ingress.Endpoints;
 using Beerbnb.Identity.Infrastructure;
 using Beerbnb.PropertyManagement.Infrastructure;
 using Beerbnb.Reviews.Infrastructure;

@@ -14,7 +14,7 @@
     <ItemGroup>
       <ProjectReference Include="..\..\..\Common\Beerbnb.Common.Infrastructure\Beerbnb.Common.Infrastructure.csproj" />
       <ProjectReference Include="..\Beerbnb.Notification.Application\Beerbnb.Notification.Application.csproj" />
-      <ProjectReference Include="..\Beerbnb.Notification.Presentation\Beerbnb.Notification.Presentation.csproj" />
+      <ProjectReference Include="..\Beerbnb.Notification.Ingress\Beerbnb.Notification.Ingress.csproj" />
       <ProjectReference Include="..\..\Identity\Beerbnb.Identity.Integration\Beerbnb.Identity.Integration.csproj" />
     </ItemGroup>
 

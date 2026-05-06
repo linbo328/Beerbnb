@@ -2,7 +2,7 @@
 using Beerbnb.Common.Application.EventBus;
 using Beerbnb.Common.Application.Messaging;
 using Beerbnb.Common.Infrastructure.Outbox;
-using Beerbnb.Common.Presentation.Endpoints;
+using Beerbnb.Common.Ingress.Endpoints;
 using Beerbnb.Identity.Application.Abstractions.Data;
 using Beerbnb.Identity.Application.Abstractions.Identity;
 using Beerbnb.Identity.Domain.Users;
@@ -33,7 +33,7 @@ public static class IdentityModule
 
         services.AddInfrastructure(configuration);
 
-        services.AddEndpoints(Presentation.AssemblyReference.Assembly);
+        services.AddEndpoints(Ingress.AssemblyReference.Assembly);
 
         return services;
     }
@@ -105,7 +105,7 @@ public static class IdentityModule
 
     private static void AddIntegrationEventHandlers(this IServiceCollection services)
     {
-        Type[] integrationEventHandlers = Presentation.AssemblyReference.Assembly
+        Type[] integrationEventHandlers = Ingress.AssemblyReference.Assembly
             .GetTypes()
             .Where(t => t.IsAssignableTo(typeof(IIntegrationEventHandler)))
             .ToArray();
