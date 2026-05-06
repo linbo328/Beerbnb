@@ -136,7 +136,6 @@ namespace Beerbnb.PropertyManagement.Infrastructure.Database.Migrations
                     phone_number = table.Column<string>(type: "nvarchar(20)", maxLength: 20, nullable: false),
                     email = table.Column<string>(type: "nvarchar(300)", maxLength: 300, nullable: false),
                     status = table.Column<string>(type: "nvarchar(max)", nullable: false),
-                    brewery_id = table.Column<Guid>(type: "uniqueidentifier", nullable: true),
                     images = table.Column<string>(type: "nvarchar(max)", nullable: false),
                     amenities = table.Column<string>(type: "nvarchar(max)", nullable: false)
                 },

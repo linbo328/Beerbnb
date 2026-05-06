@@ -16,8 +16,7 @@ internal sealed class BreweryCreatedDomainEventHandler(IEventBus bus)
             new BreweryCreatedIntegrationEvent(
                 domainEvent.Id,
                 domainEvent.OccurredOnUtc,
-                domainEvent.BreweryId,
-                domainEvent.SiteId),
+                domainEvent.BreweryId),
             cancellationToken);
     }
 }

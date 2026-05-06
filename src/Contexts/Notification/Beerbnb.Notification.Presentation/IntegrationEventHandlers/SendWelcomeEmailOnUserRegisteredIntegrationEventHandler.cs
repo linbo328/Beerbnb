@@ -2,7 +2,7 @@ using Beerbnb.Common.Application.EventBus;
 using Beerbnb.Identity.Integration;
 using Beerbnb.Notification.Application.Abstractions.Email;
 
-namespace Beerbnb.Notification.Presentation.Users;
+namespace Beerbnb.Notification.Presentation.IntegrationEventHandlers;
 
 internal sealed class SendWelcomeEmailOnUserRegisteredIntegrationEventHandler(
     IWelcomeEmailService welcomeEmailService)

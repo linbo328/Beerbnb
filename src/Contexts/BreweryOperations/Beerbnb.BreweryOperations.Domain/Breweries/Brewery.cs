@@ -11,8 +11,7 @@ public sealed class Brewery : AggregateRoot<Guid>
     private Brewery()
     {
     }
-
-    public Guid SiteId { get; private set; }
+    
     public string Name { get; private set; } = string.Empty;
     public string Description { get; private set; } = string.Empty;
     public TimeRange TastingRoomHours { get; private set; } = null!;
@@ -23,14 +22,13 @@ public sealed class Brewery : AggregateRoot<Guid>
     {
         var brewery = new Brewery
         {
-            Id = Guid.NewGuid(),
-            SiteId = siteId,
+            Id = siteId,
             Name = name,
             Description = description,
             TastingRoomHours = tastingRoomHours
         };
 
-        brewery.Raise(new BreweryCreatedDomainEvent(brewery.Id, siteId));
+        brewery.Raise(new BreweryCreatedDomainEvent(brewery.Id));
 
         return brewery;
     }

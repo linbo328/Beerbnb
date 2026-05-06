@@ -69,6 +69,7 @@ builder.Host.UseWolverine(options =>
     options.Durability.Mode = DurabilityMode.Solo;
 
     NotificationModule.ConfigureWolverine(options);
+    BreweryOperationsModule.ConfigureWolverine(options);
     PropertyManagementModule.ConfigureWolverine(options);
 });
 

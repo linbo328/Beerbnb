@@ -12,7 +12,7 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace Beerbnb.PropertyManagement.Infrastructure.Database.Migrations
 {
     [DbContext(typeof(PropertyManagementDbContext))]
-    [Migration("20260505235231_Initial_Create")]
+    [Migration("20260506033206_Initial_Create")]
     partial class Initial_Create
     {
         /// <inheritdoc />
@@ -237,10 +237,6 @@ namespace Beerbnb.PropertyManagement.Infrastructure.Database.Migrations
                     b.Property<Guid>("BnbOwnerId")
                         .HasColumnType("uniqueidentifier")
                         .HasColumnName("bnb_owner_id");
-
-                    b.Property<Guid?>("BreweryId")
-                        .HasColumnType("uniqueidentifier")
-                        .HasColumnName("brewery_id");
 
                     b.Property<string>("Description")
                         .IsRequired()

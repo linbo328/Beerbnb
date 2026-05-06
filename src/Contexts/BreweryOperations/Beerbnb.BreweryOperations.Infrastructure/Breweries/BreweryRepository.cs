@@ -11,11 +11,6 @@ internal sealed class BreweryRepository(BreweryOperationsDbContext context) : IB
         return await context.Breweries.SingleOrDefaultAsync(b => b.Id == id, cancellationToken);
     }
 
-    public async Task<Brewery?> GetBySiteIdAsync(Guid siteId, CancellationToken cancellationToken = default)
-    {
-        return await context.Breweries.SingleOrDefaultAsync(b => b.SiteId == siteId, cancellationToken);
-    }
-
     public void Insert(Brewery brewery)
     {
         context.Breweries.Add(brewery);

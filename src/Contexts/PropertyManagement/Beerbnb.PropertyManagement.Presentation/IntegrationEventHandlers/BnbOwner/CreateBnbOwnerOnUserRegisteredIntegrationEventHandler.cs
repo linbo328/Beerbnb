@@ -3,9 +3,9 @@ using Beerbnb.Common.Application.Messaging;
 using Beerbnb.Identity.Integration;
 using Beerbnb.PropertyManagement.Application.BnbOwners.CreateBnbOwner;
 
-namespace Beerbnb.PropertyManagement.Presentation.BnbOwners;
+namespace Beerbnb.PropertyManagement.Presentation.IntegrationEventHandlers.BnbOwner;
 
-internal sealed class BnbOwnerCreatedIntegrationEventHandler(
+internal sealed class CreateBnbOwnerOnUserRegisteredIntegrationEventHandler(
     ICommandHandler<CreateBnbOwnerCommand> handler)
     : IntegrationEventHandler<UserRegisteredIntegrationEvent>
 {

@@ -18,7 +18,7 @@ public sealed class Site : AggregateRoot<Guid>
     public Address Address { get; private set; } = null!;
     public ContactDetails ContactDetails { get; private set; } = null!;
     public OperatingStatus Status { get; private set; }
-    public Guid? BreweryId { get; private set; }
+
     public IReadOnlyCollection<string> Images => _images.AsReadOnly();
     public IReadOnlyCollection<string> Amenities => _amenities.AsReadOnly();
 
@@ -65,11 +65,6 @@ public sealed class Site : AggregateRoot<Guid>
         Status = newStatus;
 
         Raise(new SiteStatusChangedDomainEvent(Id, Status));
-    }
-
-    public void LinkBrewery(Guid breweryId)
-    {
-        BreweryId = breweryId;
     }
 
     public void AddImage(string imageUrl)

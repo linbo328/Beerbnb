@@ -38,7 +38,5 @@ internal sealed class BreweryConfiguration : IEntityTypeConfiguration<Brewery>
 
         builder.Navigation(b => b.BeerOfferings)
             .UsePropertyAccessMode(PropertyAccessMode.Field);
-
-        builder.HasIndex(b => b.SiteId);
     }
 }

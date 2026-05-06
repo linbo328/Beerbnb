@@ -235,10 +235,6 @@ namespace Beerbnb.PropertyManagement.Infrastructure.Database.Migrations
                         .HasColumnType("uniqueidentifier")
                         .HasColumnName("bnb_owner_id");
 
-                    b.Property<Guid?>("BreweryId")
-                        .HasColumnType("uniqueidentifier")
-                        .HasColumnName("brewery_id");
-
                     b.Property<string>("Description")
                         .IsRequired()
                         .HasMaxLength(2000)

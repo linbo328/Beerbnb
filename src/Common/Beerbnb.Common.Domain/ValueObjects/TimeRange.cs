@@ -19,6 +19,8 @@ public class TimeRange : ValueObject
         OpenTime = openTime;
         CloseTime = closeTime;
     }
+    
+    public static TimeRange NineToFive() => new TimeRange(Time.FromTimeString("09:00"), Time.FromTimeString("17:00"));
 
     
     public bool IsOvernight => 

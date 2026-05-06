@@ -15,6 +15,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
+using Wolverine;
 
 namespace Beerbnb.BreweryOperations.Infrastructure;
 
@@ -107,5 +108,10 @@ public static class BreweryOperationsModule
 
             services.Decorate(integrationEventHandler, closedIdempotentHandler);
         }
+    }
+
+    public static void ConfigureWolverine(WolverineOptions options)
+    {
+        options.Discovery.IncludeType<SiteCreatedIntegrationEventConsumer>();
     }
 }

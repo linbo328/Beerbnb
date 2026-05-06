@@ -127,15 +127,8 @@ namespace Beerbnb.BreweryOperations.Infrastructure.Database.Migrations
                         .HasColumnType("nvarchar(200)")
                         .HasColumnName("name");
 
-                    b.Property<Guid>("SiteId")
-                        .HasColumnType("uniqueidentifier")
-                        .HasColumnName("site_id");
-
                     b.HasKey("Id")
                         .HasName("pk_breweries");
-
-                    b.HasIndex("SiteId")
-                        .HasDatabaseName("ix_breweries_site_id");
 
                     b.ToTable("breweries", "brewery_operations");
                 });

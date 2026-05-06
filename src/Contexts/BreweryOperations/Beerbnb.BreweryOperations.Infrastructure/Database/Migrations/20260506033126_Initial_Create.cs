@@ -40,7 +40,6 @@ namespace Beerbnb.BreweryOperations.Infrastructure.Database.Migrations
                 columns: table => new
                 {
                     id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
-                    site_id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
                     name = table.Column<string>(type: "nvarchar(200)", maxLength: 200, nullable: false),
                     description = table.Column<string>(type: "nvarchar(2000)", maxLength: 2000, nullable: false),
                     tasting_room_open_hour = table.Column<int>(type: "int", nullable: false),
@@ -155,12 +154,6 @@ namespace Beerbnb.BreweryOperations.Infrastructure.Database.Migrations
                 schema: "brewery_operations",
                 table: "beer_offering",
                 column: "brewery_id");
-
-            migrationBuilder.CreateIndex(
-                name: "ix_breweries_site_id",
-                schema: "brewery_operations",
-                table: "breweries",
-                column: "site_id");
         }
 
         /// <inheritdoc />

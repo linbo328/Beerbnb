@@ -12,7 +12,7 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace Beerbnb.BreweryOperations.Infrastructure.Database.Migrations
 {
     [DbContext(typeof(BreweryOperationsDbContext))]
-    [Migration("20260505235159_Initial_Create")]
+    [Migration("20260506033126_Initial_Create")]
     partial class Initial_Create
     {
         /// <inheritdoc />
@@ -130,15 +130,8 @@ namespace Beerbnb.BreweryOperations.Infrastructure.Database.Migrations
                         .HasColumnType("nvarchar(200)")
                         .HasColumnName("name");
 
-                    b.Property<Guid>("SiteId")
-                        .HasColumnType("uniqueidentifier")
-                        .HasColumnName("site_id");
-
                     b.HasKey("Id")
                         .HasName("pk_breweries");
-
-                    b.HasIndex("SiteId")
-                        .HasDatabaseName("ix_breweries_site_id");
 
                     b.ToTable("breweries", "brewery_operations");
                 });
