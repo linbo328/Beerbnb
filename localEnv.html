@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Local Environment</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      margin: 24px;
+    }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .tab-btn {
+      padding: 8px 12px;
+      border: 1px solid #888;
+      border-radius: 6px;
+      background: transparent;
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      font-weight: bold;
+      border-color: #0b74de;
+    }
+
+    .content {
+      border: 1px solid #888;
+      border-radius: 6px;
+      padding: 16px;
+      min-height: 1000px;
+    }
+
+    .content iframe {
+      width: 100%;
+      height: 960px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+    }
+  </style>
+</head>
+<body>
+  <h1>Local Environment</h1>
+  <div id="tabs" class="tabs"></div>
+  <div id="content" class="content">Loading...</div>
+
+  <script>
+    async function init() {
+      const tabsContainer = document.getElementById("tabs");
+      const content = document.getElementById("content");
+
+      try {
+        const response = await fetch("./localEnv.json");
+        const data = await response.json();
+        const entries = Object.entries(data);
+
+        if (!entries.length) {
+          content.textContent = "No items found in localEnv.json";
+          return;
+        }
+
+        function setActiveTab(index) {
+          const [title, url] = entries[index];
+          [...tabsContainer.children].forEach((btn, i) => {
+            btn.classList.toggle("active", i === index);
+          });
+
+          content.innerHTML =
+            "<strong>" + title + "</strong><br>" +
+            "<p>If this page cannot be embedded, open it in a new tab: " +
+            "<a href=\"" + url + "\" target=\"_blank\" rel=\"noopener noreferrer\">" + url + "</a></p>" +
+            "<iframe src=\"" + url + "\" title=\"" + title + "\"></iframe>";
+        }
+
+        entries.forEach(([title], index) => {
+          const button = document.createElement("button");
+          button.className = "tab-btn";
+          button.type = "button";
+          button.textContent = title;
+          button.addEventListener("click", () => setActiveTab(index));
+          tabsContainer.appendChild(button);
+        });
+
+        setActiveTab(0);
+      } catch (error) {
+        content.textContent = "Failed to load localEnv.json";
+      }
+    }
+
+    init();
+  </script>
+</body>
+</html>

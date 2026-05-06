@@ -1,0 +1,8 @@
+{
+  "Swagger UI": "http://localhost:8080/swagger/index.html",
+  "Keycloak": "http://localhost:18080",
+  "Rabbit MQ": "http://localhost:15672",
+  "Grafana": "http://localhost:4000",
+  "Seq": "http://localhost:8081",
+  "Papercut": "http://localhost:8083"
+}
