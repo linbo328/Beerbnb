@@ -1,17 +1,18 @@
 using Beerbnb.BreweryOperations.Domain.Breweries;
 using Beerbnb.BreweryOperations.Integration;
 using Beerbnb.Common.Application.EventBus;
+using Beerbnb.Common.Application.Messaging;
 
 namespace Beerbnb.BreweryOperations.Application.Breweries.AddBeerToBrewery;
 
-public static class BeerAddedToMenuDomainEventHandler
+internal sealed class BeerAddedToMenuDomainEventHandler(IEventBus eventBus)
+    : DomainEventHandler<BeerAddedToMenuDomainEvent>
 {
-    public static async Task Handle(
+    public override async Task Handle(
         BeerAddedToMenuDomainEvent domainEvent,
-        IEventBus bus,
-        CancellationToken cancellationToken)
+        CancellationToken cancellationToken = default)
     {
-        await bus.PublishAsync(
+        await eventBus.PublishAsync(
             new BeerAddedToBreweryIntegrationEvent(
                 domainEvent.Id,
                 domainEvent.OccurredOnUtc,

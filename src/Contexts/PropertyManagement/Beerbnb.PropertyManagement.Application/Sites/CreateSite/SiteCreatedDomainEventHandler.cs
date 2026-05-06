@@ -8,12 +8,13 @@ using Beerbnb.PropertyManagement.Integration;
 
 namespace Beerbnb.PropertyManagement.Application.Sites.CreateSite;
 
-public static class SiteCreatedDomainEventHandler
+internal sealed class SiteCreatedDomainEventHandler(
+    IQueryHandler<GetSiteQuery, SiteResponse> handler,
+    IEventBus eventBus)
+    : DomainEventHandler<SiteCreatedDomainEvent>
 {
-    public static async Task Handle(
+    public override async Task Handle(
         SiteCreatedDomainEvent domainEvent,
-        IQueryHandler<GetSiteQuery, SiteResponse> handler,
-        IEventBus eventBus,
         CancellationToken cancellationToken)
     {
         Result<SiteResponse> result = await handler.Handle(new GetSiteQuery(domainEvent.SiteId), cancellationToken);
