@@ -11,10 +11,6 @@ using Beerbnb.PropertyManagement.Domain.Listings;
 using Beerbnb.PropertyManagement.Application.Sites.CreateSite;
 using Beerbnb.Reviews.Application.Reviews.CreateBnbReview;
 using Beerbnb.Reviews.Application.Reviews.CreateBreweryReview;
-using Microsoft.AspNetCore.Builder;
-using Microsoft.AspNetCore.Http;
-using Microsoft.AspNetCore.Routing;
-using Microsoft.Extensions.Hosting;
 
 namespace Beerbnb.Api.Extensions;
 

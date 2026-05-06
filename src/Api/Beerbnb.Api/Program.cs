@@ -13,8 +13,12 @@ using Beerbnb.Identity.Infrastructure;
 using Beerbnb.PropertyManagement.Infrastructure;
 using Beerbnb.Reviews.Infrastructure;
 using HealthChecks.UI.Client;
+using JasperFx.Resources;
 using Microsoft.AspNetCore.Diagnostics.HealthChecks;
 using Serilog;
+using Wolverine;
+using Wolverine.RabbitMQ;
+using Wolverine.SqlServer;
 
 WebApplicationBuilder builder = WebApplication.CreateBuilder(args);
 
@@ -40,16 +44,33 @@ string rabbitMqConnectionString = builder.Configuration.GetConnectionStringOrThr
 
 builder.Services.AddInfrastructure(
     DiagnosticsConfig.ServiceName,
-    [
-        NotificationModule.AddIntegrationEventConsumers,
-        PropertyManagementModule.AddIntegrationEventConsumers
-    ],
     databaseConnectionString,
     redisConnectionString,
     rabbitMqConnectionString);
 
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerDocumentation();
+
+builder.Host.UseWolverine(options =>
+{
+    options.PersistMessagesWithSqlServer(databaseConnectionString);
+
+    options.UseRabbitMq(rabbitMqConnectionString)
+        .AutoProvision()
+        .UseConventionalRouting();
+
+    options.Services.AddResourceSetupOnStartup();
+    
+    options.Policies.DisableConventionalLocalRouting();
+
+    options.MultipleHandlerBehavior = MultipleHandlerBehavior.Separated;
+    
+    options.Durability.MessageIdentity = MessageIdentity.IdAndDestination;
+    options.Durability.Mode = DurabilityMode.Solo;
+
+    NotificationModule.ConfigureWolverine(options);
+    PropertyManagementModule.ConfigureWolverine(options);
+});
 
 Uri keyCloakHealthUrl = builder.Configuration.GetKeyCloakHealthUrl();
 

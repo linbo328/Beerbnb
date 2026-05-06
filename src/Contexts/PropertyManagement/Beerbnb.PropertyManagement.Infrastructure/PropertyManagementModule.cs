@@ -2,7 +2,6 @@ using Beerbnb.Common.Application.Messaging;
 using Beerbnb.Common.Application.EventBus;
 using Beerbnb.Common.Infrastructure.Outbox;
 using Beerbnb.Common.Presentation.Endpoints;
-using Beerbnb.Identity.Integration;
 using Beerbnb.PropertyManagement.Application.Abstractions.Data;
 using Beerbnb.PropertyManagement.Domain.BnbOwners;
 using Beerbnb.PropertyManagement.Domain.Listings;
@@ -13,13 +12,12 @@ using Beerbnb.PropertyManagement.Infrastructure.Inbox;
 using Beerbnb.PropertyManagement.Infrastructure.Listings;
 using Beerbnb.PropertyManagement.Infrastructure.Outbox;
 using Beerbnb.PropertyManagement.Infrastructure.Sites;
-using MassTransit;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Migrations;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
-using Microsoft.Extensions.Options;
+using Wolverine;
 
 namespace Beerbnb.PropertyManagement.Infrastructure;
 
@@ -115,9 +113,9 @@ public static class PropertyManagementModule
         }
     }
 
-    public static void AddIntegrationEventConsumers(IRegistrationConfigurator configure)
+    public static void ConfigureWolverine(WolverineOptions options)
     {
-        configure.AddConsumer<IntegrationEventConsumer<UserRegisteredIntegrationEvent>>();
-        configure.AddConsumer<IntegrationEventConsumer<UserProfileUpdatedIntegrationEvent>>();
+        options.Discovery.IncludeType<UserRegisteredIntegrationEventConsumer>();
+        options.Discovery.IncludeType<UserProfileUpdatedIntegrationEventConsumer>();
     }
 }

@@ -1,19 +1,18 @@
 using System.Net.Mail;
 using Beerbnb.Common.Application.EventBus;
 using Beerbnb.Common.Presentation.Endpoints;
-using Beerbnb.Identity.Integration;
 using Beerbnb.Notification.Application.Abstractions.Email;
 using Beerbnb.Notification.Application.Abstractions.Notifications;
 using Beerbnb.Notification.Infrastructure.Database;
 using Beerbnb.Notification.Infrastructure.Email;
 using Beerbnb.Notification.Infrastructure.Inbox;
 using Beerbnb.Notification.Infrastructure.Notifications;
-using MassTransit;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Migrations;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
+using Wolverine;
 
 namespace Beerbnb.Notification.Infrastructure;
 
@@ -28,9 +27,9 @@ public static class NotificationModule
         return services;
     }
 
-    public static void AddIntegrationEventConsumers(IRegistrationConfigurator configure)
+    public static void ConfigureWolverine(WolverineOptions options)
     {
-        configure.AddConsumer<IntegrationEventConsumer<UserRegisteredIntegrationEvent>>();
+        options.Discovery.IncludeType<UserRegisteredIntegrationEventConsumer>();
     }
 
     private static void AddInfrastructure(this IServiceCollection services, IConfiguration configuration)

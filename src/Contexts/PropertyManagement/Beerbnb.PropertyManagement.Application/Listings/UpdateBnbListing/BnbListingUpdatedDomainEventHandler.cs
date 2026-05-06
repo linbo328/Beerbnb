@@ -1,7 +1,6 @@
 using Beerbnb.Common.Application.EventBus;
 using Beerbnb.Common.Application.Messaging;
 using Beerbnb.PropertyManagement.Domain.Listings;
-using Beerbnb.PropertyManagement.Integration;
 
 namespace Beerbnb.PropertyManagement.Application.Listings.UpdateBnbListing;
 

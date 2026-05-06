@@ -34,8 +34,6 @@ namespace Beerbnb.Notification.Infrastructure.Database.Migrations
                 {
                     id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
                     type = table.Column<string>(type: "nvarchar(max)", nullable: false),
-                    correlation_id = table.Column<Guid>(type: "uniqueidentifier", nullable: true),
-                    conversation_id = table.Column<Guid>(type: "uniqueidentifier", nullable: true),
                     content = table.Column<string>(type: "nvarchar(max)", maxLength: 2000, nullable: false),
                     occurred_on_utc = table.Column<DateTime>(type: "datetime2", nullable: false),
                     processed_on_utc = table.Column<DateTime>(type: "datetime2", nullable: true),

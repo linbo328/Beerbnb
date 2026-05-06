@@ -1,6 +1,5 @@
 using Beerbnb.Booking.Application.Bookings.CreateBooking;
 using Beerbnb.Common.Application.Messaging;
-using Beerbnb.Common.Domain;
 using Beerbnb.Common.Domain.ValueObjects;
 using Beerbnb.Common.Presentation.Endpoints;
 using Beerbnb.Common.Presentation.Results;

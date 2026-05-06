@@ -9,8 +9,6 @@
         <PackageReference Include="AspNetCore.HealthChecks.SqlServer" Version="9.0.0" />
         <PackageReference Include="AspNetCore.HealthChecks.Redis" Version="9.0.0" />
         <PackageReference Include="AspNetCore.HealthChecks.Uris" Version="9.0.0" />
-        <PackageReference Include="MassTransit" Version="8.5.9" />
-        <PackageReference Include="MassTransit.RabbitMQ" Version="8.5.9" />
         <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="10.0.7" />
         <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="10.0.4">
           <PrivateAssets>all</PrivateAssets>
@@ -30,6 +28,9 @@
         <PackageReference Include="OpenTelemetry.Instrumentation.StackExchangeRedis" Version="1.0.0-rc9.14" />
         <PackageReference Include="Quartz.Extensions.Hosting" Version="3.18.1" />
         <PackageReference Include="Scrutor" Version="7.0.0" />
+        <PackageReference Include="WolverineFx" Version="5.37.2" />
+        <PackageReference Include="WolverineFx.RabbitMQ" Version="5.37.2" />
+        <PackageReference Include="WolverineFx.SqlServer" Version="5.37.2" />
     </ItemGroup>
     <ItemGroup>
       <ProjectReference Include="..\Beerbnb.Common.Application\Beerbnb.Common.Application.csproj" />

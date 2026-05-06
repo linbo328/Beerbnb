@@ -1,6 +1,5 @@
 using Beerbnb.Common.Domain;
 using Beerbnb.Common.Domain.ValueObjects;
-using Beerbnb.PropertyManagement.Domain.Sites;
 
 namespace Beerbnb.PropertyManagement.Domain.Listings;
 

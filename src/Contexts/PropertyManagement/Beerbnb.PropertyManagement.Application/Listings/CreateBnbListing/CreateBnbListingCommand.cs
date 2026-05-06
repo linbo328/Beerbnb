@@ -1,5 +1,4 @@
 using Beerbnb.Common.Application.Messaging;
-using Beerbnb.PropertyManagement.Domain.Listings;
 
 namespace Beerbnb.PropertyManagement.Application.Listings.CreateBnbListing;
 

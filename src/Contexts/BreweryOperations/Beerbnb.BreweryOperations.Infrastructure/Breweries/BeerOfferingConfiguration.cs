@@ -1,4 +1,3 @@
-using Beerbnb.BreweryOperations.Domain.Beers;
 using Beerbnb.BreweryOperations.Domain.Breweries;
 using Beerbnb.Common.Domain.ValueObjects;
 using Microsoft.EntityFrameworkCore;

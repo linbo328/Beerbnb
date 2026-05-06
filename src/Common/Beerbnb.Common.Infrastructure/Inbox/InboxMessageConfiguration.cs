@@ -10,9 +10,7 @@ public sealed class InboxMessageConfiguration : IEntityTypeConfiguration<InboxMe
         builder.ToTable("inbox_messages");
 
         builder.HasKey(o => o.Id);
-
-        builder.Property(o => o.CorrelationId);
-        builder.Property(o => o.ConversationId);
+        
         builder.Property(o => o.Content).HasMaxLength(2000).HasColumnType("nvarchar(max)");
     }
 }

@@ -1,7 +1,6 @@
 using Beerbnb.Reviews.Domain.Reviews;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
-using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 
 namespace Beerbnb.Reviews.Infrastructure.Reviews;
 

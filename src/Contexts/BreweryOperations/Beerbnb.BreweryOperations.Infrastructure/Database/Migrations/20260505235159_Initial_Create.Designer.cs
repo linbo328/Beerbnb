@@ -12,7 +12,7 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace Beerbnb.BreweryOperations.Infrastructure.Database.Migrations
 {
     [DbContext(typeof(BreweryOperationsDbContext))]
-    [Migration("20260505040234_Initial_Create")]
+    [Migration("20260505235159_Initial_Create")]
     partial class Initial_Create
     {
         /// <inheritdoc />
@@ -155,14 +155,6 @@ namespace Beerbnb.BreweryOperations.Infrastructure.Database.Migrations
                         .HasMaxLength(2000)
                         .HasColumnType("nvarchar(max)")
                         .HasColumnName("content");
-
-                    b.Property<Guid?>("ConversationId")
-                        .HasColumnType("uniqueidentifier")
-                        .HasColumnName("conversation_id");
-
-                    b.Property<Guid?>("CorrelationId")
-                        .HasColumnType("uniqueidentifier")
-                        .HasColumnName("correlation_id");
 
                     b.Property<string>("Error")
                         .HasColumnType("nvarchar(max)")

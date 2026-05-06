@@ -1,4 +1,3 @@
-using Beerbnb.Common.Domain.ValueObjects;
 using Beerbnb.PropertyManagement.Domain.Sites;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.ChangeTracking;
