@@ -12,6 +12,7 @@ using Beerbnb.Common.Ingress.Endpoints;
 using Beerbnb.Identity.Infrastructure;
 using Beerbnb.PropertyManagement.Infrastructure;
 using Beerbnb.Reviews.Infrastructure;
+using Beerbnb.Search.Infrastructure;
 using HealthChecks.UI.Client;
 using JasperFx.Resources;
 using Microsoft.AspNetCore.Diagnostics.HealthChecks;
@@ -33,7 +34,8 @@ Assembly[] moduleApplicationAssemblies = [
     Beerbnb.Notification.Application.AssemblyReference.Assembly,
     Beerbnb.Identity.Application.AssemblyReference.Assembly,
     Beerbnb.PropertyManagement.Application.AssemblyReference.Assembly,
-    Beerbnb.Reviews.Application.AssemblyReference.Assembly
+    Beerbnb.Reviews.Application.AssemblyReference.Assembly,
+    Beerbnb.Search.Application.AssemblyReference.Assembly
     ];
 
 builder.Services.AddApplication(moduleApplicationAssemblies);
@@ -71,6 +73,7 @@ builder.Host.UseWolverine(options =>
     NotificationModule.ConfigureWolverine(options);
     BreweryOperationsModule.ConfigureWolverine(options);
     PropertyManagementModule.ConfigureWolverine(options);
+    SearchModule.ConfigureWolverine(options);
 });
 
 Uri keyCloakHealthUrl = builder.Configuration.GetKeyCloakHealthUrl();
@@ -80,7 +83,7 @@ builder.Services.AddHealthChecks()
     .AddRedis(redisConnectionString)
     .AddKeyCloak(keyCloakHealthUrl);
 
-builder.Configuration.AddContexts(["identity", "notification", "booking", "propertymanagement", "reviews", "breweryoperations"]);
+builder.Configuration.AddContexts(["identity", "notification", "booking", "propertymanagement", "reviews", "breweryoperations", "search"]);
 
 builder.Services.AddUsersModule(builder.Configuration);
 builder.Services.AddNotificationModule(builder.Configuration);
@@ -88,6 +91,7 @@ builder.Services.AddBookingsModule(builder.Configuration);
 builder.Services.AddPropertyManagementModule(builder.Configuration);
 builder.Services.AddReviewsModule(builder.Configuration);
 builder.Services.AddBreweryOperationsModule(builder.Configuration);
+builder.Services.AddSearchModule(builder.Configuration);
 
 
 WebApplication app = builder.Build();

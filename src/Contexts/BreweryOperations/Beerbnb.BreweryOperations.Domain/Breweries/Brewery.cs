@@ -28,7 +28,7 @@ public sealed class Brewery : AggregateRoot<Guid>
             TastingRoomHours = tastingRoomHours
         };
 
-        brewery.Raise(new BreweryCreatedDomainEvent(brewery.Id));
+        brewery.Raise(new BreweryCreatedDomainEvent(brewery.Id, name, description));
 
         return brewery;
     }
@@ -52,7 +52,7 @@ public sealed class Brewery : AggregateRoot<Guid>
         var offering = BeerOffering.Create(Id, beer, pourSize, pourPrice);
         _beerOfferings.Add(offering);
 
-        Raise(new BeerAddedToMenuDomainEvent(Id, beer.Id, pourSize, pourPrice));
+        Raise(new BeerAddedToMenuDomainEvent(Id, beer.Id, beer.Name, beer.Style.ToString(), pourSize, pourPrice));
     }
 
     public void RemoveBeer(Guid beerId)

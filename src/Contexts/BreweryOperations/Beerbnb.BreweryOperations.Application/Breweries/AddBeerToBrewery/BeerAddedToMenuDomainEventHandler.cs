@@ -1,16 +1,15 @@
 using Beerbnb.BreweryOperations.Domain.Breweries;
 using Beerbnb.BreweryOperations.Integration;
 using Beerbnb.Common.Application.EventBus;
-using Beerbnb.Common.Application.Messaging;
 
 namespace Beerbnb.BreweryOperations.Application.Breweries.AddBeerToBrewery;
 
-internal sealed class BeerAddedToMenuDomainEventHandler(IEventBus bus)
-    : DomainEventHandler<BeerAddedToMenuDomainEvent>
+public static class BeerAddedToMenuDomainEventHandler
 {
-    public override async Task Handle(
+    public static async Task Handle(
         BeerAddedToMenuDomainEvent domainEvent,
-        CancellationToken cancellationToken = default)
+        IEventBus bus,
+        CancellationToken cancellationToken)
     {
         await bus.PublishAsync(
             new BeerAddedToBreweryIntegrationEvent(
@@ -18,6 +17,8 @@ internal sealed class BeerAddedToMenuDomainEventHandler(IEventBus bus)
                 domainEvent.OccurredOnUtc,
                 domainEvent.BreweryId,
                 domainEvent.BeerId,
+                domainEvent.BeerName,
+                domainEvent.BeerStyle,
                 (int)domainEvent.PourSize,
                 domainEvent.PourPrice.Amount,
                 domainEvent.PourPrice.Currency.Code),

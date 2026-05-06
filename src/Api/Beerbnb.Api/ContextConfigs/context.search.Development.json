@@ -1,0 +1,12 @@
+{
+  "Search": {
+    "Inbox": {
+      "IntervalInSeconds": 15,
+      "BatchSize": 20
+    },
+    "Mongo": {
+      "ConnectionString": "mongodb://admin:admin@beerbnb-mongo:27017",
+      "Database": "beerbnb-search"
+    }
+  }
+}

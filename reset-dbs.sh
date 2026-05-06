@@ -71,3 +71,13 @@ dotnet ef migrations add Initial_Create \
   --startup-project src/Api/Beerbnb.Api/Beerbnb.Api.csproj \
   --context ReviewsDbContext \
   -o Database/Migrations
+  
+echo "Deleting Search Migrations"  
+rm -r src/Contexts/Search/Beerbnb.Search.Infrastructure/Database/Migrations
+
+echo "Creating Search Migration"  
+dotnet ef migrations add Initial_Create \
+  --project src/Contexts/Search/Beerbnb.Search.Infrastructure/Beerbnb.Search.Infrastructure.csproj \
+  --startup-project src/Api/Beerbnb.Api/Beerbnb.Api.csproj \
+  --context SearchDbContext \
+  -o Database/Migrations

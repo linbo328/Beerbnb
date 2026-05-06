@@ -55,4 +55,9 @@
     <Project Path="src/Contexts/Reviews/Beerbnb.Reviews.Integration/Beerbnb.Reviews.Integration.csproj" />
     <Project Path="src/Contexts/Reviews/Beerbnb.Reviews.Ingress/Beerbnb.Reviews.Ingress.csproj" />
   </Folder>
+  <Folder Name="/src/Contexts/Search/">
+    <Project Path="src/Contexts/Search/Beerbnb.Search.Application/Beerbnb.Search.Application.csproj" />
+    <Project Path="src/Contexts/Search/Beerbnb.Search.Infrastructure/Beerbnb.Search.Infrastructure.csproj" />
+    <Project Path="src/Contexts/Search/Beerbnb.Search.Ingress/Beerbnb.Search.Ingress.csproj" />
+  </Folder>
 </Solution>

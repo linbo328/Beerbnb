@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <TargetFramework>net10.0</TargetFramework>
+        <ImplicitUsings>enable</ImplicitUsings>
+        <Nullable>enable</Nullable>
+    </PropertyGroup>
+
+    <ItemGroup>
+      <PackageReference Include="MongoDB.Driver" Version="3.5.0" />
+      <ProjectReference Include="..\..\..\Common\Beerbnb.Common.Application\Beerbnb.Common.Application.csproj" />
+      <ProjectReference Include="..\..\BreweryOperations\Beerbnb.BreweryOperations.Integration\Beerbnb.BreweryOperations.Integration.csproj" />
+      <ProjectReference Include="..\..\PropertyManagement\Beerbnb.PropertyManagement.Integration\Beerbnb.PropertyManagement.Integration.csproj" />
+    </ItemGroup>
+
+</Project>

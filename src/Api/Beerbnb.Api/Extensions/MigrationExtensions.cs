@@ -4,6 +4,7 @@ using Beerbnb.Identity.Infrastructure.Database;
 using Beerbnb.Notification.Infrastructure.Database;
 using Beerbnb.PropertyManagement.Infrastructure.Database;
 using Beerbnb.Reviews.Infrastructure.Database;
+using Beerbnb.Search.Infrastructure.Database;
 using Microsoft.EntityFrameworkCore;
 
 namespace Beerbnb.Api.Extensions;
@@ -20,6 +21,7 @@ public static class MigrationExtensions
         ApplyMigration<BreweryOperationsDbContext>(scope);
         ApplyMigration<PropertyManagementDbContext>(scope);
         ApplyMigration<ReviewsDbContext>(scope);
+        ApplyMigration<SearchDbContext>(scope);
     }
 
     private static void ApplyMigration<TDbContext>(IServiceScope scope)

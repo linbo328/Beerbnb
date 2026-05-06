@@ -9,6 +9,8 @@ public sealed class BeerAddedToBreweryIntegrationEvent : IntegrationEvent
         DateTime occurredOnUtc,
         Guid breweryId,
         Guid beerId,
+        string beerName,
+        string beerStyle,
         int pourSize,
         decimal amount,
         string currency)
@@ -16,6 +18,8 @@ public sealed class BeerAddedToBreweryIntegrationEvent : IntegrationEvent
     {
         BreweryId = breweryId;
         BeerId = beerId;
+        BeerName = beerName;
+        BeerStyle = beerStyle;
         PourSize = pourSize;
         Amount = amount;
         Currency = currency;
@@ -23,6 +27,9 @@ public sealed class BeerAddedToBreweryIntegrationEvent : IntegrationEvent
 
     public Guid BreweryId { get; init; }
     public Guid BeerId { get; init; }
+    public string BeerName { get; init; }
+    public string BeerStyle { get; init; }
     public int PourSize { get; init; }
     public decimal Amount { get; init; }
-    public string Currency { get; init; } = string.Empty;}
+    public string Currency { get; init; } = string.Empty;
+}

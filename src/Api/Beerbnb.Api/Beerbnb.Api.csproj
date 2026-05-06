@@ -27,6 +27,7 @@
       <ProjectReference Include="..\..\Contexts\Identity\Beerbnb.Identity.Infrastructure\Beerbnb.Identity.Infrastructure.csproj" />
       <ProjectReference Include="..\..\Contexts\PropertyManagement\Beerbnb.PropertyManagement.Infrastructure\Beerbnb.PropertyManagement.Infrastructure.csproj" />
       <ProjectReference Include="..\..\Contexts\Reviews\Beerbnb.Reviews.Infrastructure\Beerbnb.Reviews.Infrastructure.csproj" />
+      <ProjectReference Include="..\..\Contexts\Search\Beerbnb.Search.Infrastructure\Beerbnb.Search.Infrastructure.csproj" />
     </ItemGroup>
 
     <ItemGroup>
