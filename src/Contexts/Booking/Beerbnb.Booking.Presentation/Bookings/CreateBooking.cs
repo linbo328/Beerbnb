@@ -50,8 +50,7 @@ internal sealed class CreateBooking : IEndpoint
 
         public DateTime CheckOut { get; init; }
 
-        public string Currency { get; init; }
-
+        public string Currency { get; init; } = string.Empty;
         public decimal TotalPriceAmount { get; init; }
 
         public decimal? SecurityDepositAmount { get; init; }

@@ -44,6 +44,5 @@ internal sealed class AddBeerToBrewery : IEndpoint
 
         public decimal PriceAmount { get; init; }
 
-        public string CurrencyCode { get; init; }
-    }
+        public string CurrencyCode { get; init; } = string.Empty;    }
 }

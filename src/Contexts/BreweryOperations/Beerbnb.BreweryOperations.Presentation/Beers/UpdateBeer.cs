@@ -37,14 +37,12 @@ internal sealed class UpdateBeer : IEndpoint
 
     internal sealed class Request
     {
-        public string Name { get; init; }
-
+        public string Name { get; init; } = string.Empty;
         public BeerStyle Style { get; init; }
 
         public decimal Abv { get; init; }
 
         public int Ibu { get; init; }
 
-        public string Description { get; init; }
-    }
+        public string Description { get; init; } = string.Empty;    }
 }

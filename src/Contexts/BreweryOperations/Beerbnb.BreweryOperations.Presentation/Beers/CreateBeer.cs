@@ -37,8 +37,7 @@ internal sealed class CreateBeer : IEndpoint
 
     internal sealed class Request
     {
-        public string Name { get; init; }
-
+        public string Name { get; init; } = string.Empty;
         public BeerStyle Style { get; init; }
 
         public BeerOrigin Origin { get; init; }
@@ -49,6 +48,5 @@ internal sealed class CreateBeer : IEndpoint
 
         public int Ibu { get; init; }
 
-        public string Description { get; init; }
-    }
+        public string Description { get; init; } = string.Empty;    }
 }

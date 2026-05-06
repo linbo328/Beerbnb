@@ -10,6 +10,5 @@ public sealed class BeerCreatedDomainEvent : Beerbnb.Common.Domain.DomainEvent
     }
 
     public Guid BeerId { get; init; }
-    public string Name { get; init; }
-    public BeerStyle Style { get; init; }
+    public string Name { get; init; } = string.Empty;    public BeerStyle Style { get; init; }
 }

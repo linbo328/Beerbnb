@@ -50,6 +50,5 @@ internal sealed class CreateBnbReview : IEndpoint
         public int? LocationRating { get; init; }
         public int? CheckInRating { get; init; }
         public int? ValueRating { get; init; }
-        public string Comment { get; init; }
-    }
+        public string Comment { get; init; } = string.Empty;    }
 }

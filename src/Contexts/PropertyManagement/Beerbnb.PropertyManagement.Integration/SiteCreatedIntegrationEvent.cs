@@ -31,11 +31,6 @@ public sealed class SiteCreatedIntegrationEvent : IntegrationEvent
 
     public Guid SiteId { get; init; }
     public Guid BnbOwnerId { get; init; }
-    public string Name { get; init; }
-    public string Street { get; init; }
-    public string? Suburb { get; init; }
-    public string City { get; init; }
-    public string? State { get; init; }
-    public string PostCode { get; init; }
-    public string Country { get; init; }
-}
+    public string Name { get; init; } = string.Empty;    public string Street { get; init; } = string.Empty;    public string? Suburb { get; init; }
+    public string City { get; init; } = string.Empty;    public string? State { get; init; }
+    public string PostCode { get; init; } = string.Empty;    public string Country { get; init; } = string.Empty;}

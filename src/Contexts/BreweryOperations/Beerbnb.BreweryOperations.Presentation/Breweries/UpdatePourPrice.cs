@@ -39,6 +39,5 @@ internal sealed class UpdatePourPrice : IEndpoint
     {
         public decimal PriceAmount { get; init; }
 
-        public string CurrencyCode { get; init; }
-    }
+        public string CurrencyCode { get; init; } = string.Empty;    }
 }

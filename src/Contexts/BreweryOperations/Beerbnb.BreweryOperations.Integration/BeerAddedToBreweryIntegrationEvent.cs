@@ -25,5 +25,4 @@ public sealed class BeerAddedToBreweryIntegrationEvent : IntegrationEvent
     public Guid BeerId { get; init; }
     public int PourSize { get; init; }
     public decimal Amount { get; init; }
-    public string Currency { get; init; }
-}
+    public string Currency { get; init; } = string.Empty;}

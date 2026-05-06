@@ -45,16 +45,12 @@ internal sealed class CreateBnbListing : IEndpoint
     internal sealed class Request
     {
         public Guid SiteId { get; init; }
-        public string Name { get; init; }
-        public string Description { get; init; }
-        public int MaxGuests { get; init; }
+        public string Name { get; init; } = string.Empty;        public string Description { get; init; } = string.Empty;        public int MaxGuests { get; init; }
         public int BedroomCount { get; init; }
         public int BathroomCount { get; init; }
         public decimal BasePriceAmount { get; init; }
-        public string BasePriceCurrency { get; init; }
-        public decimal CleaningFeeAmount { get; init; }
-        public string CleaningFeeCurrency { get; init; }
-        public int CheckInHour { get; init; }
+        public string BasePriceCurrency { get; init; } = string.Empty;        public decimal CleaningFeeAmount { get; init; }
+        public string CleaningFeeCurrency { get; init; } = string.Empty;        public int CheckInHour { get; init; }
         public int CheckInMinute { get; init; }
         public int CheckOutHour { get; init; }
         public int CheckOutMinute { get; init; }

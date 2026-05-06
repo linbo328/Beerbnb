@@ -18,6 +18,5 @@ public sealed class BeerCreatedIntegrationEvent : IntegrationEvent
     }
 
     public Guid BeerId { get; init; }
-    public string Name { get; init; }
-    public int Style { get; init; }
+    public string Name { get; init; } = string.Empty;    public int Style { get; init; }
 }

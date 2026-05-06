@@ -26,7 +26,5 @@ public sealed class BnbListingPriceChangedIntegrationEvent : IntegrationEvent
     public Guid ListingId { get; init; }
     public Guid SiteId { get; init; }
     public decimal BasePriceAmount { get; init; }
-    public string BasePriceCurrency { get; init; }
-    public decimal CleaningFeeAmount { get; init; }
-    public string CleaningFeeCurrency { get; init; }
-}
+    public string BasePriceCurrency { get; init; } = string.Empty;    public decimal CleaningFeeAmount { get; init; }
+    public string CleaningFeeCurrency { get; init; } = string.Empty;}

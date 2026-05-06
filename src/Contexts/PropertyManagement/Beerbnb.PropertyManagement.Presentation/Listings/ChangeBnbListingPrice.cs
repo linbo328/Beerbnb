@@ -35,7 +35,6 @@ internal sealed class ChangeBnbListingPrice : IEndpoint
     internal sealed class Request
     {
         public decimal BasePricePerNight { get; init; }
-        public string Currency { get; init; }
-        public decimal CleaningFee { get; init; }
+        public string Currency { get; init; } = string.Empty;        public decimal CleaningFee { get; init; }
     }
 }

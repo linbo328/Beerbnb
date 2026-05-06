@@ -44,6 +44,5 @@ internal sealed class CreateBreweryReview : IEndpoint
         public int? BeerVarietyRating { get; init; }
         public int? BreweryAtmosphereRating { get; init; }
         public int? ValueRating { get; init; }
-        public string Comment { get; init; }
-    }
+        public string Comment { get; init; } = string.Empty;    }
 }

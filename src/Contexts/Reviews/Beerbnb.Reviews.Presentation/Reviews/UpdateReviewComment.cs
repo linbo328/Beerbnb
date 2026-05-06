@@ -31,6 +31,5 @@ internal sealed class UpdateReviewComment : IEndpoint
 
     internal sealed class Request
     {
-        public string Comment { get; init; }
-    }
+        public string Comment { get; init; } = string.Empty;    }
 }

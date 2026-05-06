@@ -39,13 +39,9 @@ internal sealed class UpdateBnbListing : IEndpoint
 
     internal sealed class Request
     {
-        public string Name { get; init; }
-        public string Description { get; init; }
-        public int MaxGuests { get; init; }
+        public string Name { get; init; } = string.Empty;        public string Description { get; init; } = string.Empty;        public int MaxGuests { get; init; }
         public int BedroomCount { get; init; }
         public int BathroomCount { get; init; }
-        public string CheckInTime { get; init; }
-        public string CheckOutTime { get; init; }
-        public int CancellationPolicy { get; init; }
+        public string CheckInTime { get; init; } = string.Empty;        public string CheckOutTime { get; init; } = string.Empty;        public int CancellationPolicy { get; init; }
     }
 }

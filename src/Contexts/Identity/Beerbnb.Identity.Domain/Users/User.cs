@@ -10,13 +10,13 @@ public sealed class User : AggregateRoot<Guid>
     {
     }
 
-    public string Email { get; private set; }
+    public string Email { get; private set; } = string.Empty;
 
-    public string FirstName { get; private set; }
+    public string FirstName { get; private set; } = string.Empty;
 
-    public string LastName { get; private set; }
+    public string LastName { get; private set; } = string.Empty;
 
-    public string IdentityId { get; private set; }
+    public string IdentityId { get; private set; } = string.Empty;
 
     public bool IsBnbOwner { get; private set; }
 
