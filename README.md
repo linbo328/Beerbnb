@@ -1,6 +1,7 @@
 # Beerbnb
 
-This application is a work in progress.
+*This application is a work in progress.*
+
 A modular monolith application for beer tourism — book boutique brewery accommodations, discover craft beers, and explore brewery tasting rooms. Built with Domain-Driven Design, CQRS, and event-driven architecture.
 
 I manually coded the foundation with my desired aapproach to the core architecture of the application (Beerbnb.Common.*) and example implementation of foundation domains (Beerbnb.Identity and Beerbnb.Notification), and then relied on AI (ChatGPT Codex and OpenCode + Deepseek) to introduce features by following the patterns established from the foundation.
