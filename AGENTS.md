@@ -23,12 +23,14 @@ Shared libraries in `src/Common/`:
 - `Beerbnb.Common.Infrastructure` — EF Core, Dapper, Wolverine, Quartz, Redis, OpenTelemetry, authentication, authorization
 - `Beerbnb.Common.Ingress` — `IEndpoint`, endpoint registration, `ResultExtensions`, API problem details
 
-Each bounded context (domain) follows a 5-project structure:
+Each bounded context (domain) follows a 7-project structure:
 - `Beerbnb.{Domain}.Domain` — Aggregates, entities, value objects, domain events, repository interfaces
 - `Beerbnb.{Domain}.Application` — Commands, queries, handlers, abstractions, DTOs
 - `Beerbnb.{Domain}.Infrastructure` — EF Core DbContext, repositories, outbox/inbox jobs, module DI
 - `Beerbnb.{Domain}.Integration` — Integration event classes (shared contracts)
 - `Beerbnb.{Domain}.Ingress` — API endpoints (Minimal API IEndpoint), integration event handlers
+- `Beerbnb.{Domain}.Tests` — Unit tests for the domain
+- `Beerbnb.{Domain}.IntegrationTests` — Integration tests for the domain (if needed)
 
 
 ## Architecture Rules
