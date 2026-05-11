@@ -8,6 +8,8 @@
 
     <ItemGroup>
       <PackageReference Include="MongoDB.Driver" Version="3.8.0" />
+      <PackageReference Include="SharpCompress" Version="0.48.0" />
+      <PackageReference Include="Snappier" Version="1.3.1" />
       <ProjectReference Include="..\..\..\Common\Beerbnb.Common.Application\Beerbnb.Common.Application.csproj" />
       <ProjectReference Include="..\..\BreweryOperations\Beerbnb.BreweryOperations.Integration\Beerbnb.BreweryOperations.Integration.csproj" />
       <ProjectReference Include="..\..\PropertyManagement\Beerbnb.PropertyManagement.Integration\Beerbnb.PropertyManagement.Integration.csproj" />
