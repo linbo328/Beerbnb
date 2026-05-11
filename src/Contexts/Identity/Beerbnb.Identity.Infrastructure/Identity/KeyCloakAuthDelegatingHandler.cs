@@ -44,7 +44,9 @@ internal sealed class KeyCloakAuthDelegatingHandler(IOptions<KeyCloakOptions> op
 
         authorizationResponse.EnsureSuccessStatusCode();
 
-        return await authorizationResponse.Content.ReadFromJsonAsync<AuthToken>(cancellationToken);
+        AuthToken? authToken = await authorizationResponse.Content.ReadFromJsonAsync<AuthToken>(cancellationToken);
+
+        return authToken ?? throw new InvalidOperationException("Token endpoint returned an empty or invalid response.");
     }
 
     internal sealed class AuthToken
